@@ -13,5 +13,28 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Testar dados, integridade e API
-        run: node --test tests/*.mjs
+      - name: Testar dados, integridade, API e estrutura visual
+        run: node --test tests/validate.mjs
+      - name: Preparar navegador de testes
+        run: |
+          npm install --prefix /tmp/tjes-browser playwright
+          /tmp/tjes-browser/node_modules/.bin/playwright install --with-deps chromium
+      - name: Testes funcionais e responsivos no Chromium
+        run: |
+          mkdir -p artifacts
+          node tests/server.mjs > /tmp/tjes-server.log 2>&1 &
+          SERVER_PID=$!
+          trap 'kill $SERVER_PID' EXIT
+          for i in {1..20}; do
+            if curl -fsS http://127.0.0.1:4173/ >/dev/null; then break; fi
+            sleep 1
+          done
+          NODE_PATH=/tmp/tjes-browser/node_modules node tests/e2e.cjs
+      - name: Guardar capturas de validação visual
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: tjes-redesign-visual-check
+          path: artifacts/*.png
+          if-no-files-found: ignore
+          retention-days: 7

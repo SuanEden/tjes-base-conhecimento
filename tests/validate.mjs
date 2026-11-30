@@ -71,3 +71,28 @@ test('SHA calculado pelo painel corresponde ao blob Git da biblioteca',async()=>
  const raw=readFileSync(new URL('../biblioteca-tjes.json',import.meta.url),'utf8');
  assert.equal(await fn(raw),manifest.sourceBlobSha);
 });
+
+
+test('Redesign mantém os pontos de integração da interface',()=>{
+ const html=readFileSync(new URL('../index.html',import.meta.url),'utf8');
+ for(const id of ['query','clearSearch','category','results','article','new','export','publication','pubStatus','login','publish','logout','backup','import','reset','file','ajuda','toast']){
+  assert.ok(html.includes('id="'+id+'"')||html.includes("id='"+id+"'"),'ID obrigatório: '+id);
+ }
+ for(const target of ['conhecimentos','publication','backup','ajuda']){
+  assert.ok(html.includes('href="#'+target+'"'),'Navegação para #'+target);
+ }
+});
+test('Redesign inclui navegação móvel e breakpoints responsivos',()=>{
+ const html=readFileSync(new URL('../index.html',import.meta.url),'utf8');
+ assert.ok(html.includes('<nav class="mobile-nav"'));
+ assert.ok(html.includes('@media(max-width:900px)'));
+ assert.ok(html.includes('@media(max-width:620px)'));
+ assert.ok(html.includes('prefers-reduced-motion'));
+ assert.ok(html.includes('focus-visible'));
+});
+test('Atalhos de pesquisa e proteção de rascunhos estão presentes',()=>{
+ const html=readFileSync(new URL('../index.html',import.meta.url),'utf8');
+ assert.ok(html.includes('clearSearch'));
+ assert.ok(html.includes('event.metaKey'));
+ assert.ok(html.includes('Salve ou cancele a edição antes de exportar o backup'));
+});
