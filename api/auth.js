@@ -5,9 +5,9 @@ module.exports=async function(req,res){
  const action=String(new URL(req.url,'https://local.invalid').searchParams.get('action')||'me');
  res.setHeader('Cache-Control','no-store');
  if(action==='logout'){res.setHeader('Set-Cookie',[S.cookie('tjes_session','',0),S.cookie('tjes_login_state','',0)]);res.writeHead(302,{Location:'/'}).end();return}
- if(action==='me'){const user=S.session(req);S.respond(res,200,user?{authenticated:true,login:user.login,csrf:S.csrf(req)}:{authenticated:false,configured:!!(process.env.GITHUB_CLIENT_ID&&process.env.GITHUB_CLIENT_SECRET&&process.env.SESSION_SECRET&&process.env.GITHUB_ALLOWED_USERS)});return}
+ if(action==='me'){const user=S.session(req);S.respond(res,200,user?{authenticated:true,login:user.login,csrf:S.csrf(req)}:{authenticated:false,configured:!!(process.env.GITHUB_CLIENT_ID&&process.env.GITHUB_CLIENT_SECRET&&process.env.SESSION_SECRET&&process.env.GITHUB_ALLOWED_USERS&&process.env.PUBLIC_BASE_URL)});return}
  if(action==='start'){
-  if(!process.env.GITHUB_CLIENT_ID||!process.env.GITHUB_CLIENT_SECRET||!process.env.GITHUB_ALLOWED_USERS){S.respond(res,503,{error:'Autenticação não configurada'});return}
+  if(!process.env.GITHUB_CLIENT_ID||!process.env.GITHUB_CLIENT_SECRET||!process.env.GITHUB_ALLOWED_USERS||!process.env.SESSION_SECRET||!process.env.PUBLIC_BASE_URL){S.respond(res,503,{error:'Autenticação não configurada'});return}
   const state=crypto.randomBytes(24).toString('hex'),exp=Date.now()+600000;
   const origin=process.env.PUBLIC_BASE_URL;if(!origin||!/^https:\/\/[a-z0-9.-]+$/i.test(origin)){S.respond(res,503,{error:'PUBLIC_BASE_URL inválido'});return}const callback=origin+'/api/auth?action=callback';
   res.setHeader('Set-Cookie',S.cookie('tjes_login_state',S.encode({state,exp}),600));
