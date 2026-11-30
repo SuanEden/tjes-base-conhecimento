@@ -83,6 +83,135 @@ h1{margin:0;color:var(--navy);font-size:27px;line-height:1.2;font-weight:760;let
 @media(max-width:620px){.top{height:62px;padding:0 14px}.brand{gap:10px;font-size:13px}.brand small{font-size:10px}.logo{width:36px;height:36px;border-radius:10px;font-size:13px}.top-right{gap:6px}.status{padding:7px 9px;font-size:9px}.shell{min-height:calc(100vh - 62px)}main{padding:21px 13px 100px}.heading{align-items:flex-start;flex-direction:column;gap:13px;margin-bottom:18px}h1{font-size:23px}.heading .buttons{width:100%}.heading .buttons .btn{flex:1}.dashboard{padding:17px 14px;border-radius:12px}.dash-intro{align-items:flex-start}.dash-intro h2{font-size:18px}.dash-intro p:not(.eyebrow){font-size:11px}.dash-mark{display:none}.dash-search{margin:16px 0 13px}.dash-searchbar{height:45px;padding:0 9px}.dash-searchbar input{font-size:11px}.search-shortcut{display:none}.dash-metrics{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-bottom:16px}.metric{gap:8px;padding:9px}.metric-icon{width:29px;height:29px;font-size:14px}.metric strong{font-size:16px}.metric small{font-size:9px}.category-shortcuts{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.category-card{gap:7px;padding:8px}.category-card .cat-icon{width:25px;height:25px}.category-card strong{font-size:9px}.panel{border-radius:11px}.panelhead{min-height:52px;padding:13px}.search-area{padding:13px}.results-title{padding:10px 13px}.result{padding:12px}.article{padding:17px}.article h2{font-size:17px}.article pre{padding:13px;font-size:11px}.section-card{padding:16px 14px}.section-title h2{font-size:12px}.toast{right:12px;bottom:75px;left:12px;max-width:none}}
 @media(max-width:360px){.brand small{display:none}.status{display:none}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
+/* ===== TJES Institutional UI refresh · v2 ===== */
+:root{
+ --navy:#102b49;--navy-2:#173d61;--blue:#1769aa;--blue-2:#2c82c8;
+ --blue-soft:#eaf3fb;--ink:#20354a;--muted:#65798d;--line:#dce5ee;
+ --line-2:#eaf0f5;--canvas:#f2f5f9;--surface:#fff;--surface-2:#f7f9fc;
+ --radius:16px;--shadow:0 8px 26px rgba(16,43,73,.055);
+}
+body{background:var(--canvas);color:var(--ink)}
+.top{height:72px;padding:0 clamp(18px,3vw,42px);background:#fff;border-bottom:1px solid #dbe4ed;box-shadow:0 3px 16px rgba(16,43,73,.035)}
+.brand{font-size:14px;letter-spacing:-.35px}.brand small{font-size:10px;letter-spacing:.18px}
+.logo{width:40px;height:40px;border-radius:12px;background:linear-gradient(145deg,#102b49,#1d70b3);box-shadow:0 5px 14px rgba(23,105,170,.2)}
+.status{border-color:#dce8f2;background:#f4f8fc;color:#315b7d;font-size:10px;letter-spacing:.15px}
+.status:before{background:#2582c7;box-shadow:0 0 0 3px rgba(37,130,199,.12)}
+.shell{grid-template-columns:252px minmax(0,1fr);max-width:1800px;min-height:calc(100vh - 72px)}
+aside{top:72px;height:calc(100vh - 72px);padding:30px 17px 22px;background:linear-gradient(180deg,#102b49 0%,#153957 100%);border-right:0;color:#fff}
+.nav-label{margin:0 12px 12px;color:#9eb4c8;font-size:9px;letter-spacing:1.5px}
+aside a{min-height:43px;margin:3px 0;padding:10px 12px;border-radius:10px;color:#d1deea;font-size:12px;font-weight:600}
+aside a:hover{background:rgba(255,255,255,.08);color:#fff}
+aside a.current{background:rgba(81,160,220,.18);border-color:rgba(149,201,239,.2);color:#fff;font-weight:750}
+.nav-icon{font-size:16px}
+.nav-divider{margin:20px 8px;background:rgba(255,255,255,.12)}
+.nav-note{padding:15px 13px;border:1px solid rgba(255,255,255,.12);border-radius:12px;background:rgba(255,255,255,.07)}
+.nav-note strong{color:#fff;font-size:11px}.nav-note p{color:#bfd0df;font-size:10px;line-height:1.65}
+main{max-width:1500px;padding:38px clamp(22px,3.3vw,52px) 76px}
+.heading{align-items:center;margin:0 0 27px}
+.eyebrow{margin-bottom:9px;color:#347eb7;font-size:9px;letter-spacing:1.6px}
+h1{font-size:30px;letter-spacing:-1px;font-weight:780}
+.subtitle{color:#6d8092;font-size:12px;line-height:1.7}
+.btn{min-height:40px;padding:10px 15px;border-color:#d6e0e9;border-radius:9px;color:#34536e;font-size:11px;font-weight:720;box-shadow:0 1px 2px rgba(16,43,73,.025)}
+.btn:hover{background:#f6f9fc;border-color:#b9cddd;box-shadow:0 5px 14px rgba(16,43,73,.07)}
+.btn.primary{border-color:#1769aa;background:linear-gradient(135deg,#1769aa,#237bb9);box-shadow:0 5px 13px rgba(23,105,170,.18)}
+.btn.primary:hover{background:#125b96;border-color:#125b96}
+.dashboard{position:relative;margin-bottom:22px;padding:25px 27px 23px;border:1px solid #d7e5f1;border-radius:17px;background:linear-gradient(120deg,#f8fbfe 0%,#edf5fb 100%);box-shadow:0 7px 22px rgba(16,43,73,.045);overflow:hidden}
+.dashboard:before{content:"";position:absolute;inset:0 auto 0 0;width:4px;background:linear-gradient(180deg,#2b83c5,#75b5df)}
+.dash-intro h2{color:#102b49;font-size:23px;letter-spacing:-.7px;font-weight:760}
+.dash-intro p:not(.eyebrow){color:#657c91;font-size:11px}
+.dash-mark{border-color:#d8e6f1;background:#fff;color:#1e5f91;font-size:11px}
+.dash-search{margin:19px 0 16px}
+.dash-search label{color:#294a67;font-size:10px;font-weight:800}
+.dash-searchbar{height:50px;padding:0 13px 0 16px;border-color:#d0deea;border-radius:11px;box-shadow:0 3px 10px rgba(16,43,73,.045)}
+.dash-searchbar:focus-within{border-color:#5c9ac9;box-shadow:0 0 0 4px rgba(37,130,199,.12)}
+.dash-searchbar input{font-size:12px}
+.search-shortcut{border-color:#e3ebf2;background:#f7fafd;color:#6e8498}
+.dash-metrics{gap:9px;margin-bottom:19px}
+.metric{padding:11px 13px;border-color:#e0eaf2;border-radius:11px;background:rgba(255,255,255,.88)}
+.metric-icon{width:32px;height:32px;border-radius:9px;background:#eaf3fa;color:#2b75ac}
+.metric strong{font-size:17px;color:#102b49}.metric small{font-size:9px;color:#71869a}
+.dash-section-heading h3{font-size:11px;color:#244766}.dash-section-heading p{font-size:9px;color:#7d91a3}
+.text-button{font-size:10px}
+.category-shortcuts{gap:8px}
+.category-card{padding:10px 11px;border-color:#dfe9f1;border-radius:10px;background:#fff}
+.category-card:hover,.category-card:focus-visible{border-color:#a9c9e2;background:#fff;box-shadow:0 5px 14px rgba(16,43,73,.07)}
+.category-card .cat-icon{width:30px;height:30px;border-radius:9px;background:#edf5fb;color:#2875ad}
+.category-card strong{font-size:10px;color:#284862}.category-card small{font-size:9px;color:#8294a5}
+.workspace{grid-template-columns:minmax(300px,.86fr) minmax(380px,1.14fr);gap:18px}
+.panel{border:1px solid #dfe7ee;border-radius:15px;box-shadow:0 5px 20px rgba(16,43,73,.04)}
+.panelhead{min-height:58px;padding:16px 19px;background:#fff}
+.panelhead h2{font-size:12px;color:#183b5a}.panelhead span{font-size:9px;color:#8495a5}
+.search-area{padding:15px 18px;background:#fbfcfe}
+.search-area label{font-size:9px;color:#4d667d}
+.search-area select{min-height:40px;border-color:#d7e2eb;border-radius:9px;font-size:11px}
+.search-hint{font-size:9px;color:#8a9aaa}
+.results-title{padding:11px 17px;background:#f6f9fc;color:#647d93;font-size:9px}
+.results-title span:last-child{font-size:8px;letter-spacing:1px}
+.results{max-height:720px}
+.result{gap:12px;padding:13px 15px;border-bottom-color:#edf1f5}
+.result:hover{background:#f6f9fc}
+.result.active{padding-left:12px;border-left:3px solid #237bb9;background:#edf5fb}
+.rank{width:28px;height:28px;border-radius:9px;background:#f0f4f8;color:#71869a}
+.result.active .rank{background:#d8eaf8;color:#175e96}
+.result strong{font-size:11px;line-height:1.5;color:#25435e}
+.result small{font-size:9px;color:#8394a4}
+.article{padding:25px;min-height:250px}
+.article-meta{font-size:9px;letter-spacing:1px;color:#2876ad}
+.article h2{margin:11px 0;color:#102b49;font-size:20px;line-height:1.38;letter-spacing:-.55px}
+.chips{margin:14px 0 20px}
+.chip{padding:6px 9px;border-color:#dfeaf2;border-radius:7px;background:#f2f7fb;color:#4d708e;font-size:9px}
+.article h3{margin:22px 0 10px;color:#58738b;font-size:9px;letter-spacing:1px}
+.article pre{padding:19px;border:1px solid #e3eaf0;border-radius:11px;background:#f8fafc;color:#30475d;font-size:12px;line-height:1.8}
+.article-actions{padding-top:17px;margin-top:20px}
+.field label{font-size:10px;color:#34536e}
+.field input,.field textarea{border-color:#d6e1ea;border-radius:9px;font-size:12px}
+.field input:focus,.field textarea:focus{border-color:#6ba3cf;outline:3px solid rgba(37,130,199,.12)}
+.field textarea{min-height:280px}
+.section-card{margin-top:19px;padding:21px 23px}
+.section-title{gap:13px;margin-bottom:13px}
+.section-icon{width:36px;height:36px;border-radius:10px;background:#edf5fb;color:#2776ad}
+.section-title h2{font-size:12px;color:#173b5a}.section-title p{font-size:10px}
+.section-divider{background:#e8eef3}
+.footnote{margin-top:20px;padding:16px 18px;border:1px solid #dfe8ef;border-left:3px solid #4388ba;border-radius:10px;background:#f8fafc;color:#657c90;font-size:10px}
+.footnote strong{color:#284d6d}
+.toast{border:1px solid #234a68;border-radius:11px;background:#102f4c;box-shadow:0 12px 34px rgba(16,43,73,.25);font-size:11px}
+.mobile-nav{border-top-color:#dbe5ed;box-shadow:0 -6px 22px rgba(16,43,73,.06)}
+.mobile-nav a{font-size:9px;color:#647b90}
+.mobile-nav a:hover,.mobile-nav a:focus-visible{background:#eef5fa;color:#1769aa}
+@media(max-width:1180px){
+ .shell{grid-template-columns:224px minmax(0,1fr)}
+ main{padding:30px 23px 64px}
+ .workspace{grid-template-columns:minmax(270px,.84fr) minmax(330px,1.16fr)}
+}
+@media(max-width:900px){
+ .top{height:66px;padding:0 20px}
+ .shell{min-height:calc(100vh - 66px)}
+ main{padding:25px 20px 104px}
+ .workspace{grid-template-columns:minmax(0,1fr)}
+ .results{max-height:360px}
+}
+@media(max-width:620px){
+ .top{height:62px;padding:0 14px}
+ .brand{font-size:12px}.brand small{font-size:9px}
+ main{padding:20px 13px 102px}
+ .heading{gap:12px;margin-bottom:17px}
+ h1{font-size:24px}
+ .dashboard{padding:19px 15px 17px;border-radius:13px}
+ .dash-intro h2{font-size:19px}
+ .dash-intro p:not(.eyebrow){font-size:10px}
+ .dash-metrics{gap:7px}
+ .metric{padding:9px}
+ .category-shortcuts{gap:7px}
+ .category-card{padding:8px}
+ .workspace{gap:13px}
+ .panelhead{padding:13px 14px}
+ .article{padding:18px}
+ .article h2{font-size:18px}
+ .section-card{padding:17px 15px}
+}
+@media(prefers-reduced-motion:reduce){.category-card:hover,.btn:hover{transform:none}}
+
 </style>
 </head>
 <body>
@@ -91,7 +220,7 @@ h1{margin:0;color:var(--navy);font-size:27px;line-height:1.2;font-weight:760;let
   <span class="logo" aria-hidden="true">TJ</span>
   <span>Base de Conhecimento<small>Tribunal de Justiça do Estado do Espírito Santo</small></span>
  </a>
- <div class="top-right"><span class="status">Ambiente administrativo</span></div>
+ <div class="top-right"><span class="status">Biblioteca institucional</span></div>
 </header>
 <div class="shell">
  <aside aria-label="Navegação principal">
@@ -102,7 +231,7 @@ h1{margin:0;color:var(--navy);font-size:27px;line-height:1.2;font-weight:760;let
   <div class="nav-divider"></div>
   <p class="nav-label">Suporte</p>
   <a href="#ajuda"><span class="nav-icon" aria-hidden="true">ⓘ</span> Orientações de uso</a>
-  <div class="nav-note"><strong>Conhecimento compartilhado</strong><p>Consulte procedimentos e soluções atualizadas em um único lugar, com acesso rápido e navegação simples.</p></div>
+  <div class="nav-note"><strong>Conhecimento institucional</strong><p>Consulte procedimentos e soluções atualizadas em um único lugar, com acesso rápido e navegação simples.</p></div>
  </aside>
  <main id="conhecimentos">
   <div class="heading">
@@ -110,7 +239,7 @@ h1{margin:0;color:var(--navy);font-size:27px;line-height:1.2;font-weight:760;let
    <div class="buttons"><button class="btn" id="export" type="button"><span aria-hidden="true">⇩</span> Exportar backup</button><button class="btn primary" id="new" type="button"><span aria-hidden="true">＋</span> Novo conhecimento</button></div>
   </div>
   <section class="dashboard" aria-label="Visão geral da biblioteca">
-   <div class="dash-intro"><div><p class="eyebrow">Pesquisa inteligente</p><h2>O que você precisa encontrar?</h2><p>Pesquise por código, título, categoria ou conteúdo do procedimento.</p></div><span class="dash-mark">TJES <small>· Conhecimento institucional</small></span></div>
+   <div class="dash-intro"><div><p class="eyebrow">Pesquisa inteligente</p><h2>Encontre a orientação que precisa</h2><p>Acesse rapidamente procedimentos, soluções e orientações de atendimento.</p></div><span class="dash-mark">TJES <small>· Conhecimento institucional</small></span></div>
    <div class="dash-search"><label for="query">Pesquisar na biblioteca</label><div class="dash-searchbar"><span aria-hidden="true">⌕</span><input id="query" type="search" placeholder="Ex.: SATE, acesso ao sistema, redefinição de senha..." autocomplete="off" aria-label="Pesquisar conhecimentos"><button class="clear-search" id="clearSearch" type="button" aria-label="Limpar pesquisa" title="Limpar pesquisa">×</button><span class="search-shortcut">Ctrl K</span></div></div>
    <div class="dash-metrics">
     <div class="metric"><span class="metric-icon" aria-hidden="true">▤</span><div><strong id="metricRecords">—</strong><small>Conhecimentos</small></div></div>
@@ -187,7 +316,8 @@ function previewTitle(r){
  return lines.filter((line,i)=>i>0&&!/^(GSC|CRIADO EM|PUBLICADO|VISUALIZAÇÕES|USOS|ÚLTIMA|PROBLEMA|SOLUÇÃO)/i.test(line)).slice(0,2).join(' ').slice(0,160)||title;
 }
 function persist(){valid(records);localStorage.setItem(KEY,JSON.stringify({savedAt:new Date().toISOString(),records}));dirty=false}
-function categories(){const select=$('category'),prior=select.value;select.replaceChildren();const all=document.createElement('option');all.value='';all.textContent='Todas as categorias';select.append(all);for(const cat of [...new Set(records.map(x=>x.category).filter(Boolean))].sort()){const opt=document.createElement('option');opt.value=cat;opt.textContent=cat;select.append(opt)}select.value=prior&&[...select.options].some(o=>o.value===prior)?prior:'';category=select.value}function renderDashboard(){
+function categoryLabel(value){const labels={faq:'Perguntas frequentes',servicos:'Serviços',grupos:'Grupos',cat0009:'Conhecimento'};return labels[String(value||'').toLowerCase()]||String(value||'Sem categoria')}
+function categories(){const select=$('category'),prior=select.value;select.replaceChildren();const all=document.createElement('option');all.value='';all.textContent='Todas as categorias';select.append(all);for(const cat of [...new Set(records.map(x=>x.category).filter(Boolean))].sort()){const opt=document.createElement('option');opt.value=cat;opt.textContent=categoryLabel(cat);select.append(opt)}select.value=prior&&[...select.options].some(o=>o.value===prior)?prior:'';category=select.value}function renderDashboard(){
  const cats=[...new Set(records.map(x=>String(x.category||'').trim()).filter(Boolean))];
  const groups=[...new Set(records.map(x=>String(x.group||'').trim()).filter(Boolean))];
  $('metricRecords').textContent=records.length.toLocaleString('pt-BR');
@@ -197,13 +327,13 @@ function categories(){const select=$('category'),prior=select.value;select.repla
  const counts=new Map();for(const r of records){const c=String(r.category||'').trim();if(c)counts.set(c,(counts.get(c)||0)+1)}
  const host=$('categoryShortcuts');host.replaceChildren();
  const featured=[...counts.entries()].sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0],'pt-BR'));
- for(const [name,count] of featured.slice(0,8)){const b=document.createElement('button');b.type='button';b.className='category-card';const icon=document.createElement('span');icon.className='cat-icon';icon.textContent='▦';const info=document.createElement('span');const title=document.createElement('strong');title.textContent=name;const small=document.createElement('small');small.textContent=count+' conhecimentos';info.append(title,small);b.append(icon,info);b.onclick=()=>{category=name;$('category').value=name;renderList();$('results').scrollIntoView({behavior:'smooth',block:'nearest'})};host.append(b)}
+ for(const [name,count] of featured.slice(0,8)){const b=document.createElement('button');b.type='button';b.className='category-card';const icon=document.createElement('span');icon.className='cat-icon';icon.textContent='▦';const info=document.createElement('span');const title=document.createElement('strong');title.textContent=categoryLabel(name);const small=document.createElement('small');small.textContent=count+' conhecimentos';info.append(title,small);b.append(icon,info);b.onclick=()=>{category=name;$('category').value=name;selected=ranked()[0]?.r.id||null;renderList();renderArticle();$('results').scrollIntoView({behavior:'smooth',block:'nearest'})};host.append(b)}
  if(!featured.length){const p=document.createElement('span');p.className='category-loading';p.textContent='Nenhuma categoria cadastrada.';host.append(p)}
- $('showAllCategories').onclick=()=>{category='';$('category').value='';renderList();$('results').scrollIntoView({behavior:'smooth',block:'nearest'})};
+ $('showAllCategories').onclick=()=>{category='';$('category').value='';selected=ranked()[0]?.r.id||null;renderList();renderArticle();$('results').scrollIntoView({behavior:'smooth',block:'nearest'})};
 }
 function ranked(){const words=norm(query).split(/[^a-z0-9]+/).filter(Boolean);return records.map(r=>{if(category&&r.category!==category)return null;const id=norm(r.id),title=norm(previewTitle(r)+' '+r.title),body=norm(r.text),cat=norm(r.category);if(words.some(w=>!id.includes(w)&&!title.includes(w)&&!cat.includes(w)&&!body.includes(w)))return null;let rank=words.reduce((n,w)=>n+(id.includes(w)?20:0)+(title.includes(w)?10:0)+(cat.includes(w)?3:0)+(body.includes(w)?1:0),0);return {r,rank}}).filter(Boolean).sort((a,b)=>b.rank-a.rank||a.r.id.localeCompare(b.r.id,'pt-BR'))}
 function renderList(){const items=$('results');items.replaceChildren();const hits=ranked();$('count').textContent=hits.length+' de '+records.length+' artigos';$('total').textContent=records.length+' conhecimentos';if(!hits.length){const e=document.createElement('div');e.className='empty';e.textContent='Nenhum conhecimento encontrado. Experimente outra palavra-chave.';items.append(e);return}
-const frag=document.createDocumentFragment();for(let i=0;i<Math.min(hits.length,1000);i++){const {r}=hits[i],button=document.createElement('button');button.type='button';button.className='result'+(r.id===selected?' active':'');const rank=document.createElement('span');rank.className='rank';rank.textContent=String(i+1);const info=document.createElement('span');info.className='result-body';const title=document.createElement('strong');title.textContent=previewTitle(r);const sm=document.createElement('small');sm.textContent=r.id+' · '+(r.category||'Sem categoria');info.append(title,sm);button.append(rank,info);button.onclick=()=>{if(dirty&&!confirm('Há alterações não salvas. Deseja descartá-las?'))return;dirty=false;selected=r.id;mode='view';renderList();renderArticle()};frag.append(button)}items.append(frag)}
+const frag=document.createDocumentFragment();for(let i=0;i<Math.min(hits.length,1000);i++){const {r}=hits[i],button=document.createElement('button');button.type='button';button.className='result'+(r.id===selected?' active':'');const rank=document.createElement('span');rank.className='rank';rank.textContent=String(i+1);const info=document.createElement('span');info.className='result-body';const title=document.createElement('strong');title.textContent=previewTitle(r);const sm=document.createElement('small');sm.textContent=r.id+' · '+categoryLabel(r.category);info.append(title,sm);button.append(rank,info);button.onclick=()=>{if(dirty&&!confirm('Há alterações não salvas. Deseja descartá-las?'))return;dirty=false;selected=r.id;mode='view';renderList();renderArticle()};frag.append(button)}items.append(frag)}
 function button(text,style,cb){const b=document.createElement('button');b.type='button';b.className='btn '+(style||'');b.textContent=text;b.onclick=cb;return b}
 function nextKnowledgeCode(){
  let counter=1;const taken=new Set(records.map(x=>String(x.id||'').toUpperCase()));
@@ -212,18 +342,18 @@ function nextKnowledgeCode(){
 }
 function renderArticle(){const el=$('article');el.replaceChildren();$('rightTitle').textContent=mode==='edit'?'Editar conhecimento':mode==='new'?'Novo conhecimento':'Visualização do conhecimento';$('rightHint').textContent=selected||'';
 if(mode==='view'){const r=records.find(x=>x.id===selected);if(!r){const h=document.createElement('h2');h.textContent='Escolha um artigo';const p=document.createElement('p');p.className='subtitle';p.textContent='Selecione um conhecimento na lista para visualizar seu conteúdo.';el.append(h,p);return}
-const id=document.createElement('div');id.className='article-meta';id.textContent=r.id;const h=document.createElement('h2');h.textContent=previewTitle(r);const chips=document.createElement('div');chips.className='chips';for(const t of [r.category||'Sem categoria',r.group].filter(Boolean)){const span=document.createElement('span');span.className='chip';span.textContent=t;chips.append(span)}const label=document.createElement('h3');label.textContent='Conteúdo do conhecimento';const pre=document.createElement('pre');pre.textContent=r.text||'Não há conteúdo cadastrado';const acts=document.createElement('div');acts.className='article-actions';acts.append(button('Editar conhecimento','primary',()=>{mode='edit';renderArticle()}));el.append(id,h,chips,label,pre,acts);return}
+const id=document.createElement('div');id.className='article-meta';id.textContent=r.id;const h=document.createElement('h2');h.textContent=previewTitle(r);const chips=document.createElement('div');chips.className='chips';for(const t of [categoryLabel(r.category),r.group].filter(Boolean)){const span=document.createElement('span');span.className='chip';span.textContent=t;chips.append(span)}const label=document.createElement('h3');label.textContent='Conteúdo do conhecimento';const pre=document.createElement('pre');pre.textContent=r.text||'Não há conteúdo cadastrado';const acts=document.createElement('div');acts.className='article-actions';acts.append(button('Editar conhecimento','primary',()=>{mode='edit';renderArticle()}));el.append(id,h,chips,label,pre,acts);return}
 const r=mode==='new'?{id:nextKnowledgeCode(),title:'',category:'',group:'',text:'',path:'',pages:0}:records.find(x=>x.id===selected);if(!r){mode='view';renderArticle();return}const h=document.createElement('h2');h.textContent=mode==='new'?'Cadastrar conhecimento':'Modificar conhecimento';const intro=document.createElement('p');intro.className='subtitle';intro.textContent='Preencha os campos. As alterações serão salvas como rascunho local.';el.append(h,intro);
 const form=document.createElement('form');form.style.marginTop='20px';function field(name,label,value,isLong=false){const wrapper=document.createElement('div');wrapper.className='field';const lab=document.createElement('label');lab.htmlFor=name;lab.textContent=label;const input=document.createElement(isLong?'textarea':'input');input.id=name;input.value=String(value??'');input.addEventListener('input',()=>{dirty=true});input.maxLength=isLong?100000:250;input.required=['id','title','text'].includes(name);wrapper.append(lab,input);form.append(wrapper);return input}
 const codeField=field('id','Código *',r.id);codeField.readOnly=true;codeField.title=mode==='new'?'Código gerado automaticamente para o novo conhecimento.':'O código é permanente. Crie outro artigo para usar outro código.';field('title','Título *',r.title);field('categoryField','Categoria',r.category);field('group','Grupo',r.group);field('text','Conteúdo do conhecimento *',r.text,true);
 const acts=document.createElement('div');acts.className='form-actions';const save=document.createElement('button');save.className='btn primary';save.type='submit';save.textContent='Salvar rascunho';acts.append(save,button('Cancelar','',()=>{if(dirty&&!confirm('Descartar as alterações não salvas?'))return;dirty=false;mode='view';renderArticle()}));if(mode==='edit')acts.append(button('Excluir do rascunho','danger',()=>{if(!confirm('Excluir este artigo apenas do rascunho local?'))return;records=records.filter(x=>x.id!==selected);selected=null;mode='view';persist();categories();renderDashboard();renderList();renderArticle();toast('Artigo excluído do rascunho')}));form.append(acts);
 form.onsubmit=e=>{e.preventDefault();const id=$('id').value.trim(),title=$('title').value.trim(),text=$('text').value.trim();if(!id||!title||!text){toast('Preencha código, título e conteúdo');return}if(mode==='edit'&&id!==selected){toast('O código de um artigo existente não pode ser alterado');return}if(records.some(x=>x.id===id&&(mode==='new'||x.id!==selected))){toast('Este código já existe');return}const value={...r,id,title,text,category:$('categoryField').value.trim(),group:$('group').value.trim()};if(mode==='new')records.unshift(value);else records=records.map(x=>x.id===selected?value:x);selected=id;mode='view';try{persist();categories();renderDashboard();renderList();renderArticle();toast('Rascunho salvo neste navegador')}catch(err){toast('Falha ao salvar: '+err.message)}};el.append(form)}
-$('query').addEventListener('input',e=>{query=e.target.value;renderList()});
-$('clearSearch').onclick=()=>{$('query').value='';query='';renderList();$('query').focus()};
+$('query').addEventListener('input',e=>{query=e.target.value;selected=ranked()[0]?.r.id||null;renderList();renderArticle()});
+$('clearSearch').onclick=()=>{$('query').value='';query='';selected=ranked()[0]?.r.id||null;renderList();renderArticle();$('query').focus()};
 document.addEventListener('keydown',event=>{
  if((event.ctrlKey||event.metaKey)&&event.key.toLowerCase()==='k'){event.preventDefault();$('query').focus();$('query').select()}
  if(event.key==='Escape'&&document.activeElement===$('query')){$('query').value='';query='';renderList()}
-});$('category').addEventListener('change',e=>{category=e.target.value;renderList()});$('new').onclick=()=>{if(dirty&&!confirm('Descartar as alterações não salvas?'))return;dirty=false;selected=null;mode='new';renderList();renderArticle();$('id')?.focus()};$('export').onclick=()=>{if(dirty){toast('Salve ou cancele a edição antes de exportar o backup');return}try{valid(records);const data={...original,records:clone(records)},blob=new Blob([JSON.stringify(data,null,2)+'\n'],{type:'application/json'}),url=URL.createObjectURL(blob),link=document.createElement('a');link.href=url;link.download='tjes-base-rascunho.json';link.click();setTimeout(()=>URL.revokeObjectURL(url),1500);toast('Rascunho exportado; não publicado')}catch(e){toast('Não foi possível exportar: '+e.message)}};
+});$('category').addEventListener('change',e=>{category=e.target.value;selected=ranked()[0]?.r.id||null;renderList();renderArticle()});$('new').onclick=()=>{if(dirty&&!confirm('Descartar as alterações não salvas?'))return;dirty=false;selected=null;mode='new';renderList();renderArticle();$('id')?.focus()};$('export').onclick=()=>{if(dirty){toast('Salve ou cancele a edição antes de exportar o backup');return}try{valid(records);const data={...original,records:clone(records)},blob=new Blob([JSON.stringify(data,null,2)+'\n'],{type:'application/json'}),url=URL.createObjectURL(blob),link=document.createElement('a');link.href=url;link.download='tjes-base-rascunho.json';link.click();setTimeout(()=>URL.revokeObjectURL(url),1500);toast('Rascunho exportado; não publicado')}catch(e){toast('Não foi possível exportar: '+e.message)}};
 async function refreshPublication(){
  try{
   const res=await fetch('./versao.json',{cache:'no-store'});
