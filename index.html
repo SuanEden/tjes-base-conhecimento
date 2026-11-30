@@ -414,6 +414,8 @@ async function refreshPublication(){
   const response=await fetch('/api/auth?action=me',{credentials:'same-origin',cache:'no-store'});
   if(!response.ok)throw Error('Serviço não disponível');
   auth=await response.json();
+  if(auth.authenticated){const saved=(()=>{try{const value=JSON.parse(localStorage.getItem(KEY)||'null');if(value?.records)valid(value.records);return value}catch{return null}})();records=saved?.records?clone(saved.records):clone(original.records);categories();groups();renderDashboard();renderList();renderArticle();renderAdminDashboard();
+  }else{records=clone(original.records);dirty=false;mode='view';categories();groups();renderDashboard();renderList();renderArticle();renderAdminDashboard()}
   if(auth.authenticated){
    $('pubStatus').textContent='Conectado como '+auth.login+' · Base v'+(publishedVersion||'?')+'. As alterações só são publicadas após sua confirmação.';
    $('publish').hidden=false;$('logout').hidden=false;$('login').hidden=true;renderAdminDashboard();
@@ -472,7 +474,7 @@ $('reset').onclick=()=>{
  try{localStorage.removeItem(KEY);records=clone(original.records);dirty=false;selected=null;mode='view';categories();groups();renderDashboard();renderList();renderArticle();renderAdminDashboard();toast('Base publicada restaurada neste navegador')}catch(error){toast('Falha ao restaurar: '+error.message)}
 };
 window.addEventListener('beforeunload',event=>{if(dirty){event.preventDefault();event.returnValue=''}});
-(async()=>{try{const res=await fetch('./biblioteca-tjes.json',{cache:'no-cache'});if(!res.ok)throw Error('Biblioteca indisponível');const raw=await res.text();original=JSON.parse(raw);valid(original.records);baseBlobSha=await gitBlobSha(raw);let saved;try{saved=JSON.parse(localStorage.getItem(KEY)||'null');if(saved?.records)valid(saved.records)}catch{saved=null}records=saved?.records||clone(original.records);categories();groups();renderDashboard();renderList();renderArticle();renderAdminDashboard();void refreshPublication()}catch(err){$('total').textContent='Indisponível';$('results').textContent='Não foi possível carregar os artigos: '+err.message}})();
+(async()=>{try{const res=await fetch('./biblioteca-tjes.json',{cache:'no-cache'});if(!res.ok)throw Error('Biblioteca indisponível');const raw=await res.text();original=JSON.parse(raw);valid(original.records);baseBlobSha=await gitBlobSha(raw);records=clone(original.records);categories();groups();renderDashboard();renderList();renderArticle();renderAdminDashboard();void refreshPublication()}catch(err){$('total').textContent='Indisponível';$('results').textContent='Não foi possível carregar os artigos: '+err.message}})();
 })();
 </script>
 </body>
