@@ -80,7 +80,7 @@ h1{margin:0;color:var(--navy);font-size:27px;line-height:1.2;font-weight:760;let
 .mobile-nav{display:none}
 @media(max-width:1180px){.shell{grid-template-columns:218px minmax(0,1fr)}main{padding:28px 22px 56px}.workspace{grid-template-columns:minmax(260px,.82fr) minmax(320px,1.18fr)}.category-shortcuts{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:900px){.top{height:68px;padding:0 20px}.shell{display:block;min-height:calc(100vh - 68px)}aside{display:none}main{padding:25px 20px 100px}.mobile-nav{position:fixed;z-index:40;right:0;bottom:0;left:0;display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:8px max(12px,env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));border-top:1px solid var(--line);background:rgba(255,255,255,.97);backdrop-filter:blur(16px)}.mobile-nav a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:47px;border-radius:8px;color:#718397;text-decoration:none;font-size:9px;font-weight:700}.mobile-nav a:hover,.mobile-nav a:focus-visible{background:#f1f6fa;color:var(--blue)}.mobile-nav .nav-icon{font-size:16px}.workspace{grid-template-columns:minmax(0,1fr)}.results{max-height:350px}.article{min-height:190px}}
-@media(max-width:620px){.top{height:62px;padding:0 14px}.brand{gap:10px;font-size:13px}.brand small{font-size:10px}.logo{width:36px;height:36px;border-radius:10px;font-size:13px}.top-right{gap:6px}.status{padding:7px 9px;font-size:9px}.shell{min-height:calc(100vh - 62px)}main{padding:21px 13px 100px}.heading{align-items:flex-start;flex-direction:column;gap:13px;margin-bottom:18px}h1{font-size:23px}.heading .buttons{width:100%}.heading .buttons .btn{flex:1}.dashboard{padding:17px 14px;border-radius:12px}.dash-intro{align-items:flex-start}.dash-intro h2{font-size:18px}.dash-intro p:not(.eyebrow){font-size:11px}.dash-mark{display:none}.dash-search{margin:16px 0 13px}.dash-searchbar{height:45px;padding:0 9px}.dash-searchbar input{font-size:11px}.search-shortcut{display:none}.dash-metrics{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-bottom:16px}.metric{gap:8px;padding:9px}.metric-icon{width:29px;height:29px;font-size:14px}.metric strong{font-size:16px}.metric small{font-size:9px}.category-shortcuts{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.category-card{gap:7px;padding:8px}.category-card .cat-icon{width:25px;height:25px}.category-card strong{font-size:9px}.panel{border-radius:11px}.panelhead{min-height:52px;padding:13px}.search-area{padding:13px}.results-title{padding:10px 13px}.result{padding:12px}.article{padding:17px}.article h2{font-size:17px}.article pre{padding:13px;font-size:11px}.section-card{padding:16px 14px}.section-title h2{font-size:12px}.toast{right:12px;bottom:75px;left:12px;max-width:none}}
+@media(max-width:620px){.top{height:62px;padding:0 14px}.top-right .status{display:none}.brand{gap:10px;font-size:13px}.brand small{font-size:10px}.logo{width:36px;height:36px;border-radius:10px;font-size:13px}.top-right{gap:6px}.status{padding:7px 9px;font-size:9px}.shell{min-height:calc(100vh - 62px)}main{padding:21px 13px 100px}.heading{align-items:flex-start;flex-direction:column;gap:13px;margin-bottom:18px}h1{font-size:23px}.heading .buttons{width:100%}.heading .buttons .btn{flex:1}.dashboard{padding:17px 14px;border-radius:12px}.dash-intro{align-items:flex-start}.dash-intro h2{font-size:18px}.dash-intro p:not(.eyebrow){font-size:11px}.dash-mark{display:none}.dash-search{margin:16px 0 13px}.dash-searchbar{height:45px;padding:0 9px}.dash-searchbar input{font-size:11px}.search-shortcut{display:none}.dash-metrics{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-bottom:16px}.metric{gap:8px;padding:9px}.metric-icon{width:29px;height:29px;font-size:14px}.metric strong{font-size:16px}.metric small{font-size:9px}.category-shortcuts{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.category-card{gap:7px;padding:8px}.category-card .cat-icon{width:25px;height:25px}.category-card strong{font-size:9px}.panel{border-radius:11px}.panelhead{min-height:52px;padding:13px}.search-area{padding:13px}.results-title{padding:10px 13px}.result{padding:12px}.article{padding:17px}.article h2{font-size:17px}.article pre{padding:13px;font-size:11px}.section-card{padding:16px 14px}.section-title h2{font-size:12px}.toast{right:12px;bottom:75px;left:12px;max-width:none}}
 @media(max-width:360px){.brand small{display:none}.status{display:none}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
 
@@ -212,6 +212,44 @@ h1{font-size:30px;letter-spacing:-1px;font-weight:780}
 }
 @media(prefers-reduced-motion:reduce){.category-card:hover,.btn:hover{transform:none}}
 
+
+/* ===== Atlas-inspired library workspace ===== */
+:root{--surface-raised:#fff;--accent-line:#dce8e2;--admin-accent:#1769aa}
+.top-right{gap:10px}.admin-top{min-height:38px;padding:8px 12px;border:1px solid #dbe6ee;border-radius:9px;background:#fff;color:#31536e;font-size:11px;font-weight:750}.admin-top:hover{background:#f2f7fb;border-color:#b9d0e2}
+.admin-nav{margin-top:4px!important}.admin-nav[hidden]{display:none!important}
+.search-filters{display:grid;grid-template-columns:1fr 1fr 150px;gap:9px;margin-top:10px}
+.search-filters label{display:grid;gap:6px;color:#60778d;font-size:10px;font-weight:700}
+.search-filters select{width:100%;min-height:38px;padding:8px 10px;border:1px solid #d7e2eb;border-radius:9px;background:#fff;color:#34516a;font-size:11px}
+.result-excerpt{display:-webkit-box;overflow:hidden;margin-top:6px;color:#72869a;font-size:10px;line-height:1.55;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.result-meta{display:flex;gap:7px;flex-wrap:wrap;margin-top:6px;color:#8a9aab;font-size:9px}
+.admin-area{margin-top:22px;scroll-margin-top:90px}
+.admin-head{display:flex;align-items:flex-start;justify-content:space-between;gap:18px;margin-bottom:14px}
+.admin-head h2{margin:0;color:#163b5c;font-size:17px;letter-spacing:-.35px}
+.admin-head p{margin:5px 0 0;color:#72869a;font-size:11px;line-height:1.6}
+.admin-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:13px}
+.admin-card{min-width:0;padding:16px;border:1px solid #e0e8ef;border-radius:13px;background:#fff;box-shadow:0 5px 18px rgba(16,43,73,.035)}
+.admin-card-head{display:flex;align-items:center;gap:9px;margin-bottom:12px;color:#315675;font-size:11px;font-weight:800}
+.admin-card-icon{width:30px;height:30px;display:grid;place-items:center;border-radius:9px;background:#edf4fa;color:#2773aa;font-size:14px}
+.admin-card strong{display:block;color:#153b5b;font-size:19px;font-variant-numeric:tabular-nums}
+.admin-card small{display:block;margin-top:4px;color:#7d90a2;font-size:10px;line-height:1.5}
+.admin-card p{margin:0;color:#647d93;font-size:10px;line-height:1.6}
+.admin-status{display:flex;align-items:center;gap:8px;margin-top:10px;padding:9px 10px;border:1px solid #e1eaf1;border-radius:9px;background:#f7fafc;color:#526e86;font-size:10px;line-height:1.5}
+.admin-status:before{content:"";width:7px;height:7px;flex:none;border-radius:50%;background:#9aa9b7}
+.admin-status[data-state="ok"]:before{background:#249765;box-shadow:0 0 0 3px #2497651c}
+.admin-status[data-state="warning"]:before{background:#c48b24;box-shadow:0 0 0 3px #c48b241c}
+.admin-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:13px}
+.admin-actions .btn{min-height:37px}
+.admin-detail{margin-top:12px;padding:14px 15px;border:1px solid #e4ebf1;border-radius:11px;background:#fbfcfe}
+.admin-detail h3{margin:0 0 6px;color:#294c69;font-size:11px}
+.admin-detail p{margin:0;color:#788b9d;font-size:10px;line-height:1.65}
+.admin-login-card{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px;border:1px solid #d9e6f0;border-radius:12px;background:linear-gradient(120deg,#f7fbfe,#eef5fb)}
+.admin-login-card strong{display:block;color:#1b4567;font-size:12px}.admin-login-card p{margin:5px 0 0;color:#71869a;font-size:10px;line-height:1.6}
+.admin-only{display:none!important}.is-admin .admin-only{display:inline-flex!important}
+.is-admin .admin-only-block{display:block!important}
+@media(max-width:980px){.admin-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){.search-filters{grid-template-columns:1fr 1fr}.search-filters label:last-child{grid-column:1/-1}.admin-grid{grid-template-columns:1fr 1fr}.admin-card{padding:13px}.admin-head{flex-direction:column}.admin-login-card{align-items:flex-start;flex-direction:column}.admin-top{padding:7px 9px;font-size:10px}}
+@media(max-width:390px){.admin-grid{grid-template-columns:1fr}.search-filters{grid-template-columns:1fr}}
+
 </style>
 </head>
 <body>
@@ -220,23 +258,23 @@ h1{font-size:30px;letter-spacing:-1px;font-weight:780}
   <span class="logo" aria-hidden="true">TJ</span>
   <span>Base de Conhecimento<small>Tribunal de Justiça do Estado do Espírito Santo</small></span>
  </a>
- <div class="top-right"><span class="status">Biblioteca institucional</span></div>
+ <div class="top-right"><span class="status">Biblioteca institucional</span><a class="admin-top" href="#admin">Área administrativa</a></div>
 </header>
 <div class="shell">
  <aside aria-label="Navegação principal">
   <p class="nav-label">Biblioteca</p>
   <a class="current" href="#conhecimentos" aria-current="page"><span class="nav-icon" aria-hidden="true">⌂</span> Visão geral</a>
   <a href="#publication"><span class="nav-icon" aria-hidden="true">⇧</span> Publicação oficial</a>
-  <a href="#backup"><span class="nav-icon" aria-hidden="true">▤</span> Backup e restauração</a>
+  <a href="#admin"><span class="nav-icon" aria-hidden="true">⚙</span> Administração</a>
   <div class="nav-divider"></div>
   <p class="nav-label">Suporte</p>
   <a href="#ajuda"><span class="nav-icon" aria-hidden="true">ⓘ</span> Orientações de uso</a>
-  <div class="nav-note"><strong>Conhecimento institucional</strong><p>Consulte procedimentos e soluções atualizadas em um único lugar, com acesso rápido e navegação simples.</p></div>
+  <div class="nav-note"><strong>Biblioteca TJES</strong><p>Consulte procedimentos e soluções atualizadas em um único lugar, com acesso rápido e navegação simples.</p></div>
  </aside>
  <main id="conhecimentos">
   <div class="heading">
    <div><p class="eyebrow">Biblioteca institucional · TJES</p><h1>Base de Conhecimento</h1><p class="subtitle">Encontre procedimentos, orientações e soluções para apoiar os atendimentos.</p></div>
-   <div class="buttons"><button class="btn" id="export" type="button"><span aria-hidden="true">⇩</span> Exportar backup</button><button class="btn primary" id="new" type="button"><span aria-hidden="true">＋</span> Novo conhecimento</button></div>
+   <div class="buttons"><button class="btn primary admin-only" id="new" type="button"><span aria-hidden="true">＋</span> Novo conhecimento</button></div>
   </div>
   <section class="dashboard" aria-label="Visão geral da biblioteca">
    <div class="dash-intro"><div><p class="eyebrow">Pesquisa inteligente</p><h2>Encontre a orientação que precisa</h2><p>Acesse rapidamente procedimentos, soluções e orientações de atendimento.</p></div><span class="dash-mark">TJES <small>· Conhecimento institucional</small></span></div>
@@ -252,7 +290,11 @@ h1{font-size:30px;letter-spacing:-1px;font-weight:780}
   <div class="workspace">
    <section class="panel" aria-label="Pesquisar e selecionar conhecimentos">
     <div class="panelhead"><h2>Resultados da pesquisa</h2><span id="total">Carregando…</span></div>
-    <div class="search-area"><label for="category">Categoria</label><select id="category"><option value="">Todas as categorias</option></select><p class="search-hint">Os resultados são organizados por relevância.</p></div>
+    <div class="search-area"><div class="search-filters">
+<label for="category">Categoria<select id="category"><option value="">Todas as categorias</option></select></label>
+<label for="groupFilter">Grupo<select id="groupFilter"><option value="">Todos os grupos</option></select></label>
+<label for="sortResults">Ordenar por<select id="sortResults"><option value="relevance">Relevância</option><option value="title">Título A–Z</option><option value="code">Código</option></select></label>
+</div><p class="search-hint">Pesquise por código, título, categoria, grupo ou qualquer trecho do conteúdo. Os acentos são desconsiderados.</p></div>
     <div class="results-title"><span id="count" role="status" aria-live="polite">Conhecimentos disponíveis</span><span>LISTA DE ARTIGOS</span></div>
     <div class="results" id="results" aria-label="Lista de conhecimentos"></div>
    </section>
@@ -261,31 +303,38 @@ h1{font-size:30px;letter-spacing:-1px;font-weight:780}
     <div class="article" id="article"><h2>Selecione um conhecimento</h2><p class="subtitle">O conteúdo completo, as orientações e os procedimentos serão exibidos aqui.</p></div>
    </section>
   </div>
-  <section class="panel section-card" id="publication" aria-labelledby="publicationTitle">
-   <div class="section-title"><span class="section-icon" aria-hidden="true">⇧</span><div><h2 id="publicationTitle">Publicação oficial</h2><p>Gerencie a publicação da biblioteca central. A operação exige autenticação e autorização.</p></div></div>
-   <p class="subtitle" id="pubStatus" role="status" aria-live="polite">Verificando se a publicação segura está disponível…</p>
-   <div class="buttons" style="margin-top:14px"><button class="btn" type="button" id="login" hidden>Entrar com GitHub</button><button class="btn primary" type="button" id="publish" hidden>Publicar alterações</button><button class="btn" type="button" id="logout" hidden>Sair da conta</button></div>
-   <div class="section-divider"></div>
-   <p class="subtitle">Somente usuários autorizados podem publicar. Os rascunhos locais não são enviados automaticamente.</p>
+  <section class="admin-area" id="admin" aria-labelledby="adminTitle">
+   <div class="admin-head"><div><p class="eyebrow">Área restrita · TJES</p><h2 id="adminTitle">Administração da biblioteca</h2><p>Gerencie conhecimentos, rascunhos, cópias de segurança e publicação oficial em um único lugar.</p></div><span class="chip" id="adminRole">Acesso de leitura</span></div>
+   <div class="admin-grid">
+    <article class="admin-card"><div class="admin-card-head"><span class="admin-card-icon">▤</span>Biblioteca publicada</div><strong id="adminPublishedCount">—</strong><small>Conhecimentos na versão oficial</small><div class="admin-status" id="adminConnection" data-state="warning">Verificando serviço administrativo…</div></article>
+    <article class="admin-card"><div class="admin-card-head"><span class="admin-card-icon">✎</span>Rascunho deste navegador</div><strong id="adminDraftCount">0</strong><small id="adminDraftCaption">Nenhuma alteração local pendente</small><div class="admin-status" id="adminDraftState">As alterações ficam neste dispositivo até serem publicadas.</div></article>
+    <article class="admin-card"><div class="admin-card-head"><span class="admin-card-icon">◷</span>Versão da biblioteca</div><strong id="adminVersion">—</strong><small id="adminVersionCaption">Manifesto da base central</small><div class="admin-status" id="adminUserState">Acesso administrativo não autenticado.</div></article>
+   </div>
+   <div class="panel section-card" id="publication" aria-labelledby="publicationTitle">
+    <div class="section-title"><span class="section-icon" aria-hidden="true">⇧</span><div><h2 id="publicationTitle">Acesso e publicação</h2><p>Autenticação individual, controle de autorização e publicação protegida da base central.</p></div></div>
+    <div class="admin-login-card"><div><strong id="adminLoginTitle">Entre para administrar a biblioteca</strong><p id="pubStatus" role="status" aria-live="polite">Verificando disponibilidade da autenticação segura…</p></div><div class="admin-actions"><button class="btn primary" type="button" id="login" hidden>Entrar com GitHub</button><button class="btn primary" type="button" id="publish" hidden>Publicar alterações</button><button class="btn" type="button" id="logout" hidden>Sair da conta</button></div></div>
+    <div class="admin-detail"><h3>Proteção de publicação</h3><p>A publicação exige uma conta GitHub autorizada, sessão segura, validação de integridade e conferência da versão de origem. Se outra pessoa publicar primeiro, o sistema bloqueia a sobrescrita e pede para atualizar a base.</p></div>
+   </div>
+   <div class="panel section-card" id="backup" aria-labelledby="backupTitle">
+    <div class="section-title"><span class="section-icon" aria-hidden="true">▤</span><div><h2 id="backupTitle">Backup e recuperação</h2><p>Ferramentas de segurança para proteger o conteúdo antes de alterações.</p></div></div>
+    <div class="admin-actions"><button class="btn admin-only" type="button" id="export">⇩ Exportar backup</button><button class="btn admin-only" type="button" id="import">Importar backup JSON</button><button class="btn admin-only" type="button" id="reset">Restaurar base publicada</button><input type="file" id="file" accept=".json,application/json" hidden></div>
+    <div class="admin-detail"><h3>Como os rascunhos funcionam</h3><p>Os rascunhos são armazenados localmente neste navegador. Eles não são compartilhados automaticamente entre computadores ou usuários. Exporte um backup antes de trocar de dispositivo. Somente a ação explícita de publicação atualiza a biblioteca central.</p></div>
+   </div>
+   <div class="footnote"><strong>Permissões:</strong> qualquer pessoa pode consultar e pesquisar os conhecimentos. Criar, editar, excluir rascunhos, importar backups e publicar alterações exige autenticação administrativa.</div>
   </section>
-  <section class="panel section-card" id="backup" aria-labelledby="backupTitle">
-   <div class="section-title"><span class="section-icon" aria-hidden="true">▤</span><div><h2 id="backupTitle">Backup e restauração</h2><p>Preserve uma cópia de segurança antes de alterações relevantes.</p></div></div>
-   <p class="subtitle">Importar um backup substitui apenas o rascunho armazenado neste navegador. Restaurar a base publicada descarta os rascunhos locais.</p>
-   <div class="buttons" style="margin-top:14px"><button class="btn" type="button" id="import">Importar backup JSON</button><button class="btn" type="button" id="reset">Restaurar base publicada</button><input type="file" id="file" accept=".json,application/json" hidden></div>
-  </section>
-  <div class="footnote" id="ajuda"><strong>Orientações de uso:</strong> pesquise um conhecimento, selecione o resultado e utilize <strong>Editar conhecimento</strong> para criar um rascunho. As alterações ficam neste navegador até a publicação oficial. Exporte um backup para preservar seu trabalho ou compartilhar uma cópia com outro responsável.</div>
+  <div class="footnote" id="ajuda"><strong>Orientações de uso:</strong> pesquise um conhecimento, selecione o resultado e administradores autenticados podem utilizar <strong>Editar conhecimento</strong> para criar um rascunho. As alterações ficam neste navegador até a publicação oficial. Exporte um backup para preservar seu trabalho ou compartilhar uma cópia com outro responsável.</div>
  </main>
 </div>
 <nav class="mobile-nav" aria-label="Navegação rápida">
  <a href="#conhecimentos"><span class="nav-icon" aria-hidden="true">⌂</span>Biblioteca</a>
- <a href="#publication"><span class="nav-icon" aria-hidden="true">⇧</span>Publicação</a>
- <a href="#backup"><span class="nav-icon" aria-hidden="true">▤</span>Backup</a>
+ <a href="#admin"><span class="nav-icon" aria-hidden="true">⚙</span>Administração</a>
+ <a href="#backup"><span class="nav-icon" aria-hidden="true">▤</span>Backup
  <a href="#ajuda"><span class="nav-icon" aria-hidden="true">ⓘ</span>Ajuda</a>
 </nav>
 <div id="toast" class="toast" hidden role="status" aria-live="polite"></div>
 <script>
 (()=>{'use strict';
-const $=id=>document.getElementById(id),KEY='tjes_admin_rascunho_v1';let original=null,records=[],selected=null,mode='view',query='',category='',dirty=false,auth=null,publishedVersion=null,baseBlobSha=null;
+const $=id=>document.getElementById(id),KEY='tjes_admin_rascunho_v1';let original=null,records=[],selected=null,mode='view',query='',category='',groupFilter='',sortMode='relevance',dirty=false,auth=null,publishedVersion=null,baseBlobSha=null;
 const norm=s=>String(s??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 const clone=x=>JSON.parse(JSON.stringify(x));
 function toast(t){let e=$('toast');e.textContent=t;e.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>e.hidden=true,3500)}
@@ -315,8 +364,9 @@ function previewTitle(r){
  const lines=String(r.text||'').split('\n').map(x=>x.trim()).filter(Boolean);
  return lines.filter((line,i)=>i>0&&!/^(GSC|CRIADO EM|PUBLICADO|VISUALIZAÇÕES|USOS|ÚLTIMA|PROBLEMA|SOLUÇÃO)/i.test(line)).slice(0,2).join(' ').slice(0,160)||title;
 }
-function persist(){valid(records);localStorage.setItem(KEY,JSON.stringify({savedAt:new Date().toISOString(),records}));dirty=false}
+function persist(){if(!auth?.authenticated)throw Error('Acesso administrativo necessário');valid(records);localStorage.setItem(KEY,JSON.stringify({savedAt:new Date().toISOString(),records}));dirty=false;renderAdminDashboard()}
 function categoryLabel(value){const labels={faq:'Perguntas frequentes',servicos:'Serviços',grupos:'Grupos',cat0009:'Conhecimento'};return labels[String(value||'').toLowerCase()]||String(value||'Sem categoria')}
+function groups(){const select=$('groupFilter'),prior=select.value;select.replaceChildren();const all=document.createElement('option');all.value='';all.textContent='Todos os grupos';select.append(all);for(const value of [...new Set(records.map(x=>String(x.group||'').trim()).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'pt-BR'))){const option=document.createElement('option');option.value=value;option.textContent=value;select.append(option)}select.value=prior&&[...select.options].some(o=>o.value===prior)?prior:'';groupFilter=select.value}
 function categories(){const select=$('category'),prior=select.value;select.replaceChildren();const all=document.createElement('option');all.value='';all.textContent='Todas as categorias';select.append(all);for(const cat of [...new Set(records.map(x=>x.category).filter(Boolean))].sort()){const opt=document.createElement('option');opt.value=cat;opt.textContent=categoryLabel(cat);select.append(opt)}select.value=prior&&[...select.options].some(o=>o.value===prior)?prior:'';category=select.value}function renderDashboard(){
  const cats=[...new Set(records.map(x=>String(x.category||'').trim()).filter(Boolean))];
  const groups=[...new Set(records.map(x=>String(x.group||'').trim()).filter(Boolean))];
@@ -331,9 +381,9 @@ function categories(){const select=$('category'),prior=select.value;select.repla
  if(!featured.length){const p=document.createElement('span');p.className='category-loading';p.textContent='Nenhuma categoria cadastrada.';host.append(p)}
  $('showAllCategories').onclick=()=>{category='';$('category').value='';selected=ranked()[0]?.r.id||null;renderList();renderArticle();$('results').scrollIntoView({behavior:'smooth',block:'nearest'})};
 }
-function ranked(){const words=norm(query).split(/[^a-z0-9]+/).filter(Boolean);return records.map(r=>{if(category&&r.category!==category)return null;const id=norm(r.id),title=norm(previewTitle(r)+' '+r.title),body=norm(r.text),cat=norm(r.category);if(words.some(w=>!id.includes(w)&&!title.includes(w)&&!cat.includes(w)&&!body.includes(w)))return null;let rank=words.reduce((n,w)=>n+(id.includes(w)?20:0)+(title.includes(w)?10:0)+(cat.includes(w)?3:0)+(body.includes(w)?1:0),0);return {r,rank}}).filter(Boolean).sort((a,b)=>b.rank-a.rank||a.r.id.localeCompare(b.r.id,'pt-BR'))}
+function ranked(){const words=norm(query).split(/[^a-z0-9]+/).filter(Boolean);const phrase=norm(query).trim();const hits=records.map(r=>{if(category&&r.category!==category)return null;if(groupFilter&&String(r.group||'')!==groupFilter)return null;const id=norm(r.id),title=norm(previewTitle(r)+' '+r.title),body=norm(r.text),cat=norm(r.category),group=norm(r.group),all=[id,title,cat,group,body].join(' ');if(words.some(w=>!all.includes(w)))return null;let score=words.reduce((n,w)=>n+(id===w?100:id.startsWith(w)?45:id.includes(w)?24:0)+(title.startsWith(w)?35:title.includes(w)?16:0)+(cat.includes(w)?8:0)+(group.includes(w)?7:0)+(body.includes(w)?1:0),0);if(phrase&&title.includes(phrase))score+=60;if(phrase&&id===phrase)score+=120;return {r,rank:score}}).filter(Boolean);if(sortMode==='title')return hits.sort((a,b)=>previewTitle(a.r).localeCompare(previewTitle(b.r),'pt-BR'));if(sortMode==='code')return hits.sort((a,b)=>a.r.id.localeCompare(b.r.id,'pt-BR'));return hits.sort((a,b)=>b.rank-a.rank||previewTitle(a.r).localeCompare(previewTitle(b.r),'pt-BR'))}
 function renderList(){const items=$('results');items.replaceChildren();const hits=ranked();$('count').textContent=hits.length+' de '+records.length+' artigos';$('total').textContent=records.length+' conhecimentos';if(!hits.length){const e=document.createElement('div');e.className='empty';e.textContent='Nenhum conhecimento encontrado. Experimente outra palavra-chave.';items.append(e);return}
-const frag=document.createDocumentFragment();for(let i=0;i<Math.min(hits.length,1000);i++){const {r}=hits[i],button=document.createElement('button');button.type='button';button.className='result'+(r.id===selected?' active':'');const rank=document.createElement('span');rank.className='rank';rank.textContent=String(i+1);const info=document.createElement('span');info.className='result-body';const title=document.createElement('strong');title.textContent=previewTitle(r);const sm=document.createElement('small');sm.textContent=r.id+' · '+categoryLabel(r.category);info.append(title,sm);button.append(rank,info);button.onclick=()=>{if(dirty&&!confirm('Há alterações não salvas. Deseja descartá-las?'))return;dirty=false;selected=r.id;mode='view';renderList();renderArticle()};frag.append(button)}items.append(frag)}
+const frag=document.createDocumentFragment();for(let i=0;i<Math.min(hits.length,1000);i++){const {r}=hits[i],button=document.createElement('button');button.type='button';button.className='result'+(r.id===selected?' active':'');const rank=document.createElement('span');rank.className='rank';rank.textContent=String(i+1);const info=document.createElement('span');info.className='result-body';const title=document.createElement('strong');title.textContent=previewTitle(r);const sm=document.createElement('small');sm.textContent=r.id+' · '+categoryLabel(r.category);const excerpt=document.createElement('span');excerpt.className='result-excerpt';excerpt.textContent=String(r.text||'').replace(/\\s+/g,' ').trim().slice(0,180);info.append(title,sm,excerpt);button.append(rank,info);button.onclick=()=>{if(dirty&&!confirm('Há alterações não salvas. Deseja descartá-las?'))return;dirty=false;selected=r.id;mode='view';renderList();renderArticle()};frag.append(button)}items.append(frag)}
 function button(text,style,cb){const b=document.createElement('button');b.type='button';b.className='btn '+(style||'');b.textContent=text;b.onclick=cb;return b}
 function nextKnowledgeCode(){
  let counter=1;const taken=new Set(records.map(x=>String(x.id||'').toUpperCase()));
@@ -342,18 +392,19 @@ function nextKnowledgeCode(){
 }
 function renderArticle(){const el=$('article');el.replaceChildren();$('rightTitle').textContent=mode==='edit'?'Editar conhecimento':mode==='new'?'Novo conhecimento':'Visualização do conhecimento';$('rightHint').textContent=selected||'';
 if(mode==='view'){const r=records.find(x=>x.id===selected);if(!r){const h=document.createElement('h2');h.textContent='Escolha um artigo';const p=document.createElement('p');p.className='subtitle';p.textContent='Selecione um conhecimento na lista para visualizar seu conteúdo.';el.append(h,p);return}
-const id=document.createElement('div');id.className='article-meta';id.textContent=r.id;const h=document.createElement('h2');h.textContent=previewTitle(r);const chips=document.createElement('div');chips.className='chips';for(const t of [categoryLabel(r.category),r.group].filter(Boolean)){const span=document.createElement('span');span.className='chip';span.textContent=t;chips.append(span)}const label=document.createElement('h3');label.textContent='Conteúdo do conhecimento';const pre=document.createElement('pre');pre.textContent=r.text||'Não há conteúdo cadastrado';const acts=document.createElement('div');acts.className='article-actions';acts.append(button('Editar conhecimento','primary',()=>{mode='edit';renderArticle()}));el.append(id,h,chips,label,pre,acts);return}
-const r=mode==='new'?{id:nextKnowledgeCode(),title:'',category:'',group:'',text:'',path:'',pages:0}:records.find(x=>x.id===selected);if(!r){mode='view';renderArticle();return}const h=document.createElement('h2');h.textContent=mode==='new'?'Cadastrar conhecimento':'Modificar conhecimento';const intro=document.createElement('p');intro.className='subtitle';intro.textContent='Preencha os campos. As alterações serão salvas como rascunho local.';el.append(h,intro);
+const id=document.createElement('div');id.className='article-meta';id.textContent=r.id;const h=document.createElement('h2');h.textContent=previewTitle(r);const chips=document.createElement('div');chips.className='chips';for(const t of [categoryLabel(r.category),r.group].filter(Boolean)){const span=document.createElement('span');span.className='chip';span.textContent=t;chips.append(span)}const label=document.createElement('h3');label.textContent='Conteúdo do conhecimento';const pre=document.createElement('pre');pre.textContent=r.text||'Não há conteúdo cadastrado';const acts=document.createElement('div');acts.className='article-actions';if(auth?.authenticated)acts.append(button('Editar conhecimento','primary',()=>{mode='edit';renderArticle()}));el.append(id,h,chips,label,pre,acts);return}
+if(!auth?.authenticated){mode='view';toast('Entre como administrador para alterar conhecimentos');renderArticle();return}const r=mode==='new'?{id:nextKnowledgeCode(),title:'',category:'',group:'',text:'',path:'',pages:0}:records.find(x=>x.id===selected);if(!r){mode='view';renderArticle();return}const h=document.createElement('h2');h.textContent=mode==='new'?'Cadastrar conhecimento':'Modificar conhecimento';const intro=document.createElement('p');intro.className='subtitle';intro.textContent='Preencha os campos. As alterações serão salvas como rascunho local.';el.append(h,intro);
 const form=document.createElement('form');form.style.marginTop='20px';function field(name,label,value,isLong=false){const wrapper=document.createElement('div');wrapper.className='field';const lab=document.createElement('label');lab.htmlFor=name;lab.textContent=label;const input=document.createElement(isLong?'textarea':'input');input.id=name;input.value=String(value??'');input.addEventListener('input',()=>{dirty=true});input.maxLength=isLong?100000:250;input.required=['id','title','text'].includes(name);wrapper.append(lab,input);form.append(wrapper);return input}
 const codeField=field('id','Código *',r.id);codeField.readOnly=true;codeField.title=mode==='new'?'Código gerado automaticamente para o novo conhecimento.':'O código é permanente. Crie outro artigo para usar outro código.';field('title','Título *',r.title);field('categoryField','Categoria',r.category);field('group','Grupo',r.group);field('text','Conteúdo do conhecimento *',r.text,true);
-const acts=document.createElement('div');acts.className='form-actions';const save=document.createElement('button');save.className='btn primary';save.type='submit';save.textContent='Salvar rascunho';acts.append(save,button('Cancelar','',()=>{if(dirty&&!confirm('Descartar as alterações não salvas?'))return;dirty=false;mode='view';renderArticle()}));if(mode==='edit')acts.append(button('Excluir do rascunho','danger',()=>{if(!confirm('Excluir este artigo apenas do rascunho local?'))return;records=records.filter(x=>x.id!==selected);selected=null;mode='view';persist();categories();renderDashboard();renderList();renderArticle();toast('Artigo excluído do rascunho')}));form.append(acts);
-form.onsubmit=e=>{e.preventDefault();const id=$('id').value.trim(),title=$('title').value.trim(),text=$('text').value.trim();if(!id||!title||!text){toast('Preencha código, título e conteúdo');return}if(mode==='edit'&&id!==selected){toast('O código de um artigo existente não pode ser alterado');return}if(records.some(x=>x.id===id&&(mode==='new'||x.id!==selected))){toast('Este código já existe');return}const value={...r,id,title,text,category:$('categoryField').value.trim(),group:$('group').value.trim()};if(mode==='new')records.unshift(value);else records=records.map(x=>x.id===selected?value:x);selected=id;mode='view';try{persist();categories();renderDashboard();renderList();renderArticle();toast('Rascunho salvo neste navegador')}catch(err){toast('Falha ao salvar: '+err.message)}};el.append(form)}
+const acts=document.createElement('div');acts.className='form-actions';const save=document.createElement('button');save.className='btn primary';save.type='submit';save.textContent='Salvar rascunho';acts.append(save,button('Cancelar','',()=>{if(dirty&&!confirm('Descartar as alterações não salvas?'))return;dirty=false;mode='view';renderArticle()}));if(mode==='edit')acts.append(button('Excluir do rascunho','danger',()=>{if(!auth?.authenticated){toast('Acesso administrativo necessário');return}if(!confirm('Excluir este artigo apenas do rascunho local?'))return;records=records.filter(x=>x.id!==selected);selected=null;mode='view';persist();categories();groups();renderDashboard();renderList();renderArticle();renderAdminDashboard();toast('Artigo excluído do rascunho')}));form.append(acts);
+form.onsubmit=e=>{e.preventDefault();if(!auth?.authenticated){toast('Acesso administrativo necessário');return}const id=$('id').value.trim(),title=$('title').value.trim(),text=$('text').value.trim();if(!id||!title||!text){toast('Preencha código, título e conteúdo');return}if(mode==='edit'&&id!==selected){toast('O código de um artigo existente não pode ser alterado');return}if(records.some(x=>x.id===id&&(mode==='new'||x.id!==selected))){toast('Este código já existe');return}const value={...r,id,title,text,category:$('categoryField').value.trim(),group:$('group').value.trim()};if(mode==='new')records.unshift(value);else records=records.map(x=>x.id===selected?value:x);selected=id;mode='view';try{persist();categories();groups();renderDashboard();renderList();renderArticle();renderAdminDashboard();toast('Rascunho salvo neste navegador')}catch(err){toast('Falha ao salvar: '+err.message)}};el.append(form)}
 $('query').addEventListener('input',e=>{query=e.target.value;selected=ranked()[0]?.r.id||null;renderList();renderArticle()});
 $('clearSearch').onclick=()=>{$('query').value='';query='';selected=ranked()[0]?.r.id||null;renderList();renderArticle();$('query').focus()};
 document.addEventListener('keydown',event=>{
  if((event.ctrlKey||event.metaKey)&&event.key.toLowerCase()==='k'){event.preventDefault();$('query').focus();$('query').select()}
  if(event.key==='Escape'&&document.activeElement===$('query')){$('query').value='';query='';renderList()}
-});$('category').addEventListener('change',e=>{category=e.target.value;selected=ranked()[0]?.r.id||null;renderList();renderArticle()});$('new').onclick=()=>{if(dirty&&!confirm('Descartar as alterações não salvas?'))return;dirty=false;selected=null;mode='new';renderList();renderArticle();$('id')?.focus()};$('export').onclick=()=>{if(dirty){toast('Salve ou cancele a edição antes de exportar o backup');return}try{valid(records);const data={...original,records:clone(records)},blob=new Blob([JSON.stringify(data,null,2)+'\n'],{type:'application/json'}),url=URL.createObjectURL(blob),link=document.createElement('a');link.href=url;link.download='tjes-base-rascunho.json';link.click();setTimeout(()=>URL.revokeObjectURL(url),1500);toast('Rascunho exportado; não publicado')}catch(e){toast('Não foi possível exportar: '+e.message)}};
+});$('category').addEventListener('change',e=>{category=e.target.value;selected=ranked()[0]?.r.id||null;renderList();renderArticle()});$('groupFilter').addEventListener('change',e=>{groupFilter=e.target.value;selected=ranked()[0]?.r.id||null;renderList();renderArticle()});$('sortResults').addEventListener('change',e=>{sortMode=e.target.value;selected=ranked()[0]?.r.id||null;renderList();renderArticle()});$('new').onclick=()=>{if(!auth?.authenticated){toast('Acesso administrativo necessário');return}if(dirty&&!confirm('Descartar as alterações não salvas?'))return;dirty=false;selected=null;mode='new';renderList();renderArticle();$('id')?.focus()};$('export').onclick=()=>{if(!auth?.authenticated){toast('Acesso administrativo necessário');return}if(dirty){toast('Salve ou cancele a edição antes de exportar o backup');return}try{valid(records);const data={...original,records:clone(records)},blob=new Blob([JSON.stringify(data,null,2)+'\n'],{type:'application/json'}),url=URL.createObjectURL(blob),link=document.createElement('a');link.href=url;link.download='tjes-base-rascunho.json';link.click();setTimeout(()=>URL.revokeObjectURL(url),1500);toast('Rascunho exportado; não publicado')}catch(e){toast('Não foi possível exportar: '+e.message)}};
+function renderAdminDashboard(){const count=original?.records?.length||records.length;$('adminPublishedCount').textContent=count.toLocaleString('pt-BR');$('adminDraftCount').textContent=records.length.toLocaleString('pt-BR');const changed=!!original&&JSON.stringify(records)!==JSON.stringify(original.records);$('adminDraftCaption').textContent=changed?'Há diferenças entre o rascunho e a base publicada':'Nenhuma alteração pendente';$('adminDraftState').textContent=changed?'Existem alterações locais que ainda não foram publicadas.':'O conteúdo local corresponde à base carregada.';$('adminVersion').textContent=publishedVersion?'v'+publishedVersion:'—';$('adminVersionCaption').textContent=publishedVersion?'Versão oficial identificada':'Versão oficial ainda não consultada';const yes=!!auth?.authenticated;document.body.classList.toggle('is-admin',yes);$('adminRole').textContent=yes?'Administrador · '+auth.login:'Acesso de leitura';$('adminUserState').textContent=yes?'Sessão administrativa ativa para '+auth.login+'.':'Acesso administrativo não autenticado.';$('adminConnection').dataset.state=auth?.configured?'ok':'warning';$('adminConnection').textContent=auth?.configured?'Serviço de autenticação configurado':'Servidor administrativo ainda não configurado';$('new').hidden=!yes;$('export').hidden=!yes;$('import').hidden=!yes;$('reset').hidden=!yes;$('login').hidden=yes||!auth?.configured;$('logout').hidden=!yes;$('publish').hidden=!yes||!changed;$('adminLoginTitle').textContent=yes?'Você está autenticado como '+auth.login:'Entre para administrar a biblioteca';}
 async function refreshPublication(){
  try{
   const res=await fetch('./versao.json',{cache:'no-store'});
@@ -363,15 +414,17 @@ async function refreshPublication(){
   const response=await fetch('/api/auth?action=me',{credentials:'same-origin',cache:'no-store'});
   if(!response.ok)throw Error('Serviço não disponível');
   auth=await response.json();
+  if(auth.authenticated){const saved=(()=>{try{const value=JSON.parse(localStorage.getItem(KEY)||'null');if(value?.records)valid(value.records);return value}catch{return null}})();records=saved?.records?clone(saved.records):clone(original.records);categories();groups();renderDashboard();renderList();renderArticle();renderAdminDashboard();
+  }else{records=clone(original.records);dirty=false;mode='view';categories();groups();renderDashboard();renderList();renderArticle();renderAdminDashboard()}
   if(auth.authenticated){
    $('pubStatus').textContent='Conectado como '+auth.login+' · Base v'+(publishedVersion||'?')+'. As alterações só são publicadas após sua confirmação.';
-   $('publish').hidden=false;$('logout').hidden=false;$('login').hidden=true;
+   $('publish').hidden=false;$('logout').hidden=false;$('login').hidden=true;renderAdminDashboard();
   }else if(auth.configured){
    $('pubStatus').textContent='Entre com sua conta GitHub autorizada para publicar as alterações.';
-   $('login').hidden=false;$('publish').hidden=true;$('logout').hidden=true;
+   $('login').hidden=false;$('publish').hidden=true;$('logout').hidden=true;renderAdminDashboard();
   }else{
    $('pubStatus').textContent='Publicação protegida ainda não configurada. A consulta e os rascunhos continuam funcionando.';
-   $('login').hidden=true;$('publish').hidden=true;$('logout').hidden=true;
+   $('login').hidden=true;$('publish').hidden=true;$('logout').hidden=true;auth={authenticated:false,configured:false};renderAdminDashboard();renderAdminDashboard();
   }
  }catch{
   $('pubStatus').textContent='Modo de consulta e rascunho. Publicação segura disponível após configurar o servidor administrativo.';
@@ -392,14 +445,14 @@ $('publish').onclick=async()=>{
   const response=await fetch('/api/publish',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json','X-TJES-CSRF':auth.csrf},body:JSON.stringify({expectedVersion:publishedVersion,expectedDataSha:baseBlobSha,library:{...original,records}})});
   const data=await response.json();
   if(!response.ok)throw Error(data.error||'Falha HTTP '+response.status);
-  publishedVersion=data.version;baseBlobSha=data.dataBlobSha;original={...original,records:clone(records)};
+  publishedVersion=data.version;baseBlobSha=data.dataBlobSha;original={...original,records:clone(records)};renderAdminDashboard();
   localStorage.removeItem(KEY);
   $('pubStatus').textContent='Versão '+data.version+' publicada com sucesso por '+auth.login+'.';
   toast('Publicação oficial concluída · v'+data.version);
  }catch(err){$('pubStatus').textContent='Publicação não realizada: '+err.message;toast('Não publicado. Seu rascunho foi preservado.')}
  finally{$('publish').disabled=false}
 };
-$('import').onclick=()=>{if(dirty&&!confirm('Descartar a edição não salva antes de importar?'))return;if(dirty){dirty=false;mode='view';renderArticle()}$('file').click()};
+$('import').onclick=()=>{if(!auth?.authenticated){toast('Acesso administrativo necessário');return}if(dirty&&!confirm('Descartar a edição não salva antes de importar?'))return;if(dirty){dirty=false;mode='view';renderArticle()}$('file').click()};
 $('file').addEventListener('change',async e=>{
  const file=e.target.files?.[0];if(!file)return;
  try{
@@ -410,18 +463,19 @@ $('file').addEventListener('change',async e=>{
   if(!confirm('Importar '+payload.records.length+' artigos e substituir TODOS os rascunhos deste navegador?'))return;
   const updated=clone(payload.records);const previous=records;records=updated;
   try{persist()}catch(error){records=previous;throw error}
-  selected=null;mode='view';categories();renderDashboard();renderList();renderArticle();toast('Backup importado apenas para este navegador');
+  selected=null;mode='view';categories();groups();renderDashboard();renderList();renderArticle();renderAdminDashboard();toast('Backup importado apenas para este navegador');
  }catch(error){toast('Importação cancelada: '+error.message)}
  finally{e.target.value=''}
 });
 $('reset').onclick=()=>{
+ if(!auth?.authenticated){toast('Acesso administrativo necessário');return}
  if(!original)return;
  if(dirty&&!confirm('Descartar a edição não salva e restaurar a base publicada?'))return;
  if(!confirm('Apagar todos os rascunhos locais e restaurar os artigos da base publicada?'))return;
- try{localStorage.removeItem(KEY);records=clone(original.records);dirty=false;selected=null;mode='view';categories();renderDashboard();renderList();renderArticle();toast('Base publicada restaurada neste navegador')}catch(error){toast('Falha ao restaurar: '+error.message)}
+ try{localStorage.removeItem(KEY);records=clone(original.records);dirty=false;selected=null;mode='view';categories();groups();renderDashboard();renderList();renderArticle();renderAdminDashboard();toast('Base publicada restaurada neste navegador')}catch(error){toast('Falha ao restaurar: '+error.message)}
 };
 window.addEventListener('beforeunload',event=>{if(dirty){event.preventDefault();event.returnValue=''}});
-(async()=>{try{const res=await fetch('./biblioteca-tjes.json',{cache:'no-cache'});if(!res.ok)throw Error('Biblioteca indisponível');const raw=await res.text();original=JSON.parse(raw);valid(original.records);baseBlobSha=await gitBlobSha(raw);let saved;try{saved=JSON.parse(localStorage.getItem(KEY)||'null');if(saved?.records)valid(saved.records)}catch{saved=null}records=saved?.records||clone(original.records);categories();renderDashboard();renderList();renderArticle();void refreshPublication()}catch(err){$('total').textContent='Indisponível';$('results').textContent='Não foi possível carregar os artigos: '+err.message}})();
+(async()=>{try{const res=await fetch('./biblioteca-tjes.json',{cache:'no-cache'});if(!res.ok)throw Error('Biblioteca indisponível');const raw=await res.text();original=JSON.parse(raw);valid(original.records);baseBlobSha=await gitBlobSha(raw);records=clone(original.records);categories();groups();renderDashboard();renderList();renderArticle();renderAdminDashboard();void refreshPublication()}catch(err){$('total').textContent='Indisponível';$('results').textContent='Não foi possível carregar os artigos: '+err.message}})();
 })();
 </script>
 </body>

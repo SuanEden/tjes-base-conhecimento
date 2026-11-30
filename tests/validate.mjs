@@ -33,6 +33,9 @@ test('Backend aceita biblioteca válida e rejeita dados incompatíveis',()=>{
  const duplicate=library.records.map(r=>({...r}));
  duplicate[1].id=duplicate[0].id;
  assert.throws(()=>validLibrary({...library,records:duplicate}),/duplicado/);
+ const caseDuplicate=library.records.map(r=>({...r}));
+ caseDuplicate[1].id=caseDuplicate[0].id.toLowerCase();
+ assert.throws(()=>validLibrary({...library,records:caseDuplicate}),/duplicado/);
  assert.throws(()=>validLibrary({...library,records:[]}),/Biblioteca inválida/);
  const invalid=library.records.map(r=>({...r}));
  invalid[0].id='@invalid';
@@ -75,10 +78,10 @@ test('SHA calculado pelo painel corresponde ao blob Git da biblioteca',async()=>
 
 test('Redesign mantém os pontos de integração da interface',()=>{
  const html=readFileSync(new URL('../index.html',import.meta.url),'utf8');
- for(const id of ['query','clearSearch','category','results','article','new','export','publication','pubStatus','login','publish','logout','backup','import','reset','file','ajuda','toast']){
+ for(const id of ['query','clearSearch','category','groupFilter','sortResults','results','article','new','export','admin','adminRole','adminPublishedCount','adminDraftCount','adminVersion','publication','pubStatus','login','publish','logout','backup','import','reset','file','ajuda','toast']){
   assert.ok(html.includes('id="'+id+'"')||html.includes("id='"+id+"'"),'ID obrigatório: '+id);
  }
- for(const target of ['conhecimentos','publication','backup','ajuda']){
+ for(const target of ['conhecimentos','admin','publication','backup','ajuda']){
   assert.ok(html.includes('href="#'+target+'"'),'Navegação para #'+target);
  }
 });
@@ -95,4 +98,25 @@ test('Atalhos de pesquisa e proteção de rascunhos estão presentes',()=>{
  assert.ok(html.includes('clearSearch'));
  assert.ok(html.includes('event.metaKey'));
  assert.ok(html.includes('Salve ou cancele a edição antes de exportar o backup'));
+});
+
+test('Área administrativa protege operações de escrita por sessão',()=>{
+ const html=readFileSync(new URL('../index.html',import.meta.url),'utf8');
+ const auth=readFileSync(new URL('../api/auth.js',import.meta.url),'utf8');
+ const publish=readFileSync(new URL('../api/publish.js',import.meta.url),'utf8');
+ assert.match(html,/if\(!auth\?\.authenticated\)\{mode='view'/);
+ assert.match(html,/auth\?\.authenticated\)acts\.append\(button\('Editar conhecimento'/);
+ assert.match(html,/renderAdminDashboard\(\)/);
+ assert.match(auth,/GITHUB_ALLOWED_USERS/);
+ assert.match(auth,/SESSION_SECRET/);
+ assert.match(auth,/PUBLIC_BASE_URL/);
+ assert.match(publish,/S\.session\(req\)/);
+ assert.match(publish,/x-tjes-csrf/);
+});
+test('Pesquisa oferece filtros por categoria e grupo e ordenação',()=>{
+ const html=readFileSync(new URL('../index.html',import.meta.url),'utf8');
+ assert.match(html,/id="groupFilter"/);
+ assert.match(html,/id="sortResults"/);
+ assert.match(html,/function groups\(\)/);
+ assert.match(html,/function ranked\(\)/);
 });
