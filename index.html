@@ -1,4 +1,4 @@
-<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Central de Conhecimento TJES</title><style>:root{font-family:"Segoe UI",Arial,sans-serif;color:#243447;background:#f5f7fa}*{box-sizing:border-box}body{margin:0}button,input,textarea,select{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #7db0e4;outline-offset:2px}
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Central de Conhecimento TJES</title><style>[hidden]{display:none!important}:root{font-family:"Segoe UI",Arial,sans-serif;color:#243447;background:#f5f7fa}*{box-sizing:border-box}body{margin:0}button,input,textarea,select{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #7db0e4;outline-offset:2px}
 .top{height:68px;display:flex;align-items:center;justify-content:space-between;background:#fff;border-bottom:1px solid #d9e1ea;padding:0 30px;gap:12px}.brand{display:flex;align-items:center;gap:12px;font-weight:750;color:#183b5c}.logo{background:#1f619f;border-radius:8px;padding:10px 12px;color:white;letter-spacing:.4px}.top small{font-size:12px;color:#7b8998}.status{font-size:12px;border-radius:20px;background:#fff7df;color:#86620e;padding:7px 11px;font-weight:700}
 .shell{display:grid;grid-template-columns:214px minmax(0,1fr);min-height:calc(100vh - 68px)}aside{background:#fff;border-right:1px solid #dfe5ed;padding:27px 14px}aside h2{font-size:11px;letter-spacing:1.3px;text-transform:uppercase;color:#94a1b1;margin:4px 13px 18px}aside a{display:block;border-radius:8px;padding:12px 14px;text-decoration:none;color:#4f6175;font-weight:600;margin-bottom:6px}aside a.current{background:#eaf2fb;color:#215f9d}aside p{font-size:12px;color:#8492a2;line-height:1.6;margin:30px 13px}
 main{padding:32px 36px;max-width:1600px;width:100%;margin:0 auto}.heading{display:flex;align-items:flex-start;justify-content:space-between;gap:18px;margin-bottom:24px}.eyebrow{font-size:11px;text-transform:uppercase;letter-spacing:1.6px;color:#6c879f;font-weight:800;margin:0 0 8px}h1{font-size:26px;margin:0 0 7px;letter-spacing:-.5px}p{line-height:1.5}.subtitle{margin:0;color:#788699;font-size:14px}.buttons{display:flex;gap:9px;flex-wrap:wrap}.btn{border:1px solid #cad5e2;background:white;color:#31516f;border-radius:8px;padding:10px 13px;font-weight:650;font-size:13px}.btn:hover{background:#edf4fc}.btn.primary{background:#246aaa;border-color:#246aaa;color:white}.btn.primary:hover{background:#19588e}.btn.danger{color:#a83f43}.btn:disabled{opacity:.5;cursor:not-allowed}
@@ -29,17 +29,17 @@ main{padding:25px;max-width:1350px}
 @media(max-width:860px){.shell{grid-template-columns:160px minmax(0,1fr)}.workspace{grid-template-columns:1fr}main{padding:16px}}
 @media(max-width:580px){.shell{display:block}aside{display:flex;overflow:auto;gap:6px;padding:8px}aside h2,aside p{display:none}aside a{white-space:nowrap;width:auto;padding:10px;font-size:12px}aside a.current{padding-left:6px}main{padding:10px}.top{padding:10px}.heading{gap:12px}.buttons{width:100%}}
 </style></head>
-<body><header class="top"><div class="brand"><div class="logo">TJ</div><div>Central de Conhecimento<br><small>Gestão de artigos · TJES</small></div></div><span class="status">Ambiente de rascunho</span></header>
-<div class="shell"><aside aria-label="Navegação"><h2>◉ TJES • Conhecimento</h2><a class="current" href="#conhecimentos" aria-current="page">▣ Base de Conhecimento</a><a href="#backup">⇩ Importar e exportar</a><a href="#ajuda">ⓘ Como usar</a><p>Gerencie a biblioteca com a mesma navegação familiar do sistema de contingência.</p></aside>
-<main id="conhecimentos"><div class="heading"><div><p class="eyebrow">Biblioteca institucional</p><h1>Pesquisa de conhecimentos</h1><p class="subtitle">Encontre artigos e edite informações em poucos passos.</p></div><div class="buttons"><button class="btn" id="export" type="button">⇩ Exportar backup</button><button class="btn primary" id="new" type="button">+ Novo conhecimento</button></div></div>
+<body><header class="top"><div class="brand"><div class="logo">TJ</div><div>Central de Conhecimento<br><small>Gestão de artigos · TJES</small></div></div><div><span class="status" id="sourceStatus">Consulta</span> <button class="btn" id="adminMenu" aria-label="Opções administrativas" type="button">⋯</button></div></header>
+<div class="shell"><aside aria-label="Navegação"><h2>◉ TJES • Conhecimento</h2><a class="current" href="#conhecimentos" aria-current="page">▣ Base de Conhecimento</a><a href="#ajuda">ⓘ Como usar</a><p>Gerencie a biblioteca com a mesma navegação familiar do sistema de contingência.</p></aside>
+<main id="conhecimentos"><div class="heading"><div><p class="eyebrow">Biblioteca institucional</p><h1>Pesquisa de conhecimentos</h1><p class="subtitle">Encontre artigos da base central.</p></div><div class="buttons"><button class="btn" id="export" type="button">⇩ Exportar backup</button><button class="btn primary" id="new" hidden type="button">+ Novo conhecimento</button></div></div>
 <div class="workspace"><section class="panel" aria-label="Pesquisar e selecionar artigos"><div class="panelhead"><h2>Localizar artigo</h2><span id="total">Carregando…</span></div>
 <div class="search-area"><label for="query">Palavras-chave ou código</label><div class="searchbar"><input id="query" type="search" placeholder="Ex.: PJe, senha, SATE0719" autocomplete="off"></div><label for="category" style="margin-top:15px">Categoria</label><select id="category"><option value="">Todas as categorias</option></select><p class="search-hint">A lista é ordenada pela relevância da pesquisa.</p></div>
 <div class="results-title"><span id="count" role="status">Artigos disponíveis</span><span>RESULTADOS</span></div><div class="results" id="results"></div></section>
 <section class="panel" aria-label="Leitura ou edição do artigo"><div class="panelhead"><h2 id="rightTitle">Visualização do conhecimento</h2><span id="rightHint">Selecione um resultado</span></div><div class="article" id="article"><h2>Escolha um artigo</h2><p class="subtitle">Selecione um conhecimento nos resultados ao lado para visualizar seu conteúdo.</p></div></section></div>
-<section class="panel" id="publication" style="padding:19px;margin-top:20px"><h2 style="margin:0 0 8px">Publicação oficial</h2><p class="subtitle" id="pubStatus" role="status">Verificando se a publicação segura está disponível…</p><div class="buttons" style="margin-top:15px"><button class="btn" type="button" id="login" hidden>Entrar com GitHub</button><button class="btn primary" type="button" id="publish" hidden>Publicar alterações</button><button class="btn" type="button" id="logout" hidden>Sair da conta</button></div><p class="subtitle" style="margin-top:12px">Somente usuários autorizados podem publicar. O backup local não é enviado automaticamente.</p></section><section class="panel" id="backup" style="padding:19px;margin-top:20px"><h2 style="margin:0 0 8px">Importar e exportar</h2><p class="subtitle">Faça um backup antes de grandes alterações. A importação substitui apenas o rascunho deste navegador.</p><div class="buttons" style="margin-top:15px"><button class="btn" type="button" id="import">Importar backup JSON</button><button class="btn" type="button" id="reset">Restaurar base publicada</button><input type="file" id="file" accept=".json,application/json" hidden></div></section><div class="footnote" id="ajuda"><strong>Como usar:</strong> digite um termo, selecione o artigo e clique em <strong>Editar conhecimento</strong>. Após salvar, as alterações ficam somente neste navegador. Para revisão, utilize <strong>Exportar rascunho</strong>. Nenhuma alteração é enviada automaticamente ao GitHub.</div></main></div><div id="toast" class="toast" hidden role="status" aria-live="polite"></div>
+<div class="footnote" id="ajuda">Pesquise e selecione um artigo para consultar. Alterações administrativas exigem autenticação.</div></main></div><div id="toast" class="toast" hidden role="status" aria-live="polite"></div>
 <script>
 (()=>{'use strict';
-const $=id=>document.getElementById(id),KEY='tjes_admin_rascunho_v1';let original=null,records=[],selected=null,mode='view',query='',category='',dirty=false,auth=null,publishedVersion=null,baseBlobSha=null;
+const $=id=>document.getElementById(id);let original=null,records=[],selected=null,mode='view',query='',category='',dirty=false,auth=null,busy=false,online=false,expires=0,sessionTimer;
 const norm=s=>String(s??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 const clone=x=>JSON.parse(JSON.stringify(x));
 function toast(t){let e=$('toast');e.textContent=t;e.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>e.hidden=true,3500)}
@@ -55,21 +55,12 @@ function valid(rows){
   ids.add(r.id.toUpperCase());
  }
 }
-async function gitBlobSha(text){
- if(!globalThis.crypto?.subtle)throw Error('Navegador sem suporte à verificação de integridade');
- const bytes=new TextEncoder().encode(text),header=new TextEncoder().encode('blob '+bytes.length+'\0');
- const full=new Uint8Array(header.length+bytes.length);
- full.set(header);full.set(bytes,header.length);
- const digest=await crypto.subtle.digest('SHA-1',full);
- return [...new Uint8Array(digest)].map(x=>x.toString(16).padStart(2,'0')).join('');
-}
 function previewTitle(r){
  const title=String(r.title||r.id||'').trim(),id=String(r.id||'');
  if(!title.startsWith(id)||!/[·—-]/.test(title.slice(id.length)))return title;
  const lines=String(r.text||'').split('\n').map(x=>x.trim()).filter(Boolean);
  return lines.filter((line,i)=>i>0&&!/^(GSC|CRIADO EM|PUBLICADO|VISUALIZAÇÕES|USOS|ÚLTIMA|PROBLEMA|SOLUÇÃO)/i.test(line)).slice(0,2).join(' ').slice(0,160)||title;
 }
-function persist(){valid(records);localStorage.setItem(KEY,JSON.stringify({savedAt:new Date().toISOString(),records}));dirty=false}
 function categories(){const select=$('category'),prior=select.value;select.replaceChildren();const all=document.createElement('option');all.value='';all.textContent='Todas as categorias';select.append(all);for(const cat of [...new Set(records.map(x=>x.category).filter(Boolean))].sort()){const opt=document.createElement('option');opt.value=cat;opt.textContent=cat;select.append(opt)}select.value=prior&&[...select.options].some(o=>o.value===prior)?prior:'';category=select.value}
 function ranked(){const words=norm(query).split(/[^a-z0-9]+/).filter(Boolean);return records.map(r=>{if(category&&r.category!==category)return null;const id=norm(r.id),title=norm(previewTitle(r)+' '+r.title),body=norm(r.text),cat=norm(r.category);if(words.some(w=>!id.includes(w)&&!title.includes(w)&&!cat.includes(w)&&!body.includes(w)))return null;let rank=words.reduce((n,w)=>n+(id.includes(w)?20:0)+(title.includes(w)?10:0)+(cat.includes(w)?3:0)+(body.includes(w)?1:0),0);return {r,rank}}).filter(Boolean).sort((a,b)=>b.rank-a.rank||a.r.id.localeCompare(b.r.id,'pt-BR'))}
 function renderList(){const items=$('results');items.replaceChildren();const hits=ranked();$('count').textContent=hits.length+' de '+records.length+' artigos';$('total').textContent=records.length+' conhecimentos';if(!hits.length){const e=document.createElement('div');e.className='empty';e.textContent='Nenhum conhecimento encontrado. Experimente outra palavra-chave.';items.append(e);return}
@@ -82,79 +73,26 @@ function nextKnowledgeCode(){
 }
 function renderArticle(){const el=$('article');el.replaceChildren();$('rightTitle').textContent=mode==='edit'?'Editar conhecimento':mode==='new'?'Novo conhecimento':'Visualização do conhecimento';$('rightHint').textContent=selected||'';
 if(mode==='view'){const r=records.find(x=>x.id===selected);if(!r){const h=document.createElement('h2');h.textContent='Escolha um artigo';const p=document.createElement('p');p.className='subtitle';p.textContent='Selecione um conhecimento na lista para visualizar seu conteúdo.';el.append(h,p);return}
-const id=document.createElement('div');id.className='article-meta';id.textContent=r.id;const h=document.createElement('h2');h.textContent=previewTitle(r);const chips=document.createElement('div');chips.className='chips';for(const t of [r.category||'Sem categoria',r.group].filter(Boolean)){const span=document.createElement('span');span.className='chip';span.textContent=t;chips.append(span)}const label=document.createElement('h3');label.textContent='Conteúdo do conhecimento';const pre=document.createElement('pre');pre.textContent=r.text||'Não há conteúdo cadastrado';const acts=document.createElement('div');acts.className='article-actions';acts.append(button('Editar conhecimento','primary',()=>{mode='edit';renderArticle()}));el.append(id,h,chips,label,pre,acts);return}
-const r=mode==='new'?{id:nextKnowledgeCode(),title:'',category:'',group:'',text:'',path:'',pages:0}:records.find(x=>x.id===selected);if(!r){mode='view';renderArticle();return}const h=document.createElement('h2');h.textContent=mode==='new'?'Cadastrar conhecimento':'Modificar conhecimento';const intro=document.createElement('p');intro.className='subtitle';intro.textContent='Preencha os campos. As alterações serão salvas como rascunho local.';el.append(h,intro);
-const form=document.createElement('form');form.style.marginTop='20px';function field(name,label,value,isLong=false){const wrapper=document.createElement('div');wrapper.className='field';const lab=document.createElement('label');lab.htmlFor=name;lab.textContent=label;const input=document.createElement(isLong?'textarea':'input');input.id=name;input.value=String(value??'');input.addEventListener('input',()=>{dirty=true});input.maxLength=isLong?100000:250;input.required=['id','title','text'].includes(name);wrapper.append(lab,input);form.append(wrapper);return input}
+const id=document.createElement('div');id.className='article-meta';id.textContent=r.id;const h=document.createElement('h2');h.textContent=previewTitle(r);const chips=document.createElement('div');chips.className='chips';for(const t of [r.category||'Sem categoria',r.group].filter(Boolean)){const span=document.createElement('span');span.className='chip';span.textContent=t;chips.append(span)}const label=document.createElement('h3');label.textContent='Conteúdo do conhecimento';const pre=document.createElement('pre');pre.textContent=r.text||'Não há conteúdo cadastrado';const acts=document.createElement('div');acts.className='article-actions';if(isAdmin())acts.append(button('Editar conhecimento','primary',()=>{mode='edit';renderArticle()}));el.append(id,h,chips,label,pre,acts);return}
+const r=mode==='new'?{id:nextKnowledgeCode(),title:'',category:'',group:'',text:'',path:'',pages:0}:records.find(x=>x.id===selected);if(!r){mode='view';renderArticle();return}const h=document.createElement('h2');h.textContent=mode==='new'?'Cadastrar conhecimento':'Modificar conhecimento';const intro=document.createElement('p');intro.className='subtitle';intro.textContent='Preencha os campos. As alterações serão gravadas na base central.';el.append(h,intro);
+const form=document.createElement('form');form.style.marginTop='20px';function field(name,label,value,isLong=false){const wrapper=document.createElement('div');wrapper.className='field';const lab=document.createElement('label');lab.htmlFor=name;lab.textContent=label;const input=document.createElement(isLong?'textarea':'input');input.id=name;input.value=String(value??'');input.addEventListener('input',()=>{dirty=true});input.maxLength=isLong?50000:250;input.required=['id','title','text','categoryField'].includes(name);wrapper.append(lab,input);form.append(wrapper);return input}
 const codeField=field('id','Código *',r.id);codeField.readOnly=true;codeField.title=mode==='new'?'Código gerado automaticamente para o novo conhecimento.':'O código é permanente. Crie outro artigo para usar outro código.';field('title','Título *',r.title);field('categoryField','Categoria',r.category);field('group','Grupo',r.group);field('text','Conteúdo do conhecimento *',r.text,true);
-const acts=document.createElement('div');acts.className='form-actions';const save=document.createElement('button');save.className='btn primary';save.type='submit';save.textContent='Salvar rascunho';acts.append(save,button('Cancelar','',()=>{if(dirty&&!confirm('Descartar as alterações não salvas?'))return;dirty=false;mode='view';renderArticle()}));if(mode==='edit')acts.append(button('Excluir do rascunho','danger',()=>{if(!confirm('Excluir este artigo apenas do rascunho local?'))return;records=records.filter(x=>x.id!==selected);selected=null;mode='view';persist();categories();renderList();renderArticle();toast('Artigo excluído do rascunho')}));form.append(acts);
-form.onsubmit=e=>{e.preventDefault();const id=$('id').value.trim(),title=$('title').value.trim(),text=$('text').value.trim();if(!id||!title||!text){toast('Preencha código, título e conteúdo');return}if(mode==='edit'&&id!==selected){toast('O código de um artigo existente não pode ser alterado');return}if(records.some(x=>x.id===id&&(mode==='new'||x.id!==selected))){toast('Este código já existe');return}const value={...r,id,title,text,category:$('categoryField').value.trim(),group:$('group').value.trim()};if(mode==='new')records.unshift(value);else records=records.map(x=>x.id===selected?value:x);selected=id;mode='view';try{persist();categories();renderList();renderArticle();toast('Rascunho salvo neste navegador')}catch(err){toast('Falha ao salvar: '+err.message)}};el.append(form)}
-$('query').addEventListener('input',e=>{query=e.target.value;renderList()});$('category').addEventListener('change',e=>{category=e.target.value;renderList()});$('new').onclick=()=>{if(dirty&&!confirm('Descartar as alterações não salvas?'))return;dirty=false;selected=null;mode='new';renderList();renderArticle();$('id')?.focus()};$('export').onclick=()=>{try{valid(records);const data={...original,records:clone(records)},blob=new Blob([JSON.stringify(data,null,2)+'\n'],{type:'application/json'}),url=URL.createObjectURL(blob),link=document.createElement('a');link.href=url;link.download='tjes-base-rascunho.json';link.click();setTimeout(()=>URL.revokeObjectURL(url),1500);toast('Rascunho exportado; não publicado')}catch(e){toast('Não foi possível exportar: '+e.message)}};
-async function refreshPublication(){
- try{
-  const res=await fetch('./versao.json',{cache:'no-store'});
-  if(res.ok){const data=await res.json();if(Number.isSafeInteger(data.contentVersion))publishedVersion=data.contentVersion}
- }catch{}
- try{
-  const response=await fetch('/api/auth?action=me',{credentials:'same-origin',cache:'no-store'});
-  if(!response.ok)throw Error('Serviço não disponível');
-  auth=await response.json();
-  if(auth.authenticated){
-   $('pubStatus').textContent='Conectado como '+auth.login+' · Base v'+(publishedVersion||'?')+'. As alterações só são publicadas após sua confirmação.';
-   $('publish').hidden=false;$('logout').hidden=false;$('login').hidden=true;
-  }else if(auth.configured){
-   $('pubStatus').textContent='Entre com sua conta GitHub autorizada para publicar as alterações.';
-   $('login').hidden=false;$('publish').hidden=true;$('logout').hidden=true;
-  }else{
-   $('pubStatus').textContent='Publicação protegida ainda não configurada. A consulta e os rascunhos continuam funcionando.';
-   $('login').hidden=true;$('publish').hidden=true;$('logout').hidden=true;
-  }
- }catch{
-  $('pubStatus').textContent='Modo de consulta e rascunho. Publicação segura disponível após configurar o servidor administrativo.';
-  $('login').hidden=true;$('publish').hidden=true;$('logout').hidden=true;
- }
-}
-$('login').onclick=()=>{location.href='/api/auth?action=start'};
-$('logout').onclick=()=>{location.href='/api/auth?action=logout'};
-$('publish').onclick=async()=>{
- if(!auth?.authenticated||!auth.csrf){toast('Faça login para publicar');return}
- if(!Number.isSafeInteger(publishedVersion)||!/^[a-f0-9]{40}$/i.test(String(baseBlobSha||''))){toast('Versão ou integridade da base indisponível. Não é seguro publicar.');return}
- if(dirty){toast('Salve o formulário como rascunho antes de publicar');return}
- try{valid(records)}catch(e){toast('Biblioteca inválida: '+e.message);return}
- if(JSON.stringify(records)===JSON.stringify(original?.records)){toast('Não há alterações para publicar');return}
- if(!confirm('Publicar oficialmente '+records.length+' conhecimentos na base central? A extensão e o offline poderão baixar a nova versão.'))return;
- $('publish').disabled=true;$('pubStatus').textContent='Publicando e verificando versão…';
- try{
-  const response=await fetch('/api/publish',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json','X-TJES-CSRF':auth.csrf},body:JSON.stringify({expectedVersion:publishedVersion,expectedDataSha:baseBlobSha,library:{...original,records}})});
-  const data=await response.json();
-  if(!response.ok)throw Error(data.error||'Falha HTTP '+response.status);
-  publishedVersion=data.version;baseBlobSha=data.dataBlobSha;original={...original,records:clone(records)};
-  localStorage.removeItem(KEY);
-  $('pubStatus').textContent='Versão '+data.version+' publicada com sucesso por '+auth.login+'.';
-  toast('Publicação oficial concluída · v'+data.version);
- }catch(err){$('pubStatus').textContent='Publicação não realizada: '+err.message;toast('Não publicado. Seu rascunho foi preservado.')}
- finally{$('publish').disabled=false}
-};
-$('import').onclick=()=>$('file').click();
-$('file').addEventListener('change',async e=>{
- const file=e.target.files?.[0];if(!file)return;
- try{
-  if(file.size>10*1024*1024)throw Error('Arquivo acima de 10 MB');
-  const payload=JSON.parse(await file.text());
-  if(payload.version!==1)throw Error('Versão de arquivo incompatível');
-  valid(payload.records);
-  if(!confirm('Importar '+payload.records.length+' artigos e substituir TODOS os rascunhos deste navegador?'))return;
-  const updated=clone(payload.records);const previous=records;records=updated;
-  try{persist()}catch(error){records=previous;throw error}
-  selected=null;mode='view';categories();renderList();renderArticle();toast('Backup importado apenas para este navegador');
- }catch(error){toast('Importação cancelada: '+error.message)}
- finally{e.target.value=''}
-});
-$('reset').onclick=()=>{
- if(!original)return;
- if(!confirm('Apagar todos os rascunhos locais e restaurar os artigos da base publicada?'))return;
- try{localStorage.removeItem(KEY);records=clone(original.records);dirty=false;selected=null;mode='view';categories();renderList();renderArticle();toast('Base publicada restaurada neste navegador')}catch(error){toast('Falha ao restaurar: '+error.message)}
-};
+const acts=document.createElement('div');acts.className='form-actions';const save=document.createElement('button');save.className='btn primary';save.type='submit';save.textContent='Salvar conhecimento';acts.append(save,button('Cancelar','',()=>{if(dirty&&!confirm('Descartar as alterações não salvas?'))return;dirty=false;mode='view';renderArticle()}));if(mode==='edit')acts.append(button('Remover conhecimento','danger',async()=>{if(!confirm('Remover definitivamente este conhecimento?'))return;await mutate('delete',{id:selected},null,form)}));form.append(acts);
+form.onsubmit=async e=>{e.preventDefault();const id=$('id').value.trim(),title=$('title').value.trim(),text=$('text').value;const value={...r,id,title,text,category:$('categoryField').value.trim(),group:$('group').value.trim()};if(!title||!text.trim()||!value.category){toast('Preencha título, categoria e conteúdo');return}await mutate(mode==='new'?'create':'update',{id,record:value},id,form)};el.append(form)}
+$('query').addEventListener('input',e=>{query=e.target.value;renderList()});$('category').addEventListener('change',e=>{category=e.target.value;renderList()});$('new').onclick=()=>{if(!isAdmin()||busy)return;if(dirty&&!confirm('Descartar as alterações não salvas?'))return;dirty=false;selected=null;mode='new';renderList();renderArticle();$('id')?.focus()};$('export').onclick=()=>{try{valid(records);const data={...original,records:clone(records)},blob=new Blob([JSON.stringify(data,null,2)+'\n'],{type:'application/json'}),url=URL.createObjectURL(blob),link=document.createElement('a');link.href=url;link.download='tjes-base-backup.json';link.click();setTimeout(()=>URL.revokeObjectURL(url),1500);toast('Backup exportado')}catch(e){toast('Não foi possível exportar: '+e.message)}};
+function endpoint(){const url=localStorage.getItem('tjes_apps_script_endpoint')||'';if(!/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(url))throw Error('Endpoint não configurado');return url}
+function isAdmin(){return online&&!!auth&&Date.now()<expires}
+function syncAdmin(){ $('new').hidden=!isAdmin();if(!isAdmin()&&mode!=='view'){mode='view';dirty=false}renderArticle()}
+async function request(action,body){const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),20000);try{const res=await fetch(endpoint()+(body?'':'?action='+action),{cache:'no-store',credentials:'omit',signal:controller.signal,...(body?{method:'POST',headers:{'Content-Type':'text/plain;charset=UTF-8'},body:JSON.stringify({action,...body})}:{})});if(!res.ok)throw Error('HTTP '+res.status);return await res.json()}finally{clearTimeout(timer)}}
+async function readRemote(){const manifest=await request('version'),data=await request('library');if(manifest.schemaVersion!==1||!Number.isSafeInteger(manifest.contentVersion)||manifest.contentVersion<1||! /^[a-f0-9]{64}$/.test(manifest.contentHash||'')||data.version!==1||data.testMode!==false||data.contentHash!==manifest.contentHash||data.contentVersion!==manifest.contentVersion||data.recordCount!==manifest.recordCount||data.records?.length!==manifest.recordCount)throw Error('Snapshot divergente');valid(data.records);return data}
+function apply(data){original=data;records=clone(data.records);if(!records.some(r=>r.id===selected))selected=null;categories();renderList();syncAdmin()}
+async function refresh(){const data=await readRemote();online=true;$('sourceStatus').textContent='Base central v'+data.contentVersion;apply(data)}
+function clearSession(){auth=null;expires=0;clearTimeout(sessionTimer);syncAdmin()}
+$('adminMenu').onclick=async()=>{if(busy)return;if(isAdmin()){if(dirty&&!confirm('Descartar alterações não salvas?'))return;const token=auth;clearSession();try{await request('logout',{token})}catch{toast('Sessão local encerrada; servidor pode expirar depois')}return}
+if(!online){toast('Base central indisponível. Administração bloqueada.');return}
+const dialog=document.createElement('dialog'),form=document.createElement('form'),label=document.createElement('label'),input=document.createElement('input'),submit=document.createElement('button'),cancel=document.createElement('button');label.textContent='Senha administrativa';input.type='password';input.required=true;input.autocomplete='current-password';submit.textContent='Entrar';submit.type='submit';cancel.textContent='Cancelar';cancel.type='button';form.append(label,input,submit,cancel);dialog.append(form);document.body.append(dialog);cancel.onclick=()=>dialog.close();dialog.addEventListener('close',()=>dialog.remove());form.onsubmit=async e=>{e.preventDefault();submit.disabled=true;cancel.disabled=true;try{const result=await request('login',{password:input.value});input.value='';if(!result.success||typeof result.token!=='string'||!Number.isFinite(result.expiresIn))throw Error(result.message||'Login inválido');auth=result.token;expires=Date.now()+result.expiresIn*1000;sessionTimer=setTimeout(clearSession,result.expiresIn*1000);dialog.close();syncAdmin();toast('Modo administrativo habilitado')}catch(error){input.value='';toast(error.message);submit.disabled=false;cancel.disabled=false}};dialog.showModal();input.focus()};
+async function mutate(action,payload,next,form){if(!isAdmin()||busy){toast('Sessão indisponível');return}busy=true;for(const el of form.elements)el.disabled=true;try{const result=await request(action,{...payload,token:auth});if(!result.success){if(/sessão/i.test(result.message||''))clearSession();throw Error(result.message||'Operação rejeitada')}dirty=false;mode='view';selected=next;try{await refresh();toast(result.message||'Alteração salva')}catch{online=false;clearSession();$('sourceStatus').textContent='Consulta desatualizada';toast('Alteração salva; atualização da lista falhou. Recarregue.')}}catch(error){toast(error.message||'Falha; confira a base antes de repetir')}finally{busy=false;for(const el of form.elements)el.disabled=false}}
 window.addEventListener('beforeunload',event=>{if(dirty){event.preventDefault();event.returnValue=''}});
-(async()=>{try{const res=await fetch('./biblioteca-tjes.json',{cache:'no-cache'});if(!res.ok)throw Error('Biblioteca indisponível');const raw=await res.text();original=JSON.parse(raw);valid(original.records);baseBlobSha=await gitBlobSha(raw);let saved;try{saved=JSON.parse(localStorage.getItem(KEY)||'null');if(saved?.records)valid(saved.records)}catch{saved=null}records=saved?.records||clone(original.records);categories();renderList();renderArticle();void refreshPublication()}catch(err){$('total').textContent='Indisponível';$('results').textContent='Não foi possível carregar os artigos: '+err.message}})();
+(async()=>{try{await refresh()}catch{online=false;try{const res=await fetch('./biblioteca-tjes.json',{cache:'no-cache'});if(!res.ok)throw Error('Biblioteca indisponível');const data=await res.json();valid(data.records);$('sourceStatus').textContent='Cópia local · somente leitura';apply(data)}catch(err){$('total').textContent='Indisponível';$('results').textContent='Não foi possível carregar os artigos: '+err.message}}})();
 })();
 </script></body></html>
