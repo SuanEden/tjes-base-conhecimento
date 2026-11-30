@@ -64,6 +64,11 @@ const {chromium}=require('playwright');
  await page.locator('#export').click();
  const download=await downloadPromise;
  assert.equal(download.suggestedFilename(),'tjes-base-rascunho.json','exportação de backup');
+ adminSession=false;
+ await page.reload({waitUntil:'networkidle'});
+ assert.ok(await page.locator('#new').isHidden(),'edição bloqueada após logout');
+ assert.equal(await page.locator('#metricRecords').innerText(),'472','visitante recebe somente a biblioteca oficial');
+ assert.equal(await page.locator('#results .result').filter({hasText:'Conhecimento editado pelo teste'}).count(),0,'rascunhos não são exibidos após logout');
  fs.mkdirSync('artifacts',{recursive:true});
  // Capturas mobile devem representar a biblioteca publicada, não o registro de teste criado acima.
  await page.evaluate(()=>localStorage.clear());
