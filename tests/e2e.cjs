@@ -44,6 +44,7 @@ const {chromium}=require('playwright');
  await page.reload({waitUntil:'networkidle'});
  assert.ok(await page.locator('#new').isVisible(),'criação habilitada após autenticação');
  assert.ok(await page.locator('#adminRole').innerText().then(t=>t.includes('Administrador')),'perfil administrativo exibido');
+ await page.screenshot({path:'artifacts/tjes-admin-desktop.png',fullPage:true});
  await page.locator('#new').click();
  const code=await page.locator('#id').inputValue();
  await page.locator('#title').fill('Conhecimento de teste automatizado');
