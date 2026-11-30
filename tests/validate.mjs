@@ -33,6 +33,9 @@ test('Backend aceita biblioteca válida e rejeita dados incompatíveis',()=>{
  const duplicate=library.records.map(r=>({...r}));
  duplicate[1].id=duplicate[0].id;
  assert.throws(()=>validLibrary({...library,records:duplicate}),/duplicado/);
+ const caseDuplicate=library.records.map(r=>({...r}));
+ caseDuplicate[1].id=caseDuplicate[0].id.toLowerCase();
+ assert.throws(()=>validLibrary({...library,records:caseDuplicate}),/duplicado/);
  assert.throws(()=>validLibrary({...library,records:[]}),/Biblioteca inválida/);
  const invalid=library.records.map(r=>({...r}));
  invalid[0].id='@invalid';
