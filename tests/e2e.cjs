@@ -8,7 +8,7 @@ const {chromium}=require('playwright');
  const pageErrors=[];
  let adminSession=false;
  page.on('pageerror',error=>pageErrors.push(error.message));
- await page.route(/\\/api\\/auth\\?action=me/,route=>route.fulfill({status:200,contentType:'application/json',body:JSON.stringify(adminSession?{authenticated:true,configured:true,login:'e2e-admin',csrf:'test-csrf'}:{authenticated:false,configured:false})}));
+ await page.route(url=>{const parsed=new URL(url);return parsed.pathname==='/api/auth'&&parsed.searchParams.get('action')==='me'},route=>route.fulfill({status:200,contentType:'application/json',body:JSON.stringify(adminSession?{authenticated:true,configured:true,login:'e2e-admin',csrf:'test-csrf'}:{authenticated:false,configured:false})}));
  await page.goto('http://127.0.0.1:4173/',{waitUntil:'networkidle'});
  await page.waitForFunction(()=>document.querySelector('#metricRecords')?.textContent==='472',{timeout:15000});
  await page.waitForFunction(()=>document.querySelector('#login')?.hidden===true,{timeout:5000});
