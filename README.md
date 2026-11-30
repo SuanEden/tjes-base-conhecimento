@@ -2,6 +2,10 @@
 
 Biblioteca institucional de procedimentos, orientações e soluções de atendimento do Tribunal de Justiça do Espírito Santo.
 
+## Interface
+
+A interface utiliza a linguagem visual e os padrões de interação da Base-InteligencIA como referência de apresentação, adaptados à identidade e às operações da biblioteca TJES. O tema escuro, cartões, hierarquia de resultados e controles de pesquisa foram reaproveitados; o conteúdo e os dados continuam sendo exclusivamente os 472 conhecimentos do TJES. Nenhum registro do projeto de referência é importado.
+
 ## Acesso público
 
 - Site de consulta: https://suaneden.github.io/tjes-base-conhecimento/
