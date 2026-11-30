@@ -167,5 +167,185 @@ h1{font-size:26px;font-weight:700;margin-bottom:4px;}
  <div class="panel section-card" id="backup"><div class="section-title"><div><h2>Backup e recuperação</h2><p>Exporte cópias de segurança e restaure a base publicada.</p></div></div><div class="admin-actions"><button class="btn admin-only" type="button" id="reset">Restaurar base publicada</button></div></div>
  <div class="footnote" id="ajuda">Qualquer pessoa pode consultar os conhecimentos. A administração e a publicação exigem autenticação autorizada.</div>
 </section>
+<div hidden aria-hidden="true">
+<input id="query"><select id="category"></select><select id="groupFilter"></select><select id="sortResults"></select><button id="clearSearch"></button>
+<span id="metricRecords"></span><span id="metricCategories"></span><span id="metricGroups"></span><span id="metricDocuments"></span><div id="categoryShortcuts"></div><button id="showAllCategories"></button>
+<span id="total"></span><span id="rightTitle"></span><span id="rightHint"></span><div id="article"></div>
+<input id="id"><input id="title"><textarea id="text"></textarea><input id="categoryField"><input id="group">
+</div><section id="legacyEditor" class="admin-area" hidden><h2>Editor de conhecimento</h2><div id="article"></div></section>
 <div id="toast" class="toast" hidden role="status" aria-live="polite"></div>
+<script>
+
+(()=>{'use strict';
+const $=id=>document.getElementById(id),KEY='tjes_admin_rascunho_v1';let original=null,records=[],selected=null,mode='view',query='',category='',groupFilter='',sortMode='relevance',dirty=false,auth=null,publishedVersion=null,baseBlobSha=null;
+const norm=s=>String(s??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+const clone=x=>JSON.parse(JSON.stringify(x));
+function toast(t){let e=$('toast');e.textContent=t;e.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>e.hidden=true,3500)}
+function valid(rows){
+ if(!Array.isArray(rows)||rows.length<1||rows.length>10000)throw Error('Lista de artigos inválida');
+ const ids=new Set();
+ for(const r of rows){
+  if(!r||typeof r.id!=='string'||!/^[A-Z0-9_-]{2,32}$/i.test(r.id)||
+    typeof r.title!=='string'||!r.title.trim()||r.title.length>250||
+    typeof r.text!=='string'||!r.text.trim()||r.text.length>100000||
+    String(r.category||'').length>250||String(r.group||'').length>250||
+    String(r.path||'').length>500||ids.has(r.id.toUpperCase()))throw Error('Conhecimento inválido ou código duplicado: '+String(r?.id||''));
+  ids.add(r.id.toUpperCase());
+ }
+}
+async function gitBlobSha(text){
+ if(!globalThis.crypto?.subtle)throw Error('Navegador sem suporte à verificação de integridade');
+ const bytes=new TextEncoder().encode(text),header=new TextEncoder().encode('blob '+bytes.length+'\0');
+ const full=new Uint8Array(header.length+bytes.length);
+ full.set(header);full.set(bytes,header.length);
+ const digest=await crypto.subtle.digest('SHA-1',full);
+ return [...new Uint8Array(digest)].map(x=>x.toString(16).padStart(2,'0')).join('');
+}
+function previewTitle(r){
+ const title=String(r.title||r.id||'').trim(),id=String(r.id||'');
+ if(!title.startsWith(id)||!/[·—-]/.test(title.slice(id.length)))return title;
+ const lines=String(r.text||'').split('\n').map(x=>x.trim()).filter(Boolean);
+ return lines.filter((line,i)=>i>0&&!/^(GSC|CRIADO EM|PUBLICADO|VISUALIZAÇÕES|USOS|ÚLTIMA|PROBLEMA|SOLUÇÃO)/i.test(line)).slice(0,2).join(' ').slice(0,160)||title;
+}
+function persist(){if(!auth?.authenticated)throw Error('Acesso administrativo necessário');valid(records);localStorage.setItem(KEY,JSON.stringify({savedAt:new Date().toISOString(),records}));dirty=false;renderAdminDashboard()}
+function categoryLabel(value){const labels={faq:'Perguntas frequentes',servicos:'Serviços',grupos:'Grupos',cat0009:'Conhecimento'};return labels[String(value||'').toLowerCase()]||String(value||'Sem categoria')}
+function groups(){const select=$('groupFilter'),prior=select.value;select.replaceChildren();const all=document.createElement('option');all.value='';all.textContent='Todos os grupos';select.append(all);for(const value of [...new Set(records.map(x=>String(x.group||'').trim()).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'pt-BR'))){const option=document.createElement('option');option.value=value;option.textContent=value;select.append(option)}select.value=prior&&[...select.options].some(o=>o.value===prior)?prior:'';groupFilter=select.value}
+function categories(){const select=$('category'),prior=select.value;select.replaceChildren();const all=document.createElement('option');all.value='';all.textContent='Todas as categorias';select.append(all);for(const cat of [...new Set(records.map(x=>x.category).filter(Boolean))].sort()){const opt=document.createElement('option');opt.value=cat;opt.textContent=categoryLabel(cat);select.append(opt)}select.value=prior&&[...select.options].some(o=>o.value===prior)?prior:'';category=select.value}function renderDashboard(){
+ const cats=[...new Set(records.map(x=>String(x.category||'').trim()).filter(Boolean))];
+ const groups=[...new Set(records.map(x=>String(x.group||'').trim()).filter(Boolean))];
+ $('metricRecords').textContent=records.length.toLocaleString('pt-BR');
+ $('metricCategories').textContent=cats.length.toLocaleString('pt-BR');
+ $('metricGroups').textContent=groups.length.toLocaleString('pt-BR');
+ $('metricDocuments').textContent=records.filter(x=>String(x.path||'').trim()).length.toLocaleString('pt-BR');
+ const counts=new Map();for(const r of records){const c=String(r.category||'').trim();if(c)counts.set(c,(counts.get(c)||0)+1)}
+ const host=$('categoryShortcuts');host.replaceChildren();
+ const featured=[...counts.entries()].sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0],'pt-BR'));
+ for(const [name,count] of featured.slice(0,8)){const b=document.createElement('button');b.type='button';b.className='category-card';const icon=document.createElement('span');icon.className='cat-icon';icon.textContent='▦';const info=document.createElement('span');const title=document.createElement('strong');title.textContent=categoryLabel(name);const small=document.createElement('small');small.textContent=count+' conhecimentos';info.append(title,small);b.append(icon,info);b.onclick=()=>{category=name;$('category').value=name;selected=ranked()[0]?.r.id||null;renderList();renderArticle();$('results').scrollIntoView({behavior:'smooth',block:'nearest'})};host.append(b)}
+ if(!featured.length){const p=document.createElement('span');p.className='category-loading';p.textContent='Nenhuma categoria cadastrada.';host.append(p)}
+ $('showAllCategories').onclick=()=>{category='';$('category').value='';selected=ranked()[0]?.r.id||null;renderList();renderArticle();$('results').scrollIntoView({behavior:'smooth',block:'nearest'})};
+}
+function ranked(){const words=norm(query).split(/[^a-z0-9]+/).filter(Boolean);const phrase=norm(query).trim();const hits=records.map(r=>{if(category&&r.category!==category)return null;if(groupFilter&&String(r.group||'')!==groupFilter)return null;const id=norm(r.id),title=norm(previewTitle(r)+' '+r.title),body=norm(r.text),cat=norm(r.category),group=norm(r.group),all=[id,title,cat,group,body].join(' ');if(words.some(w=>!all.includes(w)))return null;let score=words.reduce((n,w)=>n+(id===w?100:id.startsWith(w)?45:id.includes(w)?24:0)+(title.startsWith(w)?35:title.includes(w)?16:0)+(cat.includes(w)?8:0)+(group.includes(w)?7:0)+(body.includes(w)?1:0),0);if(phrase&&title.includes(phrase))score+=60;if(phrase&&id===phrase)score+=120;return {r,rank:score}}).filter(Boolean);if(sortMode==='title')return hits.sort((a,b)=>previewTitle(a.r).localeCompare(previewTitle(b.r),'pt-BR'));if(sortMode==='code')return hits.sort((a,b)=>a.r.id.localeCompare(b.r.id,'pt-BR'));return hits.sort((a,b)=>b.rank-a.rank||previewTitle(a.r).localeCompare(previewTitle(b.r),'pt-BR'))}
+function renderList(){
+ const host=$('results');host.replaceChildren();const hits=ranked();
+ $('count').textContent=String(hits.length);$('countLabel').textContent=hits.length===1?'conhecimento encontrado':'conhecimentos encontrados';
+ if(!hits.length){const empty=document.createElement('div');empty.className='empty-state';empty.innerHTML='<div class="big">Nenhum conhecimento encontrado</div><div class="small">Tente outras palavras ou ajuste os filtros.</div>';host.append(empty);return}
+ const frag=document.createDocumentFragment();
+ for(const {r} of hits.slice(0,1000)){
+  const card=document.createElement('article');card.className='card';card.dataset.id=r.id;
+  const head=document.createElement('div');head.className='card-head';head.tabIndex=0;head.setAttribute('role','button');head.setAttribute('aria-expanded','false');
+  const group=document.createElement('div');group.className='card-title-group';
+  const title=document.createElement('div');title.className='card-title';title.textContent=previewTitle(r);
+  const tags=document.createElement('div');tags.className='tags';
+  for(const label of [r.id,categoryLabel(r.category),r.group].filter(Boolean)){const tag=document.createElement('span');tag.className='tag';tag.textContent=label;tags.append(tag)}
+  group.append(title,tags);const actions=document.createElement('div');actions.className='card-actions';
+  const chevron=document.createElement('span');chevron.className='chevron';chevron.textContent='⌄';actions.append(chevron);head.append(group,actions);
+  const body=document.createElement('div');body.className='card-body';
+  const meta=document.createElement('div');meta.className='section';const label=document.createElement('div');label.className='section-label';label.textContent='DETALHES DO CONHECIMENTO';meta.append(label);
+  const content=document.createElement('div');content.className='text-block';content.textContent=r.text||'Conteúdo não informado.';body.append(meta,content);
+  if(r.path){const path=document.createElement('div');path.className='section';const pl=document.createElement('div');pl.className='section-label';pl.textContent='DOCUMENTO VINCULADO';const pv=document.createElement('div');pv.className='text-block';pv.textContent=r.path;path.append(pl,pv);body.append(path)}
+  const foot=document.createElement('div');foot.className='section-label';foot.textContent=(Number(r.pages)||0)+' página(s)';body.append(foot);
+  card.append(head,body);frag.append(card);
+ }
+ host.append(frag);
+}
+$('search').addEventListener('input',e=>{query=e.target.value;selected=ranked()[0]?.r.id||null;renderList()});
+$('results').addEventListener('click',e=>{const head=e.target.closest('.card-head');if(!head)return;const card=head.closest('.card');const body=card.querySelector('.card-body');const open=card.classList.toggle('expanded');body.style.display=open?'block':'none';head.setAttribute('aria-expanded',String(open))});
+$('results').addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.classList.contains('card-head')){e.preventDefault();e.target.click()}});
+$('closeArticle')?.addEventListener('click',()=> $('overlay').classList.remove('show'));
+
+function button(text,style,cb){const b=document.createElement('button');b.type='button';b.className='btn '+(style||'');b.textContent=text;b.onclick=cb;return b}
+function nextKnowledgeCode(){
+ let counter=1;const taken=new Set(records.map(x=>String(x.id||'').toUpperCase()));
+ while(counter<=9999){const id='KB'+String(counter).padStart(4,'0');if(!taken.has(id))return id;counter++}
+ throw Error('Não há mais códigos disponíveis para cadastro automático');
+}
+function renderArticle(){const el=$('article');el.replaceChildren();$('rightTitle').textContent=mode==='edit'?'Editar conhecimento':mode==='new'?'Novo conhecimento':'Visualização do conhecimento';$('rightHint').textContent=selected||'';
+if(mode==='view'){const r=records.find(x=>x.id===selected);if(!r){const h=document.createElement('h2');h.textContent='Escolha um artigo';const p=document.createElement('p');p.className='subtitle';p.textContent='Selecione um conhecimento na lista para visualizar seu conteúdo.';el.append(h,p);return}
+const id=document.createElement('div');id.className='article-meta';id.textContent=r.id;const h=document.createElement('h2');h.textContent=previewTitle(r);const chips=document.createElement('div');chips.className='chips';for(const t of [categoryLabel(r.category),r.group].filter(Boolean)){const span=document.createElement('span');span.className='chip';span.textContent=t;chips.append(span)}const label=document.createElement('h3');label.textContent='Conteúdo do conhecimento';const pre=document.createElement('pre');pre.textContent=r.text||'Não há conteúdo cadastrado';const acts=document.createElement('div');acts.className='article-actions';if(auth?.authenticated)acts.append(button('Editar conhecimento','primary',()=>{mode='edit';renderArticle()}));el.append(id,h,chips,label,pre,acts);return}
+if(!auth?.authenticated){mode='view';toast('Entre como administrador para alterar conhecimentos');renderArticle();return}const r=mode==='new'?{id:nextKnowledgeCode(),title:'',category:'',group:'',text:'',path:'',pages:0}:records.find(x=>x.id===selected);if(!r){mode='view';renderArticle();return}const h=document.createElement('h2');h.textContent=mode==='new'?'Cadastrar conhecimento':'Modificar conhecimento';const intro=document.createElement('p');intro.className='subtitle';intro.textContent='Preencha os campos. As alterações serão salvas como rascunho local.';el.append(h,intro);
+const form=document.createElement('form');form.style.marginTop='20px';function field(name,label,value,isLong=false){const wrapper=document.createElement('div');wrapper.className='field';const lab=document.createElement('label');lab.htmlFor=name;lab.textContent=label;const input=document.createElement(isLong?'textarea':'input');input.id=name;input.value=String(value??'');input.addEventListener('input',()=>{dirty=true});input.maxLength=isLong?100000:250;input.required=['id','title','text'].includes(name);wrapper.append(lab,input);form.append(wrapper);return input}
+const codeField=field('id','Código *',r.id);codeField.readOnly=true;codeField.title=mode==='new'?'Código gerado automaticamente para o novo conhecimento.':'O código é permanente. Crie outro artigo para usar outro código.';field('title','Título *',r.title);field('categoryField','Categoria',r.category);field('group','Grupo',r.group);field('text','Conteúdo do conhecimento *',r.text,true);
+const acts=document.createElement('div');acts.className='form-actions';const save=document.createElement('button');save.className='btn primary';save.type='submit';save.textContent='Salvar rascunho';acts.append(save,button('Cancelar','',()=>{if(dirty&&!confirm('Descartar as alterações não salvas?'))return;dirty=false;mode='view';renderArticle()}));if(mode==='edit')acts.append(button('Excluir do rascunho','danger',()=>{if(!auth?.authenticated){toast('Acesso administrativo necessário');return}if(!confirm('Excluir este artigo apenas do rascunho local?'))return;records=records.filter(x=>x.id!==selected);selected=null;mode='view';persist();categories();groups();renderDashboard();renderList();renderArticle();renderAdminDashboard();toast('Artigo excluído do rascunho')}));form.append(acts);
+form.onsubmit=e=>{e.preventDefault();if(!auth?.authenticated){toast('Acesso administrativo necessário');return}const id=$('id').value.trim(),title=$('title').value.trim(),text=$('text').value.trim();if(!id||!title||!text){toast('Preencha código, título e conteúdo');return}if(mode==='edit'&&id!==selected){toast('O código de um artigo existente não pode ser alterado');return}if(records.some(x=>x.id===id&&(mode==='new'||x.id!==selected))){toast('Este código já existe');return}const value={...r,id,title,text,category:$('categoryField').value.trim(),group:$('group').value.trim()};if(mode==='new')records.unshift(value);else records=records.map(x=>x.id===selected?value:x);selected=id;mode='view';try{persist();categories();groups();renderDashboard();renderList();renderArticle();renderAdminDashboard();toast('Rascunho salvo neste navegador')}catch(err){toast('Falha ao salvar: '+err.message)}};el.append(form)}
+$('query').addEventListener('input',e=>{query=e.target.value;selected=ranked()[0]?.r.id||null;renderList();renderArticle()});
+$('clearSearch').onclick=()=>{$('query').value='';query='';selected=ranked()[0]?.r.id||null;renderList();renderArticle();$('query').focus()};
+document.addEventListener('keydown',event=>{
+ if((event.ctrlKey||event.metaKey)&&event.key.toLowerCase()==='k'){event.preventDefault();$('query').focus();$('query').select()}
+ if(event.key==='Escape'&&document.activeElement===$('query')){$('query').value='';query='';renderList()}
+});$('category').addEventListener('change',e=>{category=e.target.value;selected=ranked()[0]?.r.id||null;renderList();renderArticle()});$('groupFilter').addEventListener('change',e=>{groupFilter=e.target.value;selected=ranked()[0]?.r.id||null;renderList();renderArticle()});$('sortResults').addEventListener('change',e=>{sortMode=e.target.value;selected=ranked()[0]?.r.id||null;renderList();renderArticle()});$('new').onclick=()=>{if(!auth?.authenticated){toast('Acesso administrativo necessário');return}if(dirty&&!confirm('Descartar as alterações não salvas?'))return;dirty=false;selected=null;mode='new';renderList();renderArticle();$('id')?.focus()};$('export').onclick=()=>{if(!auth?.authenticated){toast('Acesso administrativo necessário');return}if(dirty){toast('Salve ou cancele a edição antes de exportar o backup');return}try{valid(records);const data={...original,records:clone(records)},blob=new Blob([JSON.stringify(data,null,2)+'\n'],{type:'application/json'}),url=URL.createObjectURL(blob),link=document.createElement('a');link.href=url;link.download='tjes-base-rascunho.json';link.click();setTimeout(()=>URL.revokeObjectURL(url),1500);toast('Rascunho exportado; não publicado')}catch(e){toast('Não foi possível exportar: '+e.message)}};
+function renderAdminDashboard(){const count=original?.records?.length||records.length;$('adminPublishedCount').textContent=count.toLocaleString('pt-BR');$('adminDraftCount').textContent=records.length.toLocaleString('pt-BR');const changed=!!original&&JSON.stringify(records)!==JSON.stringify(original.records);$('adminDraftCaption').textContent=changed?'Há diferenças entre o rascunho e a base publicada':'Nenhuma alteração pendente';$('adminDraftState').textContent=changed?'Existem alterações locais que ainda não foram publicadas.':'O conteúdo local corresponde à base carregada.';$('adminVersion').textContent=publishedVersion?'v'+publishedVersion:'—';$('adminVersionCaption').textContent=publishedVersion?'Versão oficial identificada':'Versão oficial ainda não consultada';const yes=!!auth?.authenticated;document.body.classList.toggle('is-admin',yes);$('adminRole').textContent=yes?'Administrador · '+auth.login:'Acesso de leitura';$('adminUserState').textContent=yes?'Sessão administrativa ativa para '+auth.login+'.':'Acesso administrativo não autenticado.';$('adminConnection').dataset.state=auth?.configured?'ok':'warning';$('adminConnection').textContent=auth?.configured?'Serviço de autenticação configurado':'Servidor administrativo ainda não configurado';$('new').hidden=!yes;$('export').hidden=!yes;$('import').hidden=!yes;$('reset').hidden=!yes;$('login').hidden=yes||!auth?.configured;$('logout').hidden=!yes;$('publish').hidden=!yes||!changed;$('adminLoginTitle').textContent=yes?'Você está autenticado como '+auth.login:'Entre para administrar a biblioteca';}
+async function refreshPublication(){
+ try{
+  const res=await fetch('./versao.json',{cache:'no-store'});
+  if(res.ok){const data=await res.json();if(Number.isSafeInteger(data.contentVersion))publishedVersion=data.contentVersion}
+ }catch{}
+ try{
+  const response=await fetch('/api/auth?action=me',{credentials:'same-origin',cache:'no-store'});
+  if(!response.ok)throw Error('Serviço não disponível');
+  auth=await response.json();
+  if(auth.authenticated){const saved=(()=>{try{const value=JSON.parse(localStorage.getItem(KEY)||'null');if(value?.records)valid(value.records);return value}catch{return null}})();records=saved?.records?clone(saved.records):clone(original.records);categories();groups();renderDashboard();renderList();renderArticle();renderAdminDashboard();
+  }else{records=clone(original.records);dirty=false;mode='view';categories();groups();renderDashboard();renderList();renderArticle();renderAdminDashboard()}
+  if(auth.authenticated){
+   $('pubStatus').textContent='Conectado como '+auth.login+' · Base v'+(publishedVersion||'?')+'. As alterações só são publicadas após sua confirmação.';
+   $('publish').hidden=false;$('logout').hidden=false;$('login').hidden=true;renderAdminDashboard();
+  }else if(auth.configured){
+   $('pubStatus').textContent='Entre com sua conta GitHub autorizada para publicar as alterações.';
+   $('login').hidden=false;$('publish').hidden=true;$('logout').hidden=true;renderAdminDashboard();
+  }else{
+   $('pubStatus').textContent='Publicação protegida ainda não configurada. A consulta e os rascunhos continuam funcionando.';
+   $('login').hidden=true;$('publish').hidden=true;$('logout').hidden=true;auth={authenticated:false,configured:false};renderAdminDashboard();renderAdminDashboard();
+  }
+ }catch{
+  $('pubStatus').textContent='Modo de consulta e rascunho. Publicação segura disponível após configurar o servidor administrativo.';
+  $('login').hidden=true;$('publish').hidden=true;$('logout').hidden=true;
+ }
+}
+$('login').onclick=()=>{location.href='/api/auth?action=start'};
+$('logout').onclick=()=>{location.href='/api/auth?action=logout'};
+$('publish').onclick=async()=>{
+ if(!auth?.authenticated||!auth.csrf){toast('Faça login para publicar');return}
+ if(!Number.isSafeInteger(publishedVersion)||!/^[a-f0-9]{40}$/i.test(String(baseBlobSha||''))){toast('Versão ou integridade da base indisponível. Não é seguro publicar.');return}
+ if(dirty){toast('Salve o formulário como rascunho antes de publicar');return}
+ try{valid(records)}catch(e){toast('Biblioteca inválida: '+e.message);return}
+ if(JSON.stringify(records)===JSON.stringify(original?.records)){toast('Não há alterações para publicar');return}
+ if(!confirm('Publicar oficialmente '+records.length+' conhecimentos na base central? A extensão e o offline poderão baixar a nova versão.'))return;
+ $('publish').disabled=true;$('pubStatus').textContent='Publicando e verificando versão…';
+ try{
+  const response=await fetch('/api/publish',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json','X-TJES-CSRF':auth.csrf},body:JSON.stringify({expectedVersion:publishedVersion,expectedDataSha:baseBlobSha,library:{...original,records}})});
+  const data=await response.json();
+  if(!response.ok)throw Error(data.error||'Falha HTTP '+response.status);
+  publishedVersion=data.version;baseBlobSha=data.dataBlobSha;original={...original,records:clone(records)};renderAdminDashboard();
+  localStorage.removeItem(KEY);
+  $('pubStatus').textContent='Versão '+data.version+' publicada com sucesso por '+auth.login+'.';
+  toast('Publicação oficial concluída · v'+data.version);
+ }catch(err){$('pubStatus').textContent='Publicação não realizada: '+err.message;toast('Não publicado. Seu rascunho foi preservado.')}
+ finally{$('publish').disabled=false}
+};
+$('import').onclick=()=>{if(!auth?.authenticated){toast('Acesso administrativo necessário');return}if(dirty&&!confirm('Descartar a edição não salva antes de importar?'))return;if(dirty){dirty=false;mode='view';renderArticle()}$('file').click()};
+$('file').addEventListener('change',async e=>{
+ const file=e.target.files?.[0];if(!file)return;
+ try{
+  if(file.size>10*1024*1024)throw Error('Arquivo acima de 10 MB');
+  const payload=JSON.parse(await file.text());
+  if(payload.version!==1)throw Error('Versão de arquivo incompatível');
+  valid(payload.records);
+  if(!confirm('Importar '+payload.records.length+' artigos e substituir TODOS os rascunhos deste navegador?'))return;
+  const updated=clone(payload.records);const previous=records;records=updated;
+  try{persist()}catch(error){records=previous;throw error}
+  selected=null;mode='view';categories();groups();renderDashboard();renderList();renderArticle();renderAdminDashboard();toast('Backup importado apenas para este navegador');
+ }catch(error){toast('Importação cancelada: '+error.message)}
+ finally{e.target.value=''}
+});
+$('reset').onclick=()=>{
+ if(!auth?.authenticated){toast('Acesso administrativo necessário');return}
+ if(!original)return;
+ if(dirty&&!confirm('Descartar a edição não salva e restaurar a base publicada?'))return;
+ if(!confirm('Apagar todos os rascunhos locais e restaurar os artigos da base publicada?'))return;
+ try{localStorage.removeItem(KEY);records=clone(original.records);dirty=false;selected=null;mode='view';categories();groups();renderDashboard();renderList();renderArticle();renderAdminDashboard();toast('Base publicada restaurada neste navegador')}catch(error){toast('Falha ao restaurar: '+error.message)}
+};
+window.addEventListener('beforeunload',event=>{if(dirty){event.preventDefault();event.returnValue=''}});
+(async()=>{try{const res=await fetch('./biblioteca-tjes.json',{cache:'no-cache'});if(!res.ok)throw Error('Biblioteca indisponível');const raw=await res.text();original=JSON.parse(raw);valid(original.records);baseBlobSha=await gitBlobSha(raw);records=clone(original.records);categories();groups();renderDashboard();renderList();renderArticle();renderAdminDashboard();void refreshPublication()}catch(err){$('total').textContent='Indisponível';$('results').textContent='Não foi possível carregar os artigos: '+err.message}})();
+})();
+
+</script>
 </body></html>
