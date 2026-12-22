@@ -304,18 +304,26 @@ body{background:var(--canvas);color:var(--ink)}
  .editor-panel .article{flex:1;min-height:0;overflow-y:auto}
  .chevron{display:none!important}
 }
-.theme-toggle{flex:none;min-height:38px;padding:7px 12px;border:1px solid #cbd7e2;border-radius:9px;background:#fff;color:#31536e;font:600 12px inherit;font-family:inherit;cursor:pointer}
 .heading{display:flex!important;flex-wrap:wrap;justify-content:space-between}.heading>div:first-child{margin-right:auto}
-html[data-theme=dark]{color-scheme:dark;--canvas:#11151b;--surface:#1a2029;--surface-2:#202731;--line:#323b47;--line-2:#29323e;--ink:#edf0f4;--navy:#edf0f4;--muted:#a4aebb;--muted-2:#8a96a6;--accent:#8cc4f0;--accent-soft:#22364b;--blue:#8cc4f0;--blue-soft:#22364b}
-html[data-theme=dark] .workspace,html[data-theme=dark] .workspace>.panel,html[data-theme=dark] .results,html[data-theme=dark] .knowledge-card,html[data-theme=dark] .result,html[data-theme=dark] .article,html[data-theme=dark] .editor-panel .panelhead{background:#1a2029!important}
-html[data-theme=dark] .search-area,html[data-theme=dark] .inline-content,html[data-theme=dark] .article pre,html[data-theme=dark] .inline-content pre,html[data-theme=dark] .result:hover{background:#141920!important}
-html[data-theme=dark] .result.active,html[data-theme=dark] .subjects button:hover{background:#233449!important}
-html[data-theme=dark] .subjects button[aria-pressed=true]{background:#2a6aa3!important}
-html[data-theme=dark] .article pre,html[data-theme=dark] .inline-content pre{color:#dbe2ea!important}
-html[data-theme=dark] .dash-searchbar,html[data-theme=dark] .search-filters select,html[data-theme=dark] .field input,html[data-theme=dark] .field textarea,html[data-theme=dark] .article-actions .btn,html[data-theme=dark] .theme-toggle{background:#202731!important;color:#edf0f4!important;border-color:#3a4553!important}
-html[data-theme=dark] .btn.primary{background:#2a6aa3!important;border-color:#2a6aa3!important}
-html[data-theme=dark] .chip{border-color:#34506b!important}
-html[data-theme=dark] .article-meta{color:#8cc4f0!important}
+html[data-theme=dark]{color-scheme:dark;--canvas:#0b1730;--surface:#122440;--surface-2:#0f1f39;--line:#294467;--line-2:#20375a;--ink:#e7f1ff;--navy:#e7f1ff;--muted:#afc5e6;--muted-2:#8ea6c9;--accent:#60a5fa;--accent-soft:#203d65;--action:#2563b8}
+html[data-theme=dark] .workspace,html[data-theme=dark] .workspace>.panel,html[data-theme=dark] .results,html[data-theme=dark] .knowledge-card,html[data-theme=dark] .result,html[data-theme=dark] .article,html[data-theme=dark] .editor-panel .panelhead,html[data-theme=dark] .menu{background:#122440!important}
+html[data-theme=dark] .search-area,html[data-theme=dark] .inline-content,html[data-theme=dark] .article pre,html[data-theme=dark] .inline-content pre,html[data-theme=dark] .result:hover{background:#0f1f39!important}
+html[data-theme=dark] .article pre,html[data-theme=dark] .inline-content pre{color:#dbe8fb!important}
+html[data-theme=dark] .dash-searchbar,html[data-theme=dark] .search-filters select,html[data-theme=dark] .field input,html[data-theme=dark] .field textarea,html[data-theme=dark] .article-actions .btn,html[data-theme=dark] .tool,html[data-theme=dark] .menu button{background:#122947!important;color:#e7f1ff!important;border-color:#294467!important}
+html[data-accent=green]{--accent:#047857;--accent-soft:#e3f6ee;--action:#047857}html[data-accent=violet]{--accent:#6d28d9;--accent-soft:#f1e8ff;--action:#6d28d9}html[data-accent=amber]{--accent:#b45309;--accent-soft:#fdf0cf;--action:#b45309}
+html[data-theme=dark][data-accent=green]{--accent:#34d399;--accent-soft:#12382f;--action:#047857}html[data-theme=dark][data-accent=violet]{--accent:#a78bfa;--accent-soft:#2b2352;--action:#6d28d9}html[data-theme=dark][data-accent=amber]{--accent:#fbbf24;--accent-soft:#3a3018;--action:#b45309}
+.subjects button[aria-pressed=true],html[data-theme=dark] .subjects button[aria-pressed=true]{background:var(--action,#1f4e78)!important;color:#fff}
+.result.active,html[data-theme=dark] .result.active{background:var(--accent-soft)!important;border-left-color:var(--accent)!important}
+.subjects button:hover,html[data-theme=dark] .subjects button:hover{background:var(--accent-soft)}
+.btn.primary,html[data-theme=dark] .btn.primary,html[data-theme=dark] .article-actions .btn.primary{background:var(--action,#1f5d8f)!important;border-color:var(--action,#1f5d8f)!important;color:#fff!important}
+.article-meta,.chip{color:var(--accent)!important}.chip{border-color:var(--line)!important}
+.tools{position:relative;display:flex;gap:8px;flex-wrap:wrap}
+.tool{min-height:38px;padding:7px 12px;border:1px solid #cbd7e2;border-radius:9px;background:#fff;color:#31536e;font-family:inherit;font-size:12px;font-weight:600;cursor:pointer}
+.menu{position:absolute;right:0;top:44px;z-index:40;width:250px;padding:12px;border:1px solid var(--line);border-radius:12px;background:#fff;box-shadow:0 14px 36px #0003}
+.menu[hidden]{display:none}.menu p{margin:2px 0 6px;color:var(--muted);font-size:11px;font-weight:700}.menu div{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.menu button{padding:6px 10px;border:1px solid #cbd7e2;border-radius:8px;background:#fff;color:var(--ink);font:inherit;font-size:12px;cursor:pointer}
+.menu button[aria-pressed=true]{outline:2px solid var(--accent);font-weight:700}
+.menu button i{display:inline-block;width:10px;height:10px;margin-right:6px;border-radius:50%}
 </style>
 </head>
 <body>
@@ -340,7 +348,8 @@ html[data-theme=dark] .article-meta{color:#8cc4f0!important}
  <main id="conhecimentos">
   <div class="console-sticky"><div class="console-brand"><span class="console-brand-mark" aria-hidden="true">TJ</span> Central de serviços · TJES</div><div class="heading">
    <div><p class="eyebrow">Biblioteca institucional · TJES</p><h1>Base de Conhecimento</h1><p class="subtitle">Digite o que o solicitante relatou. Encontre o problema e consulte o guia completo de atendimento.</p></div>
-   <button class="theme-toggle" id="theme" type="button"></button>
+   <div class="tools"><button class="tool" id="csvList" type="button">⇩ Exportar lista</button><button class="tool" id="look" type="button" aria-expanded="false" aria-controls="lookMenu">🎨 Aparência</button>
+    <div class="menu" id="lookMenu" hidden><p>Tema</p><div role="group" aria-label="Tema"><button type="button" data-mode="claro">Claro</button><button type="button" data-mode="escuro">Escuro</button><button type="button" data-mode="sistema">Do sistema</button></div><p>Cor de destaque</p><div role="group" aria-label="Cor de destaque"><button type="button" data-cor="blue"><i style="background:#3b82f6"></i>Azul</button><button type="button" data-cor="green"><i style="background:#10b981"></i>Verde</button><button type="button" data-cor="violet"><i style="background:#8b5cf6"></i>Violeta</button><button type="button" data-cor="amber"><i style="background:#f59e0b"></i>Âmbar</button></div></div></div>
    <div class="buttons"><button class="btn primary admin-only" id="new" type="button"><span aria-hidden="true">＋</span> Novo conhecimento</button></div>
   </div>
   <section class="dashboard" aria-label="Visão geral da biblioteca">
@@ -449,16 +458,33 @@ function categories(){const select=$('category'),prior=select.value;select.repla
  if(!featured.length){const p=document.createElement('span');p.className='category-loading';p.textContent='Nenhuma categoria cadastrada.';host.append(p)}
  $('showAllCategories').onclick=()=>{category='';$('category').value='';selected=ranked()[0]?.r.id||null;renderList();renderArticle();$('results').scrollIntoView({behavior:'smooth',block:'nearest'})};
 }
-function ranked(){const words=norm(query).split(/[^a-z0-9]+/).filter(Boolean);const phrase=norm(query).trim();const hits=records.map(r=>{if(category&&r.category!==category)return null;if(groupFilter&&String(r.group||'')!==groupFilter)return null;const id=norm(r.id),title=norm(previewTitle(r)+' '+r.title),body=norm(r.text),cat=norm(r.category),group=norm(r.group),all=[id,title,cat,group,body].join(' ');if(words.some(w=>!all.includes(w)))return null;let score=words.reduce((n,w)=>n+(id===w?100:id.startsWith(w)?45:id.includes(w)?24:0)+(title.startsWith(w)?35:title.includes(w)?16:0)+(cat.includes(w)?8:0)+(group.includes(w)?7:0)+(body.includes(w)?1:0),0);if(phrase&&title.includes(phrase))score+=60;if(phrase&&id===phrase)score+=120;return {r,rank:score}}).filter(Boolean);if(sortMode==='title')return hits.sort((a,b)=>previewTitle(a.r).localeCompare(previewTitle(b.r),'pt-BR'));if(sortMode==='code')return hits.sort((a,b)=>a.r.id.localeCompare(b.r.id,'pt-BR'));return hits.sort((a,b)=>b.rank-a.rank||previewTitle(a.r).localeCompare(previewTitle(b.r),'pt-BR'))}
-function applyTheme(dark){document.documentElement.dataset.theme=dark?'dark':'light';$('theme').textContent=dark?'☀️ Tema claro':'🌙 Tema escuro'}
-try{applyTheme(localStorage.getItem('tjesTema')==='escuro')}catch{applyTheme(false)}
-$('theme').onclick=()=>{const dark=document.documentElement.dataset.theme!=='dark';applyTheme(dark);try{localStorage.setItem('tjesTema',dark?'escuro':'claro')}catch{}};
+function ranked(){const words=norm(query).split(/[^a-z0-9]+/).filter(Boolean);const phrase=norm(query).trim();const hits=records.map(r=>{if(category==='__fav'){if(!favorites.includes(r.id))return null}else if(category==='__rec'){if(!recents.includes(r.id))return null}else if(category&&r.category!==category)return null;if(groupFilter&&String(r.group||'')!==groupFilter)return null;const id=norm(r.id),title=norm(previewTitle(r)+' '+r.title),body=norm(r.text),cat=norm(r.category),group=norm(r.group),all=[id,title,cat,group,body].join(' ');if(words.some(w=>!all.includes(w)))return null;let score=words.reduce((n,w)=>n+(id===w?100:id.startsWith(w)?45:id.includes(w)?24:0)+(title.startsWith(w)?35:title.includes(w)?16:0)+(cat.includes(w)?8:0)+(group.includes(w)?7:0)+(body.includes(w)?1:0),0);if(phrase&&title.includes(phrase))score+=60;if(phrase&&id===phrase)score+=120;return {r,rank:score}}).filter(Boolean);if(category==='__rec'&&!words.length&&sortMode==='relevance')return hits.sort((a,b)=>recents.indexOf(a.r.id)-recents.indexOf(b.r.id));if(sortMode==='title')return hits.sort((a,b)=>previewTitle(a.r).localeCompare(previewTitle(b.r),'pt-BR'));if(sortMode==='code')return hits.sort((a,b)=>a.r.id.localeCompare(b.r.id,'pt-BR'));return hits.sort((a,b)=>b.rank-a.rank||previewTitle(a.r).localeCompare(previewTitle(b.r),'pt-BR'))}
+function stored(key,fallback){try{return JSON.parse(localStorage.getItem(key))??fallback}catch{return fallback}}
+function store(key,value){try{localStorage.setItem(key,JSON.stringify(value))}catch{}}
+let oldTheme='claro';try{oldTheme=localStorage.getItem('tjesTema')||'claro'}catch{}
+const look={mode:oldTheme,cor:'blue',...stored('tjesAparencia',{})};
+const systemDark=matchMedia('(prefers-color-scheme: dark)');
+function applyLook(){const root=document.documentElement;root.dataset.theme=look.mode==='escuro'||(look.mode==='sistema'&&systemDark.matches)?'dark':'light';root.dataset.accent=look.cor;
+ for(const b of $('lookMenu').querySelectorAll('button'))b.setAttribute('aria-pressed',String(b.dataset.mode===look.mode||b.dataset.cor===look.cor))}
+applyLook();systemDark.addEventListener('change',applyLook);
+function showLook(open){$('lookMenu').hidden=!open;$('look').setAttribute('aria-expanded',String(open))}
+$('look').onclick=()=>showLook($('lookMenu').hidden);
+$('lookMenu').onclick=e=>{const b=e.target.closest('button');if(!b)return;Object.assign(look,b.dataset);store('tjesAparencia',look);applyLook()};
+document.addEventListener('click',e=>{if(!e.target.closest('.tools'))showLook(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')showLook(false)});
+let favorites=stored('tjesFavoritos',[]),recents=stored('tjesRecentes',[]);
+function toggleFavorite(id){favorites=favorites.includes(id)?favorites.filter(x=>x!==id):[...favorites,id];store('tjesFavoritos',favorites);renderList();renderArticle()}
+function favoriteButton(id){const on=favorites.includes(id),b=button(on?'★ Nos favoritos':'☆ Favoritar','',()=>toggleFavorite(id));b.setAttribute('aria-pressed',String(on));return b}
+function remember(id){recents=[id,...recents.filter(x=>x!==id)].slice(0,20);store('tjesRecentes',recents)}
+function csvCell(value){let v=String(value??'');if(/^[=+\-@\t\r]/.test(v))v="'"+v;return '"'+v.replace(/"/g,'""')+'"'}
+$('csvList').onclick=()=>{const rows=[['Código','Título','Assunto','Grupo'],...ranked().map(({r})=>[r.id,previewTitle(r),categoryLabel(r.category),r.group])];
+ const link=document.createElement('a');link.href=URL.createObjectURL(new Blob(['\ufeff'+rows.map(x=>x.map(csvCell).join(';')).join('\r\n')],{type:'text/csv;charset=utf-8'}));link.download='base-tjes-lista.csv';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),1000);toast((rows.length-1)+' conhecimentos exportados')};
 const wideLayout=matchMedia('(min-width:900px)');
 function renderSubjects(){
  const host=$('subjects'),counts=new Map();for(const r of records){const c=String(r.category||'').trim();if(c)counts.set(c,(counts.get(c)||0)+1)}
  const top=host.scrollTop,left=host.scrollLeft;host.replaceChildren();
- for(const [value,count] of [['',records.length],...[...counts].sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0],'pt-BR'))]){
-  const b=document.createElement('button'),n=document.createElement('span');b.type='button';b.textContent=value?categoryLabel(value):'Todos';n.textContent=count;b.append(n);b.setAttribute('aria-pressed',String(category===value));
+ for(const [value,count] of [['',records.length],['__fav',records.filter(r=>favorites.includes(r.id)).length],['__rec',records.filter(r=>recents.includes(r.id)).length],...[...counts].sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0],'pt-BR'))]){
+  const b=document.createElement('button'),n=document.createElement('span');b.type='button';b.textContent=value==='__fav'?'★ Favoritos':value==='__rec'?'🕘 Recentes':value?categoryLabel(value):'Todos';n.textContent=count;b.append(n);b.setAttribute('aria-pressed',String(category===value));
   b.onclick=()=>{if(dirty&&!confirm('Há alterações não salvas. Deseja descartá-las?'))return;dirty=false;mode='view';category=value;$('category').value=value;selected=ranked()[0]?.r.id||null;renderList();renderArticle();$('results').scrollTop=0};
   host.append(b)}
  host.scrollTop=top;host.scrollLeft=left;
@@ -476,8 +502,8 @@ function renderList(){
  if(query.trim()&&i===0){const best=document.createElement('span');best.className='best-match';best.textContent='Melhor resultado';info.append(best)}
  const sm=document.createElement('small');sm.textContent=[r.id,categoryLabel(r.category),r.group].filter(Boolean).join(' · ');info.append(title,sm);
  const chevron=document.createElement('span');chevron.className='chevron';chevron.textContent='⌄';chevron.setAttribute('aria-hidden','true');head.append(info,chevron);card.append(head);
- head.onclick=()=>{if(dirty&&!confirm('Há alterações não salvas. Deseja descartá-las?'))return;dirty=false;selected=opened?null:r.id;mode='view';renderList();renderArticle()};
- if(opened){const body=document.createElement('div');body.className='inline-content';const label=document.createElement('h3');label.textContent='Conteúdo do conhecimento';const pre=document.createElement('pre');pre.textContent=r.text||'Não há conteúdo cadastrado';const acts=document.createElement('div');acts.className='article-actions';acts.append(button('Copiar conteúdo','',async()=>{try{await navigator.clipboard.writeText(r.text||'');toast('Conteúdo copiado!')}catch{toast('Não foi possível copiar automaticamente. Selecione o texto manualmente.')}}));if(auth?.authenticated)acts.append(button('Editar conhecimento','primary',()=>{mode='edit';renderList();renderArticle();$('editorPanel').scrollIntoView({block:'start'})}));body.append(label,pre,acts);card.append(body)}
+ head.onclick=()=>{if(dirty&&!confirm('Há alterações não salvas. Deseja descartá-las?'))return;dirty=false;selected=opened?null:r.id;mode='view';if(selected)remember(selected);renderList();renderArticle()};
+ if(opened){const body=document.createElement('div');body.className='inline-content';const label=document.createElement('h3');label.textContent='Conteúdo do conhecimento';const pre=document.createElement('pre');pre.textContent=r.text||'Não há conteúdo cadastrado';const acts=document.createElement('div');acts.className='article-actions';acts.append(favoriteButton(r.id),button('Copiar conteúdo','',async()=>{try{await navigator.clipboard.writeText(r.text||'');toast('Conteúdo copiado!')}catch{toast('Não foi possível copiar automaticamente. Selecione o texto manualmente.')}}));if(auth?.authenticated)acts.append(button('Editar conhecimento','primary',()=>{mode='edit';renderList();renderArticle();$('editorPanel').scrollIntoView({block:'start'})}));body.append(label,pre,acts);card.append(body)}
  frag.append(card);
  }items.append(frag);items.scrollTop=scrolled;
 }
@@ -489,7 +515,7 @@ function nextKnowledgeCode(){
 }
 function renderArticle(){$('editorPanel').hidden=mode==='view'&&!wideLayout.matches;const el=$('article');el.replaceChildren();$('rightTitle').textContent=mode==='edit'?'Editar conhecimento':mode==='new'?'Novo conhecimento':'Visualização do conhecimento';$('rightHint').textContent=selected||'';
 if(mode==='view'){const r=records.find(x=>x.id===selected);if(!r){const h=document.createElement('h2');h.textContent='Escolha um artigo';const p=document.createElement('p');p.className='subtitle';p.textContent='Selecione um conhecimento na lista para visualizar seu conteúdo.';el.append(h,p);return}
-const id=document.createElement('div');id.className='article-meta';id.textContent=r.id;const h=document.createElement('h2');h.textContent=previewTitle(r);const chips=document.createElement('div');chips.className='chips';for(const t of [categoryLabel(r.category),r.group].filter(Boolean)){const span=document.createElement('span');span.className='chip';span.textContent=t;chips.append(span)}const label=document.createElement('h3');label.textContent='Conteúdo do conhecimento';const pre=document.createElement('pre');pre.textContent=r.text||'Não há conteúdo cadastrado';const acts=document.createElement('div');acts.className='article-actions';acts.append(button('Copiar conteúdo','',()=>copyContent(r.text||'')));if(auth?.authenticated)acts.append(button('Editar conhecimento','primary',()=>{mode='edit';renderArticle()}));el.append(id,h,chips,acts,label,pre);el.scrollTop=0;return}
+const id=document.createElement('div');id.className='article-meta';id.textContent=r.id;const h=document.createElement('h2');h.textContent=previewTitle(r);const chips=document.createElement('div');chips.className='chips';for(const t of [categoryLabel(r.category),r.group].filter(Boolean)){const span=document.createElement('span');span.className='chip';span.textContent=t;chips.append(span)}const label=document.createElement('h3');label.textContent='Conteúdo do conhecimento';const pre=document.createElement('pre');pre.textContent=r.text||'Não há conteúdo cadastrado';const acts=document.createElement('div');acts.className='article-actions';acts.append(button('Copiar conteúdo','',()=>copyContent(r.text||'')),favoriteButton(r.id));if(auth?.authenticated)acts.append(button('Editar conhecimento','primary',()=>{mode='edit';renderArticle()}));el.append(id,h,chips,acts,label,pre);el.scrollTop=0;return}
 if(!auth?.authenticated){mode='view';toast('Entre como administrador para alterar conhecimentos');renderArticle();return}const r=mode==='new'?{id:nextKnowledgeCode(),title:'',category:'',group:'',text:'',path:'',pages:0}:records.find(x=>x.id===selected);if(!r){mode='view';renderArticle();return}const h=document.createElement('h2');h.textContent=mode==='new'?'Cadastrar conhecimento':'Modificar conhecimento';const intro=document.createElement('p');intro.className='subtitle';intro.textContent='Preencha os campos. As alterações serão salvas como rascunho local.';el.append(h,intro);
 const form=document.createElement('form');form.style.marginTop='20px';function field(name,label,value,isLong=false){const wrapper=document.createElement('div');wrapper.className='field';const lab=document.createElement('label');lab.htmlFor=name;lab.textContent=label;const input=document.createElement(isLong?'textarea':'input');input.id=name;input.value=String(value??'');input.addEventListener('input',()=>{dirty=true});input.maxLength=isLong?100000:250;input.required=['id','title','text'].includes(name);wrapper.append(lab,input);form.append(wrapper);return input}
 const codeField=field('id','Código *',r.id);codeField.readOnly=true;codeField.title=mode==='new'?'Código gerado automaticamente para o novo conhecimento.':'O código é permanente. Crie outro artigo para usar outro código.';field('title','Título *',r.title);field('categoryField','Categoria',r.category);field('group','Grupo',r.group);field('text','Conteúdo do conhecimento *',r.text,true);
