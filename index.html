@@ -269,7 +269,7 @@ body{background:var(--canvas);color:var(--ink)}
 .heading{margin:0 0 10px!important}.heading h1{font-size:22px!important;color:var(--ink)!important;letter-spacing:-.4px!important}
 .dash-searchbar{background:#fff!important;border:1px solid #cbd7e2!important}.dash-searchbar input,.dash-searchbar span,.clear-search{color:var(--ink)!important}
 .console-meta,.console-meta a,.console-meta span{color:var(--muted)!important}
-.workspace{display:grid!important;grid-template-columns:minmax(0,1fr);gap:0!important;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.workspace{display:grid!important;grid-template-columns:minmax(0,1fr);gap:0!important;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:clip}
 .workspace>.panel{border:0!important;border-radius:0!important;box-shadow:none!important;background:#fff!important;margin:0!important;min-width:0}
 .subjects{display:flex;gap:6px;overflow-x:auto;padding:10px;border-bottom:1px solid var(--line)}
 .subjects button{display:flex;align-items:center;gap:10px;flex:none;border:0;border-radius:7px;padding:8px 10px;background:none;color:var(--ink);font:inherit;font-size:13px;text-align:left;cursor:pointer}
@@ -326,13 +326,17 @@ html[data-theme=dark][data-accent=green]{--accent:#34d399;--accent-soft:#12382f;
 .menu button i{display:inline-block;width:10px;height:10px;margin-right:6px;border-radius:50%}
 .original-toggle{margin-bottom:10px}
 .organized[hidden]{display:none}
-.organized section{margin:0 0 14px;padding:14px 16px;border:1px solid var(--line);border-radius:11px;background:var(--surface-2);color:var(--ink);font-size:13.5px;line-height:1.7;overflow-wrap:anywhere}
-.organized h4{margin:0 0 8px;font-size:14px;color:var(--accent)}
-.organized .b-text{margin:6px 0}
-.organized .b-bullet{position:relative;margin:4px 0;padding-left:18px}.organized .b-bullet:before{content:"•";position:absolute;left:4px;color:var(--accent)}
-.organized .b-step{display:flex;gap:10px;margin:8px 0;padding:9px 11px;border:1px solid var(--line);border-radius:9px;background:var(--surface)}
-.organized .b-step span{flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:var(--action,#1f5d8f);color:#fff;font-size:12px;font-weight:700}
-.organized .b-step p{margin:0}
+.organized section{margin:0 0 20px;color:var(--ink);font-size:14px;line-height:1.6;overflow-wrap:anywhere}
+.organized h4{display:flex;align-items:center;justify-content:space-between;margin:0 0 9px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted-2)}
+.organized .copy-part{min-height:30px;padding:5px 11px;font-size:12px;letter-spacing:0;text-transform:none}
+.organized .guide-steps{margin:0;padding:0;list-style:none;counter-reset:step}
+.organized .guide-steps>li{counter-increment:step;position:relative;padding-left:34px;margin-bottom:12px}
+.organized .guide-steps>li:before{content:counter(step);position:absolute;left:0;top:0;width:23px;height:23px;border-radius:50%;border:1px solid var(--line);background:var(--surface-2);color:var(--accent);display:grid;place-items:center;font-size:11px;font-weight:700}
+.organized .guide-steps ul{margin:6px 0 0;padding-left:18px}
+.organized .text-part{padding:12px 13px;border:1px solid var(--line);border-radius:8px;background:var(--surface-2);white-space:pre-wrap}
+.organized .checklist{margin:0;padding:0;list-style:none}.organized .checklist li{display:flex;gap:9px;margin-bottom:6px}
+.organized .checklist li:before{content:"";flex:none;width:13px;height:13px;margin-top:4px;border:1.5px solid var(--muted-2);border-radius:3px}
+.organized .none{margin:0;color:var(--muted-2);font-size:13px}
 </style>
 </head>
 <body>
@@ -533,12 +537,36 @@ function blocks(lines){const out=[];let last=null,width=0,gap=true;
   else out.push(last={type:'text',text:line,gap});
   width=raw.trimEnd().length;gap=false}
  return out}
-function contentView(r){const wrap=document.createElement('div'),found=sections(r.text),pre=document.createElement('pre');pre.textContent=r.text||'Não há conteúdo cadastrado';
- if(!found.length){wrap.append(pre);return wrap}
- const organized=document.createElement('div');organized.className='organized';
- for(const s of found){const box=document.createElement('section'),h=document.createElement('h4');h.textContent=s.title;box.append(h);
-  for(const b of blocks(s.lines)){const el=document.createElement('div');el.className='b-'+b.type;if(b.type==='step'){const n=document.createElement('span');n.textContent=b.n;const x=document.createElement('p');x.textContent=b.text;el.append(n,x)}else el.textContent=b.text;box.append(el)}
-  organized.append(box)}
+const CLOSING=/((mensagem|texto|modelo|resposta)\b.{0,40}\b(encerr|fechamento|fechar|finaliz)|^(mensagem de |texto de )?(encerramento|fechamento)\s*:|encerr\w*.{0,40}(seguinte (texto|mensagem)|utilizando a mensagem))/i,COLLECT=/(solicitar|coletar|pedir|perguntar|informa[çc][õo]es necess[áa]rias|dados necess[áa]rios|informar os seguintes).*:$/i,FIELD=/^[A-ZÀ-Ú][^:.]{2,40}:\s*[_.\s]*$/;
+const quotes=s=>s.split('“').length-s.split('”').length;
+// separa o conhecimento em: passos, descrição, informações para coletar e fechamento (só com o que está escrito)
+function guide(text){const g={steps:[],description:[],collect:[],closing:[],extra:[]};
+ for(const s of sections(text)){const list=blocks(s.lines);
+  if(s.title===HEADINGS['PROBLEMA']){g.description.push(...list.map(b=>(b.type==='bullet'?'• ':b.type==='step'?b.n+') ':'')+b.text));continue}
+  if(s.title!==HEADINGS['SOLUÇÃO']&&s.title!==HEADINGS['PROCEDIMENTO']){if(list.length)g.extra.push({title:s.title,lines:list.map(b=>b.text)});continue}
+  let closing=false,quoted=false,depth=0,collecting=false,parent=null;
+  for(const b of list){
+   if(!closing&&b.text.length<120&&CLOSING.test(b.text)){closing=true;g.steps.push({text:b.text.includes(':')?b.text.slice(0,b.text.indexOf(':')+1):b.text,items:[]});const rest=b.text.slice(b.text.indexOf(':')+1).trim();if(b.text.includes(':')&&rest){g.closing.push(rest);quoted=rest.startsWith('“');depth=quotes(rest);if(quoted&&depth<=0)closing=false}parent=null;collecting=false;continue}
+   if(closing){if(!g.closing.length)quoted=b.text.startsWith('“');depth+=quotes(b.text);g.closing.push((b.type==='bullet'?'• ':b.type==='step'?b.n+') ':'')+b.text);if(quoted&&depth<=0)closing=false;continue}
+   if(/^#\s*[A-Z]{3,4}\d{4}$/.test(b.text))continue;
+   if(/^<?https?:\/\/\S+$/.test(b.text)&&g.steps.length){g.steps[g.steps.length-1].items.push(b.text);continue}
+   if(FIELD.test(b.text)){g.collect.push(b.text.replace(/[:_.\s]+$/,''))}else if(collecting&&b.type!=='text')g.collect.push(b.text);else collecting=COLLECT.test(b.text);
+   if(b.type==='bullet'&&parent){parent.items.push(b.text);continue}
+   const step={text:b.text,items:[]};g.steps.push(step);parent=/:$/.test(b.text)?step:b.type==='bullet'?null:parent&&b.type==='step'?null:null}
+ }
+ g.collect=[...new Set(g.collect)];return g}
+function contentView(r){const wrap=document.createElement('div'),pre=document.createElement('pre');pre.textContent=r.text||'Não há conteúdo cadastrado';
+ if(!sections(r.text).length){wrap.append(pre);return wrap}
+ const g=guide(r.text),organized=document.createElement('div');organized.className='organized';
+ const make=(tag,cls,text)=>{const el=document.createElement(tag);if(cls)el.className=cls;if(text!==undefined)el.textContent=text;return el};
+ const part=(title,copy)=>{const box=make('section'),h=make('h4','',title);if(copy){const b=button('Copiar','',()=>copyContent(copy));b.classList.add('copy-part');h.append(b)}box.append(h);organized.append(box);return box};
+ const none=box=>box.append(make('p','none','Não informado na base.'));
+ const steps=part('Passo a passo');if(g.steps.length){const ol=make('ol','guide-steps');for(const s of g.steps){const li=make('li','',s.text);if(s.items.length){const ul=make('ul');for(const i of s.items)ul.append(make('li','',i));li.append(ul)}ol.append(li)}steps.append(ol)}else none(steps);
+ const text=(title,lines)=>{const value=lines.join('\n'),box=part(title,value);if(value)box.append(make('div','text-part',value));else none(box)};
+ text('Descrição',g.description);
+ const info=part('Informações para coletar');if(g.collect.length){const ul=make('ul','checklist');for(const i of g.collect)ul.append(make('li','',i));info.append(ul)}else none(info);
+ text('Fechamento',g.closing);
+ for(const e of g.extra)text(e.title,e.lines);
  pre.hidden=true;const toggle=button('Ver texto original','',()=>{pre.hidden=!pre.hidden;organized.hidden=!pre.hidden;toggle.textContent=pre.hidden?'Ver texto original':'Ver organizado'});toggle.classList.add('original-toggle');
  wrap.append(toggle,organized,pre);return wrap}
 function button(text,style,cb){const b=document.createElement('button');b.type='button';b.className='btn '+(style||'');b.textContent=text;b.onclick=cb;return b}
