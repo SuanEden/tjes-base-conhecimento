@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -474,7 +474,7 @@ function categories(){const select=$('category'),prior=select.value;select.repla
 function ranked(){const words=norm(query).split(/[^a-z0-9]+/).filter(Boolean);const phrase=norm(query).trim();const hits=records.map(r=>{if(category==='__fav'){if(!favorites.includes(r.id))return null}else if(category==='__rec'){if(!recents.includes(r.id))return null}else if(category&&r.category!==category)return null;if(groupFilter&&String(r.group||'')!==groupFilter)return null;const id=norm(r.id),title=norm(previewTitle(r)+' '+r.title),body=norm(r.text),cat=norm(r.category),group=norm(r.group),all=[id,title,cat,group,body].join(' ');if(words.some(w=>!all.includes(w)))return null;let score=words.reduce((n,w)=>n+(id===w?100:id.startsWith(w)?45:id.includes(w)?24:0)+(title.startsWith(w)?35:title.includes(w)?16:0)+(cat.includes(w)?8:0)+(group.includes(w)?7:0)+(body.includes(w)?1:0),0);if(phrase&&title.includes(phrase))score+=60;if(phrase&&id===phrase)score+=120;return {r,rank:score}}).filter(Boolean);if(category==='__rec'&&!words.length&&sortMode==='relevance')return hits.sort((a,b)=>recents.indexOf(a.r.id)-recents.indexOf(b.r.id));if(sortMode==='title')return hits.sort((a,b)=>previewTitle(a.r).localeCompare(previewTitle(b.r),'pt-BR'));if(sortMode==='code')return hits.sort((a,b)=>a.r.id.localeCompare(b.r.id,'pt-BR'));return hits.sort((a,b)=>b.rank-a.rank||previewTitle(a.r).localeCompare(previewTitle(b.r),'pt-BR'))}
 function stored(key,fallback){try{return JSON.parse(localStorage.getItem(key))??fallback}catch{return fallback}}
 function store(key,value){try{localStorage.setItem(key,JSON.stringify(value))}catch{}}
-let oldTheme='claro';try{oldTheme=localStorage.getItem('tjesTema')||'claro'}catch{}
+let oldTheme='escuro';try{oldTheme=localStorage.getItem('tjesTema')||'escuro'}catch{}
 const look={mode:oldTheme,cor:'blue',...stored('tjesAparencia',{})};
 const systemDark=matchMedia('(prefers-color-scheme: dark)');
 function applyLook(){const root=document.documentElement;root.dataset.theme=look.mode==='escuro'||(look.mode==='sistema'&&systemDark.matches)?'dark':'light';root.dataset.accent=look.cor;
