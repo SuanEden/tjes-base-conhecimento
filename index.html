@@ -337,6 +337,17 @@ html[data-theme=dark][data-accent=green]{--accent:#34d399;--accent-soft:#12382f;
 .organized .checklist{margin:0;padding:0;list-style:none}.organized .checklist li{display:flex;gap:9px;margin-bottom:6px}
 .organized .checklist li:before{content:"";flex:none;width:13px;height:13px;margin-top:4px;border:1.5px solid var(--muted-2);border-radius:3px}
 .organized .none{margin:0;color:var(--muted-2);font-size:13px}
+/* a base ocupa a tela inteira; a administração só aparece quando pedida */
+@media(min-width:900px){
+ #ajuda,#admin,.editor-panel .panelhead{display:none!important}
+ body:not(.admin-open) main{height:100vh;height:100dvh;display:flex;flex-direction:column;padding-bottom:12px!important}
+ body:not(.admin-open) .workspace{flex:1;height:auto!important;min-height:360px!important}
+ body.admin-open #admin,body.admin-open #ajuda{display:block!important}
+ .console-sticky{padding:8px 0 6px!important}.heading{margin:0 0 6px!important}
+ .dash-searchbar{height:40px!important}
+ #article{padding:16px 22px!important}#article h2{margin:4px 0 6px!important}#article .chips{margin:6px 0 10px!important}
+ #article .article-actions{margin:0 0 10px!important}#article h3{display:none}#article .original-toggle{min-height:30px;padding:4px 10px}
+}
 </style>
 </head>
 <body>
@@ -492,6 +503,9 @@ function remember(id){recents=[id,...recents.filter(x=>x!==id)].slice(0,20);stor
 function csvCell(value){let v=String(value??'');if(/^[=+\-@\t\r]/.test(v))v="'"+v;return '"'+v.replace(/"/g,'""')+'"'}
 $('csvList').onclick=()=>{const rows=[['Código','Título','Assunto','Grupo'],...ranked().map(({r})=>[r.id,previewTitle(r),categoryLabel(r.category),r.group])];
  const link=document.createElement('a');link.href=URL.createObjectURL(new Blob(['\ufeff'+rows.map(x=>x.map(csvCell).join(';')).join('\r\n')],{type:'text/csv;charset=utf-8'}));link.download='base-tjes-lista.csv';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),1000);toast((rows.length-1)+' conhecimentos exportados')};
+function showAdmin(){const open=['#admin','#backup','#publication','#ajuda'].includes(location.hash);document.body.classList.toggle('admin-open',open);if(open){$('admin').open=true;document.querySelector(location.hash).scrollIntoView()}else scrollTo(0,0)}
+addEventListener('hashchange',showAdmin);showAdmin();
+$('adminAccess').addEventListener('click',event=>{if(location.hash==='#admin'){event.preventDefault();history.replaceState(null,'',location.pathname);showAdmin()}});
 const wideLayout=matchMedia('(min-width:900px)');
 function renderSubjects(){
  const host=$('subjects'),counts=new Map();for(const r of records){const c=String(r.category||'').trim();if(c)counts.set(c,(counts.get(c)||0)+1)}
