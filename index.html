@@ -304,6 +304,18 @@ body{background:var(--canvas);color:var(--ink)}
  .editor-panel .article{flex:1;min-height:0;overflow-y:auto}
  .chevron{display:none!important}
 }
+.theme-toggle{flex:none;min-height:38px;padding:7px 12px;border:1px solid #cbd7e2;border-radius:9px;background:#fff;color:#31536e;font:600 12px inherit;font-family:inherit;cursor:pointer}
+.heading{display:flex!important;flex-wrap:wrap;justify-content:space-between}.heading>div:first-child{margin-right:auto}
+html[data-theme=dark]{color-scheme:dark;--canvas:#11151b;--surface:#1a2029;--surface-2:#202731;--line:#323b47;--line-2:#29323e;--ink:#edf0f4;--navy:#edf0f4;--muted:#a4aebb;--muted-2:#8a96a6;--accent:#8cc4f0;--accent-soft:#22364b;--blue:#8cc4f0;--blue-soft:#22364b}
+html[data-theme=dark] .workspace,html[data-theme=dark] .workspace>.panel,html[data-theme=dark] .results,html[data-theme=dark] .knowledge-card,html[data-theme=dark] .result,html[data-theme=dark] .article,html[data-theme=dark] .editor-panel .panelhead{background:#1a2029!important}
+html[data-theme=dark] .search-area,html[data-theme=dark] .inline-content,html[data-theme=dark] .article pre,html[data-theme=dark] .inline-content pre,html[data-theme=dark] .result:hover{background:#141920!important}
+html[data-theme=dark] .result.active,html[data-theme=dark] .subjects button:hover{background:#233449!important}
+html[data-theme=dark] .subjects button[aria-pressed=true]{background:#2a6aa3!important}
+html[data-theme=dark] .article pre,html[data-theme=dark] .inline-content pre{color:#dbe2ea!important}
+html[data-theme=dark] .dash-searchbar,html[data-theme=dark] .search-filters select,html[data-theme=dark] .field input,html[data-theme=dark] .field textarea,html[data-theme=dark] .article-actions .btn,html[data-theme=dark] .theme-toggle{background:#202731!important;color:#edf0f4!important;border-color:#3a4553!important}
+html[data-theme=dark] .btn.primary{background:#2a6aa3!important;border-color:#2a6aa3!important}
+html[data-theme=dark] .chip{border-color:#34506b!important}
+html[data-theme=dark] .article-meta{color:#8cc4f0!important}
 </style>
 </head>
 <body>
@@ -328,6 +340,7 @@ body{background:var(--canvas);color:var(--ink)}
  <main id="conhecimentos">
   <div class="console-sticky"><div class="console-brand"><span class="console-brand-mark" aria-hidden="true">TJ</span> Central de serviços · TJES</div><div class="heading">
    <div><p class="eyebrow">Biblioteca institucional · TJES</p><h1>Base de Conhecimento</h1><p class="subtitle">Digite o que o solicitante relatou. Encontre o problema e consulte o guia completo de atendimento.</p></div>
+   <button class="theme-toggle" id="theme" type="button"></button>
    <div class="buttons"><button class="btn primary admin-only" id="new" type="button"><span aria-hidden="true">＋</span> Novo conhecimento</button></div>
   </div>
   <section class="dashboard" aria-label="Visão geral da biblioteca">
@@ -437,6 +450,9 @@ function categories(){const select=$('category'),prior=select.value;select.repla
  $('showAllCategories').onclick=()=>{category='';$('category').value='';selected=ranked()[0]?.r.id||null;renderList();renderArticle();$('results').scrollIntoView({behavior:'smooth',block:'nearest'})};
 }
 function ranked(){const words=norm(query).split(/[^a-z0-9]+/).filter(Boolean);const phrase=norm(query).trim();const hits=records.map(r=>{if(category&&r.category!==category)return null;if(groupFilter&&String(r.group||'')!==groupFilter)return null;const id=norm(r.id),title=norm(previewTitle(r)+' '+r.title),body=norm(r.text),cat=norm(r.category),group=norm(r.group),all=[id,title,cat,group,body].join(' ');if(words.some(w=>!all.includes(w)))return null;let score=words.reduce((n,w)=>n+(id===w?100:id.startsWith(w)?45:id.includes(w)?24:0)+(title.startsWith(w)?35:title.includes(w)?16:0)+(cat.includes(w)?8:0)+(group.includes(w)?7:0)+(body.includes(w)?1:0),0);if(phrase&&title.includes(phrase))score+=60;if(phrase&&id===phrase)score+=120;return {r,rank:score}}).filter(Boolean);if(sortMode==='title')return hits.sort((a,b)=>previewTitle(a.r).localeCompare(previewTitle(b.r),'pt-BR'));if(sortMode==='code')return hits.sort((a,b)=>a.r.id.localeCompare(b.r.id,'pt-BR'));return hits.sort((a,b)=>b.rank-a.rank||previewTitle(a.r).localeCompare(previewTitle(b.r),'pt-BR'))}
+function applyTheme(dark){document.documentElement.dataset.theme=dark?'dark':'light';$('theme').textContent=dark?'☀️ Tema claro':'🌙 Tema escuro'}
+try{applyTheme(localStorage.getItem('tjesTema')==='escuro')}catch{applyTheme(false)}
+$('theme').onclick=()=>{const dark=document.documentElement.dataset.theme!=='dark';applyTheme(dark);try{localStorage.setItem('tjesTema',dark?'escuro':'claro')}catch{}};
 const wideLayout=matchMedia('(min-width:900px)');
 function renderSubjects(){
  const host=$('subjects'),counts=new Map();for(const r of records){const c=String(r.category||'').trim();if(c)counts.set(c,(counts.get(c)||0)+1)}
