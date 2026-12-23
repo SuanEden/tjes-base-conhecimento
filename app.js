@@ -67,7 +67,7 @@ function searchBox(value,placeholder,onInput){const box=el('label','search'),inp
 function show(r){open=r.id;tab='base';recent=[r.id,...recent.filter(x=>x!==r.id)].slice(0,20);put('tjesRecentes',recent);render()}
 const line=r=>{const b=btn('','line',()=>show(r));b.append(el('code','',r.id),el('span','',title(r)));return b};
 function home(){const s=el('div','scroll'),c=el('div','col'),hero=el('div','hero');hero.append(el('h1','','O que você precisa resolver?'),el('p','',R.length+' conhecimentos do Service Desk'),searchBox('','Assunto, sistema, erro ou código',v=>{q=v;render(true)}));c.append(hero);if(editing)c.append(newButton());
- const two=el('div','groups');for(const [title,ids] of [['Vistos por você',recent],['Seus favoritos',fav]]){const found=ids.map(id=>R.find(r=>r.id===id)).filter(Boolean).slice(0,5);if(found.length){const w=el('div');w.append(el('h2','',title));const l=el('div','list');l.append(...found.map(line));w.append(l);two.append(w)}}c.append(two);
+ for(const [heading,ids] of [['Vistos por você',recent],['Seus favoritos',fav]]){const found=ids.map(id=>R.find(r=>r.id===id)).filter(Boolean).slice(0,5);if(!found.length)continue;const strip=el('div','strip');for(const r of found){const card=btn('','contact mini',()=>show(r));card.append(el('code','',r.id),el('span','',title(r)));strip.append(card)}c.append(el('h2','',heading),strip)}
  const cols=el('div','home'),left=el('div'),rightCol=el('div');const top=el('div','list');top.append(...index.slice(0,8).map(i=>line(i.r)));left.append(el('h2','','Mais consultados'),top);rightCol.append(el('h2','','Navegar por assunto'));
  const g=el('div','stack0');Object.entries(GROUPS).forEach(([name,cats],gi)=>{const p=el('div','panel c'+gi),h=el('h3');h.append(el('span','ico',['⚖️','🗂️','🔐','🖨️','💬'][gi]),name);p.append(h);for(const k of cats){const n=R.filter(r=>r.category===k).length;if(!n)continue;const b=btn(k+' ','chip',()=>{cat=k;q='';open=results()[0]?.id;render()});b.append(el('span','',n));p.append(b)}g.append(p)});rightCol.append(g);cols.append(left,rightCol);c.append(cols);s.append(c);return s}
 function section(title,action){const s=el('section','sec'),h=el('header');h.append(el('h3','',title));if(action)h.append(btn('Copiar','',b=>copy(action,b)));s.append(h);return s}
@@ -114,10 +114,38 @@ function textos(){const total=T.grupos.reduce((n,g)=>n+g.itens.length,0);
 function placeHits(){const n=norm(uq),out=[];for(const p of U.locais){if(uc&&p.comarca!==uc)continue;const all=norm(p.comarca+' '+p.local+' '+p.endereco).includes(n),units=all?p.unidades:p.unidades.filter(u=>norm(u.join(' ')).includes(n));if(all||units.length)out.push({p,units})}return out}
 function openPlace(p){us=p;usplit=true;render()}
 const comarcas=()=>[...new Set(U.locais.map(l=>l.comarca))].sort((a,b)=>a.localeCompare(b,'pt-BR'));
-function unidades(){const contacts=U.locais.reduce((n,l)=>n+l.unidades.length,0);
- if(!uq&&!uc&&!usplit){const panel=el('div','panel chips');for(const c of comarcas())panel.append(btn(c,'chip',()=>{uc=c;us=null;usplit=true;render()}));
-  const busiest=[...U.locais].sort((a,b)=>b.unidades.length-a.unidades.length).slice(0,8);
-  return page(hero('Qual unidade você procura?',contacts+' contatos em '+comarcas().length+' comarcas',searchBox('','Comarca, vara, telefone ou e-mail',v=>{uq=v;render(true)})),btn('＋ Novo endereço','btn',()=>editPlace()),'Fóruns com mais contatos',busiest.map(p=>row(String(p.unidades.length),p.local,()=>openPlace(p))),'Comarcas',[panel])}
+/* painel das unidades: mapa das comarcas, números e ranking */
+let MAPA=null;
+const countyKey=s=>norm(s).trim();
+function byCounty(){const m=new Map();for(const l of U.locais){const c=m.get(countyKey(l.comarca))||{name:l.comarca,contacts:0,places:0};c.contacts+=l.unidades.length;c.places++;m.set(countyKey(l.comarca),c)}return m}
+const pickCounty=c=>{uc=c;us=null;usplit=true;render()};
+function countUp(node,end){if(matchMedia('(prefers-reduced-motion:reduce)').matches){node.textContent=end;return}const start=performance.now(),step=now=>{const p=Math.min(1,(now-start)/700);node.textContent=Math.round(end*(1-(1-p)**3));if(p<1)requestAnimationFrame(step)};node.textContent=0;requestAnimationFrame(step)}
+function svgEl(tag,attrs){const e=document.createElementNS('http://www.w3.org/2000/svg',tag);for(const k in attrs)e.setAttribute(k,attrs[k]);return e}
+function mapCard(data,select){const card=el('div','panel mapcard'),tip=el('div','tip'),svg=svgEl('svg',{viewBox:'-4 -4 '+(MAPA.largura+8)+' '+(MAPA.altura+8),role:'img','aria-label':'Mapa das comarcas do Espírito Santo'});tip.hidden=true;
+ const sorted=[...data.values()].map(c=>c.contacts).sort((a,b)=>a-b),cuts=[.25,.5,.75,.9].map(p=>sorted[Math.floor(p*(sorted.length-1))]);
+ const level=n=>1+cuts.filter(c=>n>c).length;
+ for(const [name,d] of MAPA.municipios){const c=data.get(countyKey(name)),path=svgEl('path',{d,class:c?'m l'+level(c.contacts):'m none','data-comarca':c?c.name:name});
+  path.onpointermove=e=>{const box=card.getBoundingClientRect();tip.hidden=false;tip.replaceChildren(el('b','',name),el('span','',c?c.contacts+' contatos · '+c.places+' endereço(s)':'Sem fórum nesta lista'));tip.style.left=Math.min(e.clientX-box.left+14,box.width-200)+'px';tip.style.top=(e.clientY-box.top+14)+'px'};
+  path.onpointerleave=()=>{tip.hidden=true};if(c){path.setAttribute('tabindex','0');path.onclick=()=>select(c.name);path.onkeydown=e=>{if(e.key==='Enter')select(c.name)}}svg.append(path)}
+ const legend=el('div','legend');legend.append(el('span','n','Contatos por comarca:'));
+ const edges=[sorted[0],...cuts,sorted[sorted.length-1]];for(let i=0;i<5;i++){const item=el('span','n');item.append(el('i','l'+(i+1)),(i?edges[i]+1:edges[0])+'–'+edges[i+1]);legend.append(item)}
+ const none=el('span','n');none.append(el('i','none'),'sem fórum');legend.append(none);card.append(svg,legend,tip);return card}
+let chosen=null;
+function dashboard(){const data=byCounty(),list=[...data.values()].sort((a,b)=>b.contacts-a.contacts),contacts=list.reduce((n,c)=>n+c.contacts,0);
+ const s=el('div','scroll'),c=el('div','col'),kpis=el('div','kpis'),grid=el('div','dash'),side=el('div','panel rank');
+ c.append(hero('Qual unidade você procura?','Clique numa comarca do mapa ou pesquise',searchBox('','Comarca, vara, telefone ou e-mail',v=>{uq=v;render(true)})));if(editing)c.append(btn('＋ Novo endereço','btn',()=>editPlace()));
+ const select=name=>{chosen=chosen===name?null:name;paint()};
+ function paint(){const x=chosen&&data.get(countyKey(chosen));
+  kpis.replaceChildren();(x?[['Posição no estado',list.indexOf(x)+1],['Endereços',x.places],['Contatos',x.contacts],['% dos contatos',Math.round(x.contacts/contacts*100)]]:[['Comarcas',list.length],['Endereços',U.locais.length],['Contatos',contacts],['Média por comarca',Math.round(contacts/list.length)]]).forEach(([label,value],i)=>{const k=el('div','panel kpi c'+i),v=el('strong');countUp(v,value);k.append(el('span','n',label),v);kpis.append(k)});
+  grid.querySelectorAll('path').forEach(p=>p.classList.toggle('sel',!!x&&p.dataset.comarca===x.name));grid.querySelector('svg')?.classList.toggle('filtered',!!x);
+  side.replaceChildren();
+  if(x){side.append(el('h3','',x.name));for(const p of U.locais.filter(l=>countyKey(l.comarca)===countyKey(x.name))){side.append(el('b','',p.local),el('p','n',p.endereco));for(const u of p.unidades.slice(0,5)){const line=el('div','mini-row');line.append(el('span','',u[0]));if(u[2])line.append(btn(u[2],'copyline',b=>copy(u[2],b)));side.append(line)}}
+   side.append(btn('Ver todos os contatos →','btn p',()=>pickCounty(x.name)),btn('Limpar seleção','btn',()=>select(chosen)))}
+  else{side.append(el('h3','','Comarcas com mais contatos'));list.slice(0,10).forEach(y=>{const b=btn('','barrow',()=>select(y.name)),bar=el('i');bar.style.width=Math.round(y.contacts/list[0].contacts*100)+'%';const track=el('span','track');track.append(bar);b.append(el('span','',y.name),track,el('b','',y.contacts));side.append(b)});
+   const all=el('select');all.setAttribute('aria-label','Outra comarca');all.append(new Option('Ver outra comarca…',''),...comarcas().map(v=>new Option(v,v)));all.onchange=()=>all.value&&select(all.value);side.append(all)}}
+ if(MAPA)grid.append(mapCard(data,select));grid.append(side);c.append(kpis,grid);s.append(c);paint();return s}
+function unidades(){
+ if(!uq&&!uc&&!usplit)return dashboard();
  const found=placeHits();let cur=found.find(x=>x.p===us);if(!cur&&wide())cur=found[0];
  const sel=el('select');sel.append(new Option('Todas as comarcas',''),...comarcas().map(x=>new Option(x,x)));sel.value=uc;sel.onchange=()=>{uc=sel.value;us=null;usplit=true;render()};
  const head=[searchBox(uq,'Comarca, vara, telefone ou e-mail',v=>{uq=v;us=null;usplit=true;render(true)}),sel,el('div','n',found.length+' endereço(s) · ↑ ↓ para navegar')];if(editing)head.push(btn('＋ Novo endereço','btn',()=>editPlace()));
@@ -201,5 +229,6 @@ $('#editDiscard').onclick=()=>{if(!confirm('Apagar todas as alterações feitas 
 tab=fromHash();render();
 (async()=>{try{const answer=await fetch('biblioteca-tjes.json',{cache:'no-cache'});if(!answer.ok)throw Error();const raw=await answer.text();original=JSON.parse(raw);baseSha=await gitBlobSha(raw);R=clone(original.records);reindex()}
  catch{$('#view').replaceChildren(el('div','empty','Não foi possível carregar a base. Recarregue a página.'));return}
+ try{const map=await fetch('mapa-es.json');if(map.ok)MAPA=await map.json()}catch{}
  await Promise.all(TJES.names.map(async name=>{try{published[name]=await TJES.published(name)}catch{}}));
  if(get('tjesEdicao',false))setEditing(true);else{loadOthers();editBar();render()}})();
