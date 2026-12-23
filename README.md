@@ -13,6 +13,8 @@ Biblioteca institucional de procedimentos, orientações e soluções de atendim
 
 O botão **Editar** liga o modo de edição para conhecimentos, textos da extensão e unidades. Nada é gravado no site: as alterações ficam no navegador e saem no arquivo `tjes-alteracoes.json` (botão **Baixar alterações**), que depois é aplicado no repositório.
 
+Também dá para renomear categorias; criar, renomear e excluir grupos de textos, mover textos entre grupos e escolher os favoritos; e, no painel do mapa, editar endereços e contatos e renomear ou excluir comarcas.
+
 A pasta `api/` é o antigo serviço de publicação para Vercel e não é usada pela página atual.
 
 ## Integrações consumidoras

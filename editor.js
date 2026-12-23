@@ -8,13 +8,13 @@ window.TJES=(()=>{
  function save(name,base,data){localStorage.setItem(key(name),JSON.stringify({base,data}));document.dispatchEvent(new Event('tjes-saved'))}
  const editing=()=>document.body.classList.contains('is-editing');
  /* janela de edição: campos = [rótulo, valor, várias linhas?] */
- function ask(title,fields,onSave,onDelete){
+ function ask(title,fields,onSave,onDelete,warning){
   const dialog=make('dialog','edit-dialog'),form=make('form');form.method='dialog';form.append(make('h3','',title));
-  const inputs=fields.map(([label,value,long])=>{const wrap=make('label','',label),input=make(long?'textarea':'input');input.value=value||'';if(long)input.rows=long;wrap.append(input);form.append(wrap);return input});
+  const inputs=fields.map(([label,value,long,options])=>{const wrap=make('label','',label),input=make(options?'select':long?'textarea':'input');if(options)input.append(...options.map(([v,text])=>new Option(text,v)));input.value=value||'';if(long)input.rows=long;wrap.append(input);form.append(wrap);return input});
   const row=make('div','edit-actions'),button=(text,style,action)=>{const b=make('button','btn '+style,text);b.type='button';b.onclick=action;row.append(b)};
   button('Salvar','primary',()=>{if(onSave(inputs.map(i=>i.value.trim()))!==false)dialog.close()});
   button('Cancelar','',()=>dialog.close());
-  if(onDelete)button('Excluir','danger',()=>{if(confirm('Excluir este item?')){onDelete();dialog.close()}});
+  if(onDelete)button('Excluir','danger',()=>{if(confirm(warning||'Excluir este item?')&&onDelete()!==false)dialog.close()});
   form.append(row);dialog.append(form);dialog.addEventListener('close',()=>dialog.remove());document.body.append(dialog);dialog.showModal();
  }
  return{make,published,draft,save,editing,ask,names:Object.keys(files)};

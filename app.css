@@ -93,3 +93,6 @@ html{color-scheme:light}[data-theme=dark]{color-scheme:dark}
 .mapsearch{position:static}
 @media(min-width:801px){.mapcard{position:sticky;top:12px}.dash .rank{position:sticky;top:12px;max-height:calc(100vh - 84px);overflow:auto}}
 @media(max-width:800px){.dash.wide{grid-template-columns:1fr}.crow,.shared{padding-left:20px}.place-head{display:block}}
+
+.edit-tools{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0}.iconbtn{border:1px solid var(--line);background:none;border-radius:8px;padding:3px 7px;cursor:pointer}.edit-dialog select{padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--soft);color:var(--ink);font-size:14px}
+body.is-editing .crow .how{flex-direction:row;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:6px}

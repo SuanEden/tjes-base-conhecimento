@@ -30,6 +30,27 @@ for(const [width,height] of [[1366,700],[390,750]]){
  await page.reload();await ready();assert.ok(await page.locator('#editBar').isVisible());assert.match(await page.locator('#view').innerText(),/./);
  await page.locator('#editStop').click();await page.locator('[data-tab=textos]').click();await page.locator('#q').fill('Texto do teste');await page.waitForTimeout(300);assert.equal(await page.locator('.hit').count(),0);
  await page.locator('#editStart').click();await page.locator('#editDiscard').click();await page.waitForTimeout(300);assert.ok(await page.locator('#editDownload').isDisabled());
+ // grupos e favoritos dos textos
+ const click=text=>page.locator('button:visible',{hasText:text}).first().click(),pick=(label,v)=>page.locator('.edit-dialog label',{hasText:label}).locator('select').selectOption(v),mine=()=>page.evaluate(()=>Object.fromEntries(['textos','unidades'].map(n=>[n,JSON.parse(localStorage.getItem('tjesRascunho-'+n))?.data])));
+ await page.locator('[data-tab=textos]').click();await page.locator('#q').fill('');await page.locator('[data-tab=textos]').click();
+ await click('Novo grupo');await fill([['Nome do grupo','Grupo do teste']]);await click('Novo texto');await fill([['Nome','Texto A'],['Observação','nota x'],['Texto','abc']]);
+ await click('Favoritar');if(width<800)await click('Lista');await click('Editar grupo');await fill([['Nome do grupo','Grupo renomeado']]);let now=(await mine()).textos;
+ assert.equal(now.grupos.at(-1).titulo,'📄 Grupo renomeado');assert.equal(now.grupos.at(-1).itens[0].nota,'nota x');assert.ok(now.grupos.at(-1).itens[0].favorito);
+ await page.locator('[data-tab=textos]').click();assert.match(await page.locator('.home .list').first().innerText(),/Texto A/);await overflow();await shot('textos-edicao');
+ await page.locator('.home .list .line',{hasText:'Texto A'}).click();await page.locator('article button',{hasText:'Editar'}).click();await pick('Grupo','0');await page.locator('.edit-dialog button',{hasText:'Salvar'}).click();await page.waitForTimeout(400);
+ assert.equal((await mine()).textos.grupos[0].itens[0].nome,'Texto A');
+ await page.locator('[data-tab=textos]').click();await page.locator('.home .panel',{hasText:'Grupo renomeado'}).click();if(width<800&&!await page.locator('button:visible',{hasText:'Editar grupo'}).count())await click('Lista');await click('Editar grupo');await page.locator('.edit-dialog button',{hasText:'Excluir'}).click();await page.waitForTimeout(400);
+ assert.equal((await mine()).textos.grupos.length,now.grupos.length-1);
+ // painel do mapa
+ await page.locator('[data-tab=unidades]').click();await page.locator('[data-tab=unidades]').click();await page.locator('path[data-comarca="Aracruz"]').dispatchEvent('click');
+ await page.locator('.rank summary',{hasText:'Serviços do fórum'}).click();await page.locator('.rank .folder[open] .iconbtn').first().click();await fill([['Telefone','9999-TESTE']]);
+ assert.match(await page.locator('.rank').innerText(),/9999-TESTE/);await click('＋ Contato');await fill([['Unidade','Sala do mapa']]);await overflow();await shot('mapa-edicao');
+ await click('Renomear ou excluir comarca');await fill([['Nome','Aracruz Teste']]);assert.match(await page.locator('.rank').innerText(),/Aracruz Teste/);
+ await click('Renomear ou excluir comarca');await page.locator('.edit-dialog button',{hasText:'Excluir'}).click();await page.waitForTimeout(400);assert.ok(!(await mine()).unidades.locais.some(l=>l.comarca==='Aracruz Teste'));
+ // renomear categoria
+ await page.locator('[data-tab=base]').click();await page.locator('[data-tab=base]').click();await click('Renomear categoria');await fill([['Novo nome','Categoria do teste']]);
+ assert.match(await page.locator('.home').innerText(),/Outros assuntos[\s\S]*Categoria do teste/i);await overflow();await shot('categoria');
+ await page.locator('#editDiscard').click();await page.waitForTimeout(400);
  await page.locator('#theme').click();assert.equal(await page.evaluate(()=>document.documentElement.dataset.theme),'light');await overflow();
  assert.deepEqual(errors,[]);console.log(width+'x'+height+' ok');await page.close()}
 await browser.close()})().catch(e=>{console.error(e);process.exit(1)});
