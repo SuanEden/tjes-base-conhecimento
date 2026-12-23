@@ -16,7 +16,7 @@
  }
  async function show(){
   const on=location.hash==='#textos';document.body.classList.toggle('view-textos',on);view.hidden=!on;
-  for(const a of tabs.querySelectorAll('a'))a.setAttribute('aria-current',String((a.hash==='#textos')===on));
+  const current=['#textos','#unidades'].includes(location.hash)?location.hash:'#conhecimentos';for(const a of tabs.querySelectorAll('a'))a.setAttribute('aria-current',String(a.hash===current));
   if(!on||data)return;
   try{const answer=await fetch('textos-extensao.json',{cache:'no-store'});if(!answer.ok)throw Error();data=await answer.json();render()}catch{list.textContent='Não foi possível carregar os textos.'}
  }
