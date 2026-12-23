@@ -40,6 +40,10 @@ A biblioteca é compartilhada; dados estruturados do Assyst e modelos SATE perma
 
 - A página é estática e pública: o modo de edição não grava nada no site, por isso não pede senha.
 
+## Publicar pelo site
+
+Com o endereço do script em `publicar.json`, o modo de edição mostra o botão **Publicar**. O script (`publicar/Code.gs`) confere a senha e grava apenas os arquivos de dados. Configuração em [publicar/LEIA-ME.md](publicar/LEIA-ME.md).
+
 ## Extensão
 
 A extensão Assistente TJES lê deste site os conhecimentos, os textos (`textos-extensao.json`) e os endereços (`unidades.json`). O campo `ref` de cada texto e o `id` de cada endereço ligam o item ao que existe na extensão: não os remova. O site é a fonte; não gere `textos-extensao.json` de novo a partir da extensão sem preservar as edições.

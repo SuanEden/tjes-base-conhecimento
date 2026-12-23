@@ -53,4 +53,22 @@ for(const [width,height] of [[1366,700],[390,750]]){
  await page.locator('#editDiscard').click();await page.waitForTimeout(400);
  await page.locator('#theme').click();assert.equal(await page.evaluate(()=>document.documentElement.dataset.theme),'light');await overflow();
  assert.deepEqual(errors,[]);console.log(width+'x'+height+' ok');await page.close()}
+// botão Publicar, com o serviço do Google simulado
+{const page=await browser.newPage({viewport:{width:1366,height:700}}),errors=[],alerts=[],sent=[];let reply={ok:false,erro:'Senha incorreta.'};
+ page.on('pageerror',e=>errors.push(e.message));page.on('dialog',d=>{alerts.push(d.message());d.accept()});
+ const url='https://script.google.com/macros/s/TESTE/exec';
+ await page.route('**/publicar.json',r=>r.fulfill({json:{url}}));
+ await page.route(url,r=>{sent.push(JSON.parse(r.request().postData()));r.fulfill({json:reply,headers:{'access-control-allow-origin':'*'}})});
+ await page.goto(base+'#textos');await page.locator('.home').waitFor({timeout:30000});await page.locator('#editStart').click();
+ assert.ok(await page.locator('#editPublish').isDisabled());
+ await page.locator('button:visible',{hasText:'Novo texto'}).click();
+ const save=async(values,button)=>{for(const [label,value] of values)await page.locator('.edit-dialog label',{hasText:label}).locator('input,textarea').first().fill(value);await page.locator('.edit-dialog button',{hasText:button}).click();await page.waitForTimeout(800)};
+ await save([['Nome','Publicado no teste'],['Texto','Conteúdo']],'Salvar');
+ await page.screenshot({path:'artifacts/publicar.png'});
+ await page.locator('#editPublish').click();assert.equal(await page.locator('.edit-dialog input').getAttribute('type'),'password');await save([['Senha','errada']],'Publicar');
+ assert.match(alerts.at(-1),/Senha incorreta.*continuam salvas/);assert.ok(await page.locator('#editPublish').isEnabled());
+ reply={ok:true,arquivos:{textos:'x'}};await page.locator('#editPublish').click();await save([['Senha','senha-certa']],'Publicar');
+ assert.match(alerts.at(-1),/Publicado/);const file=sent.at(-1).arquivos.textos;assert.match(file.base,/^[0-9a-f]{40}$/);assert.match(file.conteudo,/Publicado no teste/);
+ assert.ok(await page.locator('#editPublish').isDisabled());assert.match(await page.locator('#view').innerText(),/Publicado no teste/);
+ assert.deepEqual(errors,[]);console.log('publicar ok');await page.close()}
 await browser.close()})().catch(e=>{console.error(e);process.exit(1)});

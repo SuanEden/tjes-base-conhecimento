@@ -109,7 +109,7 @@ function textos(){const total=T.grupos.reduce((n,g)=>n+g.itens.length,0);
  const a=el('article');if(!cur)a.append(el('div','empty','Nenhum texto encontrado.'));else{const it=cur.it,bar=el('div','bar');
   a.append(el('div','crumb',[groupName(T.grupos[cur.i]),it.codigo,it.nota].filter(Boolean).join(' › ')),el('h1','',it.nome),bar);
   bar.append(btn('← Lista','btn back',()=>{ts=null;render()}),btn('Copiar texto','btn p',b=>copy(it.texto,b)));if(editing)bar.append(btn('✏️ Editar','btn',()=>{tg=cur.i;editText(it)}),btn(isFavText(it)?'★ Favorito':'☆ Favoritar','btn',()=>toggleFavText(it)));
-  const s=section('Texto');s.append(withBlanks(it.texto));a.append(s,el('p','n note','Cópia dos textos da extensão, versão '+T.versaoExtensao+'. Os campos destacados são para preencher.'))}
+  const s=section('Texto');s.append(withBlanks(it.texto));a.append(s,el('p','n note','A extensão usa estes textos. Os campos destacados são para preencher.'))}
  return split(!!ts,head,found.map(x=>hit(cur&&x.it===cur.it,x.it.nome,[x.it.codigo,groupName(T.grupos[x.i])].filter(Boolean).join(' · '),()=>openText(x.it,x.i))),a)}
 function placeHits(){const n=norm(uq),out=[];for(const p of U.locais){if(uc&&p.comarca!==uc)continue;const all=norm(p.comarca+' '+p.local+' '+p.endereco).includes(n),units=all?p.unidades:p.unidades.filter(u=>norm(u.join(' ')).includes(n));if(all||units.length)out.push({p,units})}return out}
 function openPlace(p){us=p;usplit=true;render()}
@@ -214,7 +214,7 @@ function exportList(){const rows=[['Código','Título','Assunto','Grupo'],...res
  download('conhecimentos.csv','text/csv;charset=utf-8','\ufeff'+rows.map(row=>row.map(v=>{v=String(v||'');if(/^[=+\-@]/.test(v))v="'"+v;return '"'+v.replace(/"/g,'""')+'"'}).join(';')).join('\r\n'))}
 function drafts(){const out={tipo:'tjes-alteracoes'};if(changed())out.biblioteca={...original,records:R};
  for(const name of TJES.names){const p=published[name],mine=p&&TJES.draft(name,p.base);if(mine&&JSON.stringify(mine)!==JSON.stringify(p.data))out[name]=mine}return out}
-function editBar(){$('#editStart').hidden=editing;$('#editBar').hidden=!editing;const has=editing&&Object.keys(drafts()).length>1;$('#editDownload').disabled=$('#editDiscard').disabled=!has}
+function editBar(){$('#editStart').hidden=editing;$('#editBar').hidden=!editing;const has=editing&&Object.keys(drafts()).length>1;$('#editDownload').disabled=$('#editDiscard').disabled=$('#editPublish').disabled=!has||publishing;$('#editPublish').hidden=!publishUrl;$('#editDownload').classList.toggle('p',!publishUrl)}
 function loadOthers(){ts=us=null;T=published.textos&&(editing&&TJES.draft('textos',published.textos.base)||clone(published.textos.data));U=published.unidades&&(editing&&TJES.draft('unidades',published.unidades.base)||clone(published.unidades.data))}
 function setEditing(on){let draft=null;
  if(on){try{draft=JSON.parse(localStorage.getItem(KEY));if(!Array.isArray(draft.records)||!draft.records.length)draft=null}catch{draft=null}
@@ -273,6 +273,26 @@ function editUnit(place,unit){const isNew=!unit,u=unit||['','','',''];
   if(!values[0]){alert('Preencha a unidade.');return false}if(isNew)place.unidades.push(values);else place.unidades.splice(place.unidades.indexOf(u),1,values);saveOther('unidades',U)},
   isNew?null:()=>{place.unidades.splice(place.unidades.indexOf(u),1);saveOther('unidades',U)})}
 document.addEventListener('tjes-saved',()=>{editBar();render();toast('Alteração salva neste navegador')});
+/* publicar: envia as alterações ao script do Google, que confere a senha e grava no GitHub */
+let publishUrl='',publishing=false;
+const SERIAL={biblioteca:d=>JSON.stringify(d),textos:d=>JSON.stringify(d,null,1)+'\n',unidades:d=>JSON.stringify(d)+'\n'};
+const stale='A publicação anterior ainda está chegando ao site, ou alguém publicou antes de você. Espere 2 minutos e recarregue a página.';
+async function preparePublish(){const mine=drafts(),files={};
+ if(mine.biblioteca){let base=baseSha;try{base=JSON.parse(localStorage.getItem(KEY)).base||baseSha}catch{}files.biblioteca={base,conteudo:SERIAL.biblioteca(mine.biblioteca)}}
+ for(const name of TJES.names){if(!mine[name])continue;const now=await TJES.published(name);if(now.base!==published[name].base)throw Error(stale);files[name]={base:await gitBlobSha(now.raw),conteudo:SERIAL[name](mine[name])}}
+ return files}
+async function publish(senha){publishing=true;editBar();toast('Publicando…');
+ try{const files=await preparePublish();
+  const answer=await fetch(publishUrl,{method:'POST',body:JSON.stringify({senha,arquivos:files})}),result=await answer.json();
+  if(!result.ok)throw Error(result.conflito?stale:result.erro||'Não foi possível publicar.');
+  for(const [name,file] of Object.entries(files)){const data=JSON.parse(file.conteudo);
+   if(name==='biblioteca'){original=data;baseSha=result.arquivos.biblioteca;R=clone(data.records);localStorage.removeItem(KEY);reindex()}
+   else{published[name]={data,base:TJES.hash(file.conteudo)};localStorage.removeItem('tjesRascunho-'+name)}}
+  loadOthers();render();alert('Publicado! O site e a extensão recebem a mudança em 1 a 3 minutos.')}
+ catch(error){alert(error instanceof TypeError?'Não consegui falar com o serviço de publicação. Confira a internet. Suas alterações continuam salvas.':error.message+' Suas alterações continuam salvas neste computador.')}
+ publishing=false;editBar()}
+$('#editPublish').onclick=()=>TJES.ask('Publicar para todos',[['Senha de publicação','',0,'password']],([senha])=>{if(!senha)return false;publish(senha)},null,'','Publicar');
+fetch('publicar.json',{cache:'no-store'}).then(r=>r.json()).then(c=>{if(/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(c.url)){publishUrl=c.url;editBar()}}).catch(()=>{});
 $('#editStart').onclick=()=>{if(original)setEditing(true)};
 $('#editStop').onclick=()=>setEditing(false);
 $('#editDownload').onclick=()=>download('tjes-alteracoes.json','application/json',JSON.stringify(drafts()));
