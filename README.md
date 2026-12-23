@@ -42,7 +42,7 @@ A biblioteca é compartilhada; dados estruturados do Assyst e modelos SATE perma
 
 ## Publicar pelo site
 
-Com o endereço do script em `publicar.json`, o modo de edição mostra o botão **Publicar**. O script (`publicar/Code.gs`) confere a senha e grava apenas os arquivos de dados. Configuração em [publicar/LEIA-ME.md](publicar/LEIA-ME.md).
+Com o endereço do script em `publicar.json`, o modo de edição mostra o botão **Publicar**. O script (`publicar/Code.gs`) confere a senha e guarda os dados no Google Drive de quem o criou; o site e a extensão leem de lá e usam os arquivos deste repositório como reserva. Depois da primeira publicação, mudanças feitas só no repositório deixam de aparecer para o arquivo publicado. Configuração em [publicar/LEIA-ME.md](publicar/LEIA-ME.md).
 
 ## Extensão
 

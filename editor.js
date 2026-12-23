@@ -3,7 +3,14 @@ window.TJES=(()=>{
  const make=(tag,cls,text)=>{const el=document.createElement(tag);if(cls)el.className=cls;if(text!==undefined)el.textContent=text;return el};
  const hash=text=>{let h=5381;for(let i=0;i<text.length;i++)h=(h*33^text.charCodeAt(i))>>>0;return text.length+'-'+h};
  const files={textos:'textos-extensao.json',unidades:'unidades.json'},key=name=>'tjesRascunho-'+name;
- async function published(name){const answer=await fetch(files[name],{cache:'no-store'});if(!answer.ok)throw Error();const raw=await answer.text();return{data:JSON.parse(raw),base:hash(raw),raw}}
+ /* o que foi publicado pelo botão fica no script do Google; o arquivo do site é a reserva */
+ const shape={biblioteca:d=>Array.isArray(d.records)&&d.records.length>0,textos:d=>Array.isArray(d.grupos),unidades:d=>Array.isArray(d.locais)};
+ let service='';
+ const connect=async()=>{try{const c=await(await fetch('publicar.json',{cache:'no-store'})).json();if(/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(c.url))service=c.url}catch{}return service};
+ async function read(name,file){
+  if(service)try{const answer=await fetch(service+'?arquivo='+name,{cache:'no-store',signal:AbortSignal.timeout(8000)}),raw=await answer.text();if(answer.ok&&shape[name](JSON.parse(raw)))return raw}catch{}
+  const answer=await fetch(file,{cache:'no-cache'});if(!answer.ok)throw Error();return answer.text()}
+ async function published(name){const raw=await read(name,files[name]);return{data:JSON.parse(raw),base:hash(raw),raw}}
  function draft(name,base){try{const saved=JSON.parse(localStorage.getItem(key(name)));return saved&&saved.base===base?saved.data:null}catch{return null}}
  function save(name,base,data){localStorage.setItem(key(name),JSON.stringify({base,data}));document.dispatchEvent(new Event('tjes-saved'))}
  const editing=()=>document.body.classList.contains('is-editing');
@@ -17,5 +24,5 @@ window.TJES=(()=>{
   if(onDelete)button('Excluir','danger',()=>{if(confirm(warning||'Excluir este item?')&&onDelete()!==false)dialog.close()});
   form.append(row);dialog.append(form);dialog.addEventListener('close',()=>dialog.remove());document.body.append(dialog);dialog.showModal();
  }
- return{make,hash,published,draft,save,editing,ask,names:Object.keys(files)};
+ return{make,hash,connect,read,published,draft,save,editing,ask,names:Object.keys(files)};
 })();

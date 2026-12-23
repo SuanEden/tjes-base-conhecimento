@@ -58,9 +58,12 @@ for(const [width,height] of [[1366,700],[390,750]]){
  page.on('pageerror',e=>errors.push(e.message));page.on('dialog',d=>{alerts.push(d.message());d.accept()});
  const url='https://script.google.com/macros/s/TESTE/exec';
  await page.route('**/publicar.json',r=>r.fulfill({json:{url}}));
- await page.route(url,r=>{sent.push(JSON.parse(r.request().postData()));r.fulfill({json:reply,headers:{'access-control-allow-origin':'*'}})});
+ const stored=JSON.stringify({grupos:[{titulo:'⭐ Favoritos',itens:[{nome:'Vindo do Drive',codigo:'1',texto:'abc',nota:''}]}]});
+ await page.route(url+'**',r=>{const headers={'access-control-allow-origin':'*'},name=new URL(r.request().url()).searchParams.get('arquivo');
+  if(r.request().method()==='GET')return r.fulfill({body:name==='textos'?stored:'{"vazio":true}',headers});
+  sent.push(JSON.parse(r.request().postData()));r.fulfill({json:reply,headers})});
  await page.goto(base+'#textos');await page.locator('.home').waitFor({timeout:30000});await page.locator('#editStart').click();
- assert.ok(await page.locator('#editPublish').isDisabled());
+ assert.match(await page.locator('.home').innerText(),/Vindo do Drive/);assert.ok(await page.locator('#editPublish').isDisabled());
  await page.locator('button:visible',{hasText:'Novo texto'}).click();
  const save=async(values,button)=>{for(const [label,value] of values)await page.locator('.edit-dialog label',{hasText:label}).locator('input,textarea').first().fill(value);await page.locator('.edit-dialog button',{hasText:button}).click();await page.waitForTimeout(800)};
  await save([['Nome','Publicado no teste'],['Texto','Conteúdo']],'Salvar');

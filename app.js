@@ -276,7 +276,7 @@ document.addEventListener('tjes-saved',()=>{editBar();render();toast('Alteraçã
 /* publicar: envia as alterações ao script do Google, que confere a senha e grava no GitHub */
 let publishUrl='',publishing=false;
 const SERIAL={biblioteca:d=>JSON.stringify(d),textos:d=>JSON.stringify(d,null,1)+'\n',unidades:d=>JSON.stringify(d)+'\n'};
-const stale='A publicação anterior ainda está chegando ao site, ou alguém publicou antes de você. Espere 2 minutos e recarregue a página.';
+const stale='Alguém publicou depois que você abriu a página. Baixe as suas alterações, recarregue a página e refaça a mudança.';
 async function preparePublish(){const mine=drafts(),files={};
  if(mine.biblioteca){let base=baseSha;try{base=JSON.parse(localStorage.getItem(KEY)).base||baseSha}catch{}files.biblioteca={base,conteudo:SERIAL.biblioteca(mine.biblioteca)}}
  for(const name of TJES.names){if(!mine[name])continue;const now=await TJES.published(name);if(now.base!==published[name].base)throw Error(stale);files[name]={base:await gitBlobSha(now.raw),conteudo:SERIAL[name](mine[name])}}
@@ -288,17 +288,16 @@ async function publish(senha){publishing=true;editBar();toast('Publicando…');
   for(const [name,file] of Object.entries(files)){const data=JSON.parse(file.conteudo);
    if(name==='biblioteca'){original=data;baseSha=result.arquivos.biblioteca;R=clone(data.records);localStorage.removeItem(KEY);reindex()}
    else{published[name]={data,base:TJES.hash(file.conteudo)};localStorage.removeItem('tjesRascunho-'+name)}}
-  loadOthers();render();alert('Publicado! O site e a extensão recebem a mudança em 1 a 3 minutos.')}
+  loadOthers();render();alert('Publicado! Quem abrir ou recarregar o site e o Assyst já recebe a mudança.')}
  catch(error){alert(error instanceof TypeError?'Não consegui falar com o serviço de publicação. Confira a internet. Suas alterações continuam salvas.':error.message+' Suas alterações continuam salvas neste computador.')}
  publishing=false;editBar()}
 $('#editPublish').onclick=()=>TJES.ask('Publicar para todos',[['Senha de publicação','',0,'password']],([senha])=>{if(!senha)return false;publish(senha)},null,'','Publicar');
-fetch('publicar.json',{cache:'no-store'}).then(r=>r.json()).then(c=>{if(/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(c.url)){publishUrl=c.url;editBar()}}).catch(()=>{});
 $('#editStart').onclick=()=>{if(original)setEditing(true)};
 $('#editStop').onclick=()=>setEditing(false);
 $('#editDownload').onclick=()=>download('tjes-alteracoes.json','application/json',JSON.stringify(drafts()));
 $('#editDiscard').onclick=()=>{if(!confirm('Apagar todas as alterações feitas neste computador?'))return;for(const k of [KEY,...TJES.names.map(n=>'tjesRascunho-'+n)])localStorage.removeItem(k);setEditing(true)};
 tab=fromHash();render();
-(async()=>{try{const answer=await fetch('biblioteca-tjes.json',{cache:'no-cache'});if(!answer.ok)throw Error();const raw=await answer.text();original=JSON.parse(raw);baseSha=await gitBlobSha(raw);R=clone(original.records);reindex()}
+(async()=>{publishUrl=await TJES.connect();try{const raw=await TJES.read('biblioteca','biblioteca-tjes.json');original=JSON.parse(raw);baseSha=await gitBlobSha(raw);R=clone(original.records);reindex()}
  catch{$('#view').replaceChildren(el('div','empty','Não foi possível carregar a base. Recarregue a página.'));return}
  try{const map=await fetch('mapa-es.json');if(map.ok)MAPA=await map.json()}catch{}
  await Promise.all(TJES.names.map(async name=>{try{published[name]=await TJES.published(name)}catch{}}));

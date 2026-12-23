@@ -1,11 +1,20 @@
-/* Recebe as alterações do site da Base de Conhecimento, confere a senha e grava no GitHub.
-   Propriedades do script (Configurações do projeto): SENHA e GITHUB_TOKEN. Nunca escreva os dois neste arquivo. */
-var REPO = 'SuanEden/tjes-base-conhecimento';
-var BRANCH = 'main';
+/* Guarda no Google Drive o que é publicado pelo site da Base de Conhecimento.
+   TROQUE A SENHA ABAIXO (pelo menos 8 caracteres) antes de implantar. Não publique este arquivo com a senha. */
+var SENHA = 'troque-esta-senha';
+
 var FILES = { biblioteca: 'biblioteca-tjes.json', textos: 'textos-extensao.json', unidades: 'unidades.json' };
+var SITE = 'https://raw.githubusercontent.com/SuanEden/tjes-base-conhecimento/main/';
+var FOLDER = 'Base TJES - publicações';
 var MAX_TRIES = 8, BLOCK_SECONDS = 900;
 
-function doGet() { return reply({ ok: true, servico: 'publicar' }); }
+// Leitura: ?arquivo=textos devolve a última publicação (ou {"vazio":true})
+function doGet(e) {
+  var name = e && e.parameter && e.parameter.arquivo;
+  if (!name) return reply({ ok: true, servico: 'publicar' });
+  if (!FILES.hasOwnProperty(name)) return reply({ ok: false, erro: 'Arquivo desconhecido.' });
+  var content = read(name);
+  return content === null ? reply({ vazio: true }) : output(content);
+}
 
 function doPost(e) {
   var lock = LockService.getScriptLock();
@@ -21,37 +30,45 @@ function doPost(e) {
   }
 }
 
-function reply(data) {
-  return ContentService.createTextOutput(JSON.stringify(data)).setMimeType(ContentService.MimeType.JSON);
-}
+function output(text) { return ContentService.createTextOutput(text).setMimeType(ContentService.MimeType.JSON); }
+function reply(data) { return output(JSON.stringify(data)); }
+function need(condition, message) { if (!condition) throw new Error(message); }
 
 function checkPassword(given) {
-  var saved = PropertiesService.getScriptProperties().getProperty('SENHA');
-  if (!saved || saved.length < 8) throw new Error('Configure a propriedade SENHA com pelo menos 8 caracteres.');
+  need(SENHA !== 'troque-esta-senha' && SENHA.length >= 8, 'Troque a senha no script (pelo menos 8 caracteres) e implante de novo.');
   var cache = CacheService.getScriptCache(), tries = Number(cache.get('erros') || 0);
-  if (tries >= MAX_TRIES) throw new Error('Muitas senhas erradas. Aguarde 15 minutos.');
-  if (given !== saved) {
+  need(tries < MAX_TRIES, 'Muitas senhas erradas. Aguarde 15 minutos.');
+  if (given !== SENHA) {
     cache.put('erros', String(tries + 1), BLOCK_SECONDS);
     throw new Error('Senha incorreta.');
   }
 }
 
-function github(path, method, payload) {
-  var token = PropertiesService.getScriptProperties().getProperty('GITHUB_TOKEN');
-  if (!token) throw new Error('Configure a propriedade GITHUB_TOKEN.');
-  var response = UrlFetchApp.fetch('https://api.github.com/repos/' + REPO + path, {
-    method: method || 'get',
-    contentType: 'application/json',
-    payload: payload ? JSON.stringify(payload) : undefined,
-    headers: { Authorization: 'Bearer ' + token, Accept: 'application/vnd.github+json' },
-    muteHttpExceptions: true
-  });
-  var code = response.getResponseCode();
-  if (code >= 300) throw new Error('O GitHub recusou (' + code + '). Confira o token e a permissão dele.');
-  return JSON.parse(response.getContentText());
+function saved(name) {
+  var id = PropertiesService.getScriptProperties().getProperty('arquivo:' + name);
+  return id ? DriveApp.getFileById(id) : null;
 }
 
-function need(condition, message) { if (!condition) throw new Error(message); }
+function read(name) {
+  var file = saved(name);
+  return file ? file.getBlob().getDataAsString('UTF-8') : null;
+}
+
+// mesma identificação que o site calcula para saber se houve mudança
+function sha(content) {
+  var bytes = Utilities.newBlob(content).getBytes();
+  var header = Utilities.newBlob('blob ' + bytes.length + '\u0000').getBytes();
+  return Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_1, header.concat(bytes))
+    .map(function (b) { return ('0' + (b & 255).toString(16)).slice(-2); }).join('');
+}
+
+function current(name) {
+  var content = read(name);
+  if (content !== null) return content;
+  var response = UrlFetchApp.fetch(SITE + FILES[name], { muteHttpExceptions: true });
+  need(response.getResponseCode() === 200, 'Não consegui ler o site. Tente de novo.');
+  return response.getContentText('UTF-8');
+}
 
 function check(name, data) {
   if (name === 'biblioteca') {
@@ -68,43 +85,32 @@ function check(name, data) {
   }
 }
 
+function folder() {
+  var found = DriveApp.getFoldersByName(FOLDER);
+  return found.hasNext() ? found.next() : DriveApp.createFolder(FOLDER);
+}
+
 function publish(files) {
   var names = Object.keys(files);
   need(names.length && names.every(function (n) { return FILES.hasOwnProperty(n); }), 'Nada para publicar.');
-  var head = github('/git/ref/heads/' + BRANCH).object.sha;
-  var tree = github('/git/commits/' + head).tree.sha;
-  var current = {};
-  github('/git/trees/' + tree).tree.forEach(function (item) { current[item.path] = item.sha; });
 
   // primeiro confere tudo; só depois grava
-  var parsed = {};
+  var before = {};
   for (var i = 0; i < names.length; i++) {
-    var name = names[i], file = files[name];
-    if (current[FILES[name]] !== file.base) return { ok: false, conflito: true, erro: 'O site mudou depois que você começou a editar.' };
-    parsed[name] = JSON.parse(file.conteudo);
-    check(name, parsed[name]);
+    var name = names[i];
+    before[name] = current(name);
+    if (sha(before[name]) !== files[name].base) return { ok: false, conflito: true, erro: 'O site mudou depois que você começou a editar.' };
+    check(name, JSON.parse(files[name].conteudo));
   }
 
-  var entries = [], shas = {};
-  var add = function (path, content) {
-    var sha = github('/git/blobs', 'post', { content: content, encoding: 'utf-8' }).sha;
-    entries.push({ path: path, mode: '100644', type: 'blob', sha: sha });
-    return sha;
-  };
-  names.forEach(function (name) { shas[name] = add(FILES[name], files[name].conteudo); });
-
-  if (parsed.biblioteca) {
-    var blob = github('/git/blobs/' + current['versao.json']);
-    var manifest = JSON.parse(Utilities.newBlob(Utilities.base64Decode(blob.content.replace(/\n/g, ''))).getDataAsString('UTF-8'));
-    manifest.contentVersion += 1;
-    manifest.recordCount = parsed.biblioteca.records.length;
-    manifest.sourceBlobSha = shas.biblioteca;
-    manifest.publishedOn = new Date().toISOString().slice(0, 10);
-    add('versao.json', JSON.stringify(manifest, null, 2) + '\n');
-  }
-
-  var newTree = github('/git/trees', 'post', { base_tree: tree, tree: entries }).sha;
-  var commit = github('/git/commits', 'post', { message: 'Publicação pelo site: ' + names.join(', '), tree: newTree, parents: [head] }).sha;
-  github('/git/refs/heads/' + BRANCH, 'patch', { sha: commit, force: false });
+  var shas = {}, stamp = new Date().toISOString().slice(0, 19).replace(/:/g, '-');
+  names.forEach(function (name) {
+    var target = folder(), file = saved(name);
+    // cópia da versão anterior, para desfazer
+    target.createFile(stamp + ' ' + FILES[name], before[name], 'application/json');
+    if (file) file.setContent(files[name].conteudo);
+    else PropertiesService.getScriptProperties().setProperty('arquivo:' + name, target.createFile(FILES[name], files[name].conteudo, 'application/json').getId());
+    shas[name] = sha(files[name].conteudo);
+  });
   return { ok: true, arquivos: shas };
 }

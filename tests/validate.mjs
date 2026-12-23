@@ -73,49 +73,46 @@ test('A página carrega os arquivos da interface',()=>{
  for(const id of ['view','editStart','editBar','editPublish','editDownload','editDiscard','editStop','theme','toast'])assert.ok(html.includes('id="'+id+'"'),id);
 });
 
-/* script do Google que grava as publicações feitas pelo site */
-function publisher(tries={}){
+/* script do Google que guarda as publicações feitas pelo site */
+function publisher(tries={},password='senha-de-teste'){
  const gitSha=s=>{const b=Buffer.from(s);return createHash('sha1').update('blob '+b.length+'\0').update(b).digest('hex')};
- const files={'unidades.json':readFileSync(new URL('../unidades.json',import.meta.url),'utf8'),'versao.json':JSON.stringify(manifest),'biblioteca-tjes.json':JSON.stringify(library)};
- const blobs=new Map(Object.values(files).map(c=>[gitSha(c),c])),log=[];
- const api=(url,o)=>{const path=url.split('tjes-base-conhecimento')[1],body=o.payload&&JSON.parse(o.payload);log.push(o.method+' '+path);let out;
-  if(path.startsWith('/git/ref/'))out={object:{sha:'head'}};
-  else if(path==='/git/commits/head')out={tree:{sha:'tree'}};
-  else if(path==='/git/trees/tree')out={tree:Object.entries(files).map(([p,c])=>({path:p,sha:gitSha(c)}))};
-  else if(path==='/git/blobs'){blobs.set(gitSha(body.content),body.content);out={sha:gitSha(body.content)}}
-  else if(path.startsWith('/git/blobs/'))out={content:Buffer.from(blobs.get(path.slice(11))).toString('base64')};
-  else out={sha:'new'};
-  return{getResponseCode:()=>200,getContentText:()=>JSON.stringify(out)}};
+ const github=name=>readFileSync(new URL('../'+name,import.meta.url),'utf8');
+ const drive=new Map(),props={},log=[];let next=0;
+ const create=(name,content)=>{const id='f'+ ++next;drive.set(id,{name,content});log.push(name);return file(id)};
+ const file=id=>({getId:()=>id,getBlob:()=>({getDataAsString:()=>drive.get(id).content}),setContent:c=>{drive.get(id).content=c;log.push('set '+drive.get(id).name)}});
  const context={JSON,LockService:{getScriptLock:()=>({waitLock(){},releaseLock(){}})},
   CacheService:{getScriptCache:()=>({get:k=>tries[k],put:(k,v)=>{tries[k]=v}})},
-  PropertiesService:{getScriptProperties:()=>({getProperty:k=>({SENHA:'senha-de-teste',GITHUB_TOKEN:'x'})[k]})},
-  ContentService:{MimeType:{JSON:'json'},createTextOutput:t=>({setMimeType:()=>JSON.parse(t)})},
-  Utilities:{base64Decode:s=>Buffer.from(s,'base64'),newBlob:b=>({getDataAsString:()=>b.toString('utf8')})},
-  UrlFetchApp:{fetch:api}};
- new Script(readFileSync(new URL('../publicar/Code.gs',import.meta.url),'utf8')).runInNewContext(context);
+  PropertiesService:{getScriptProperties:()=>({getProperty:k=>props[k],setProperty:(k,v)=>{props[k]=v}})},
+  ContentService:{MimeType:{JSON:'json'},createTextOutput:text=>({setMimeType:()=>({text,...JSON.parse(text)})})},
+  DriveApp:{getFileById:file,getFoldersByName:()=>({hasNext:()=>true,next:()=>({createFile:create})})},
+  Utilities:{DigestAlgorithm:{SHA_1:'sha1'},newBlob:s=>({getBytes:()=>[...new Int8Array(Buffer.from(s))]}),computeDigest:(a,bytes)=>[...new Int8Array(createHash(a).update(Buffer.from(Int8Array.from(bytes).buffer)).digest())]},
+  UrlFetchApp:{fetch:url=>({getResponseCode:()=>200,getContentText:()=>github(url.split('/main/')[1])})}};
+ new Script(github('publicar/Code.gs').replace("var SENHA = 'troque-esta-senha';","var SENHA = '"+password+"';")).runInNewContext(context);
  const send=(senha,arquivos)=>context.doPost({postData:{contents:JSON.stringify({senha,arquivos})}});
- return{send,log,blobs,files,gitSha};
+ return{send,get:arquivo=>context.doGet({parameter:{arquivo}}),log,github,gitSha};
 }
-const written=p=>p.log.filter(l=>l.startsWith('post')||l.startsWith('patch'));
-test('Publicação recusa senha errada e bloqueia depois de várias tentativas',()=>{
- const tries={},p=publisher(tries);
+test('Publicação exige trocar a senha e bloqueia depois de várias tentativas',()=>{
+ assert.match(publisher({},'troque-esta-senha').send('troque-esta-senha',{}).erro,/Troque a senha/);
+ const p=publisher();
  assert.equal(p.send('errada',{}).erro,'Senha incorreta.');
  for(let i=0;i<8;i++)p.send('errada',{});
  assert.match(p.send('senha-de-teste',{}).erro,/Aguarde/);
+});
+test('Publicação não grava por cima de versão mais nova nem arquivo desconhecido',()=>{
+ const p=publisher(),units=p.github('unidades.json');
+ assert.ok(p.send('senha-de-teste',{unidades:{base:'antigo',conteudo:units}}).conflito);
+ assert.equal(p.send('senha-de-teste',{'app.js':{base:'x',conteudo:'1'}}).ok,false);
+ assert.equal(p.send('senha-de-teste',{unidades:{base:p.gitSha(units),conteudo:'{"locais":[]}'}}).ok,false);
  assert.deepEqual(p.log,[]);
 });
-test('Publicação não grava por cima de versão mais nova nem arquivo fora da lista',()=>{
- const p=publisher();
- assert.ok(p.send('senha-de-teste',{unidades:{base:'antigo',conteudo:p.files['unidades.json']}}).conflito);
- assert.equal(p.send('senha-de-teste',{'app.js':{base:'x',conteudo:'1'}}).ok,false);
- assert.equal(p.send('senha-de-teste',{unidades:{base:p.gitSha(p.files['unidades.json']),conteudo:'{"locais":[]}'}}).ok,false);
- assert.deepEqual(written(p),[]);
-});
-test('Publicação grava a base e atualiza o manifesto',()=>{
- const p=publisher(),next=JSON.stringify({...library,records:library.records.slice(1)});
- const result=p.send('senha-de-teste',{biblioteca:{base:p.gitSha(p.files['biblioteca-tjes.json']),conteudo:next}});
+test('Publicação guarda no Drive, mantém a versão anterior e devolve na leitura',()=>{
+ const p=publisher(),before=p.github('biblioteca-tjes.json'),next=JSON.stringify({...library,records:library.records.slice(1)});
+ assert.equal(p.get('biblioteca').vazio,true);
+ const result=p.send('senha-de-teste',{biblioteca:{base:p.gitSha(before),conteudo:next}});
  assert.equal(result.ok,true);assert.equal(result.arquivos.biblioteca,p.gitSha(next));
- const saved=[...p.blobs.values()].map(c=>JSON.parse(c)).find(d=>d.contentVersion===manifest.contentVersion+1);
- assert.equal(saved.recordCount,library.records.length-1);assert.equal(saved.sourceBlobSha,p.gitSha(next));
- assert.equal(written(p).at(-1),'patch /git/refs/heads/main');
+ assert.equal(p.get('biblioteca').text,next);assert.equal(p.log.length,2);
+ // a segunda publicação confere com o que está no Drive
+ assert.ok(p.send('senha-de-teste',{biblioteca:{base:p.gitSha(before),conteudo:next}}).conflito);
+ assert.equal(p.send('senha-de-teste',{biblioteca:{base:p.gitSha(next),conteudo:before}}).ok,true);
+ assert.equal(p.get('biblioteca').text,before);
 });
