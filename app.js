@@ -58,9 +58,9 @@ const slug=c=>({faq:'Perguntas frequentes',servicos:'Serviços',grupos:'Grupos',
 const GROUPS={'Processo judicial':['PJe','Projudi','E-Jud','2ª Instância','SIEP (descontinuado)','Outros sistemas judiciais'],'Sistemas administrativos':['SEI','Sistemas administrativos','Malote Digital','Sistemas conveniados'],'Acesso e segurança':['Senhas e acessos','Certificado digital e token','E-mail'],'Equipamentos e rede':['Computador e programas','Impressora e scanner','Rede e internet','Telefonia e videoconferência'],'Outros':['Atendimento e chamados','Outros (classificar)']};
 let tab='base',q='',cat='',open=null,fav=get('tjesFavoritos',[]),recent=get('tjesRecentes',[]);
 function toast(m){const t=$('#toast');t.textContent=m;t.className='on';clearTimeout(t.h);t.h=setTimeout(()=>t.className='',1600)}
-function copy(text){navigator.clipboard?.writeText(text).then(()=>toast('Copiado'),()=>toast('Não foi possível copiar'))}
+function copy(text,button){navigator.clipboard?.writeText(text).then(()=>{toast('✓ Copiado');if(button?.classList){button.classList.add('ok');setTimeout(()=>button.classList.remove('ok'),900)}},()=>toast('Não foi possível copiar'))}
 const btn=(label,cls,run)=>{const b=el('button',cls,label);b.onclick=e=>{e.preventDefault();e.stopPropagation();run(b)};return b};
-function marked(node,text){const words=norm(q).split(/\s+/).filter(w=>w.length>1),n=norm(text);let at=-1,len=0;for(const w of words){const i=n.indexOf(w);if(i>=0&&n.length===text.length){at=i;len=w.length;break}}if(at<0){node.textContent=text;return node}node.append(text.slice(0,at),el('mark','',text.slice(at,at+len)),text.slice(at+len));return node}
+function marked(node,text,term=q){const words=norm(term).split(/\s+/).filter(w=>w.length>1),n=norm(text);let at=-1,len=0;for(const w of words){const i=n.indexOf(w);if(i>=0&&n.length===text.length){at=i;len=w.length;break}}if(at<0){node.textContent=text;return node}node.append(text.slice(0,at),el('mark','',text.slice(at,at+len)),text.slice(at+len));return node}
 function results(){const words=norm(q).split(/\s+/).filter(Boolean);let list=index.filter(i=>(!cat||(cat==='★'?fav.includes(i.r.id):i.r.category===cat))&&words.every(w=>i.t.includes(w)||i.x.includes(w)));
  if(words.length)list=list.map(i=>({...i,s:words.reduce((n,w)=>n+(i.t.includes(w)?10:1),0)})).sort((a,b)=>b.s-a.s||b.v-a.v);return list.map(i=>i.r)}
 function searchBox(value,placeholder,onInput){const box=el('label','search'),input=el('input');box.append(el('span','n','⌕'),input,el('kbd','','/'));input.id='q';input.value=value;input.placeholder=placeholder;input.autocomplete='off';input.oninput=()=>onInput(input.value);return box}
@@ -69,8 +69,8 @@ const line=r=>{const b=btn('','line',()=>show(r));b.append(el('code','',r.id),el
 function home(){const s=el('div','scroll'),c=el('div','col'),hero=el('div','hero');hero.append(el('h1','','O que você precisa resolver?'),el('p','',R.length+' conhecimentos do Service Desk'),searchBox('','Assunto, sistema, erro ou código',v=>{q=v;render(true)}));c.append(hero);if(editing)c.append(newButton());
  const two=el('div','groups');for(const [title,ids] of [['Vistos por você',recent],['Seus favoritos',fav]]){const found=ids.map(id=>R.find(r=>r.id===id)).filter(Boolean).slice(0,5);if(found.length){const w=el('div');w.append(el('h2','',title));const l=el('div','list');l.append(...found.map(line));w.append(l);two.append(w)}}c.append(two);
  const cols=el('div','home'),left=el('div'),rightCol=el('div');const top=el('div','list');top.append(...index.slice(0,8).map(i=>line(i.r)));left.append(el('h2','','Mais consultados'),top);rightCol.append(el('h2','','Navegar por assunto'));
- const g=el('div','stack0');for(const [name,cats] of Object.entries(GROUPS)){const p=el('div','panel');p.append(el('h3','',name));for(const k of cats){const n=R.filter(r=>r.category===k).length;if(!n)continue;const b=btn(k+' ','chip',()=>{cat=k;q='';open=results()[0]?.id;render()});b.append(el('span','',n));p.append(b)}g.append(p)}rightCol.append(g);cols.append(left,rightCol);c.append(cols);s.append(c);return s}
-function section(title,action){const s=el('section','sec'),h=el('header');h.append(el('h3','',title));if(action)h.append(btn('Copiar','',()=>copy(action)));s.append(h);return s}
+ const g=el('div','stack0');Object.entries(GROUPS).forEach(([name,cats],gi)=>{const p=el('div','panel c'+gi),h=el('h3');h.append(el('span','ico',['⚖️','🗂️','🔐','🖨️','💬'][gi]),name);p.append(h);for(const k of cats){const n=R.filter(r=>r.category===k).length;if(!n)continue;const b=btn(k+' ','chip',()=>{cat=k;q='';open=results()[0]?.id;render()});b.append(el('span','',n));p.append(b)}g.append(p)});rightCol.append(g);cols.append(left,rightCol);c.append(cols);s.append(c);return s}
+function section(title,action){const s=el('section','sec'),h=el('header');h.append(el('h3','',title));if(action)h.append(btn('Copiar','',b=>copy(action,b)));s.append(h);return s}
 function plain(s,x){const d=el('div','step'),i=el('i','',s.querySelectorAll('.step').length+1);d.onclick=()=>d.classList.toggle('done');d.append(i,el('div','',x));s.append(d)}
 function article(r){const a=el('article');if(!r){a.append(el('div','empty','Nada encontrado. Tente outra palavra ou outro assunto.'));return a}const g=guideOf(r);
  a.append(el('div','crumb',[slug(r.category),r.group,r.id].filter(Boolean).join(' › ')),el('h1','',title(r)));const bar=el('div','bar');
@@ -87,32 +87,67 @@ function browse(){const list=results();if(open===null&&innerWidth>800)open=list[
  if(editing)top.append(newButton());top.append(searchBox(q,'Pesquisar',v=>{q=v;open=innerWidth>800?results()[0]?.id:null;render(true)}),sel,el('div','n',list.length+' resultado(s) · ↑ ↓ para navegar'),btn('⇩ Exportar lista','btn',exportList));const hits=el('div','scroll');
  for(const r of list.slice(0,80)){const b=btn('','hit'+(r.id===open?' on':''),()=>show(r));b.append(marked(el('b'),title(r)),el('small','',r.id+' · '+slug(r.category)));hits.append(b)}if(list.length>80)hits.append(el('div','empty','Refine a busca para ver o restante.'));
  side.append(top,hits);const main=el('div','scroll main');main.append(article(R.find(r=>r.id===open)));wrap.append(side,main);return wrap}
-let tq='',tg=0;
-function textos(){const s=el('div','scroll'),c=el('div','col'),list=el('div','stack'),chips=el('div');chips.style.marginTop='14px';
- const fill=()=>{list.replaceChildren();for(const it of T.grupos[tg].itens.filter(i=>norm(i.nome+' '+i.codigo+' '+i.texto).includes(norm(tq)))){const d=el('details','list text'),sum=el('summary');sum.append(el('b','',it.nome),el('span','n',it.codigo||''),btn('Copiar','btn',()=>copy(it.texto)));d.append(sum,el('pre','',it.texto));if(editing){const b=btn('✏️ Editar','btn edit-item',()=>editText(it));b.style.marginLeft='16px';d.append(b)}list.append(d)}if(!list.childElementCount)list.append(el('div','empty','Nada encontrado.'))};
- T.grupos.forEach((g,i)=>{const b=btn(g.titulo.replace(/^\S+\s/,'')+' ('+g.itens.length+')','chip',()=>{tg=i;render()});if(i===tg)b.style.cssText='border-color:var(--acc);background:var(--accsoft)';chips.append(b)});
- c.append(searchBox(tq,'Pesquisar nos textos',v=>{tq=v;fill()}),chips,el('p','n','Cópia dos textos da extensão, versão '+T.versaoExtensao+(editing?'. As mudanças ficam neste computador.':'. Somente consulta.')),...(editing?[btn('＋ Novo texto neste grupo','btn',()=>editText())]:[]),list);fill();s.append(c);return s}
-let uq='',uc='';const opened=new Set();
-function unidades(){const s=el('div','scroll'),c=el('div','col'),list=el('div','stack'),sel=el('select','btn');sel.style.marginTop='10px';
- sel.append(new Option('Todas as comarcas',''),...[...new Set(U.locais.map(l=>l.comarca))].sort().map(x=>new Option(x,x)));sel.value=uc;sel.onchange=()=>{uc=sel.value;fill()};
- const fill=()=>{list.replaceChildren();const n=norm(uq);for(const p of U.locais){if(uc&&p.comarca!==uc)continue;const head=norm(p.comarca+' '+p.local+' '+p.endereco),all=head.includes(n),units=p.unidades.filter(u=>all||norm(u.join(' ')).includes(n));if(!units.length&&!all)continue;
-  const d=el('details','list text'),sum=el('summary'),name=el('div');name.append(el('b','',p.local),el('div','n',p.comarca+' · '+p.endereco));sum.append(name,btn('Copiar endereço','btn',()=>copy(p.endereco)));const body=el('div');body.style.padding='0 16px 10px';
-  const paint=()=>{if(body.childElementCount)return;if(editing)body.append(btn('✏️ Editar endereço','btn edit-item',()=>editPlace(p)),btn('＋ Adicionar contato','btn edit-item',()=>editUnit(p)));for(const u of units){const [a,b,tel,mail]=u,row=el('div','row');row.append(el('b','',a+(b?' · '+b:'')));for(const v of [tel,mail])row.append(v?btn(v,'',()=>copy(v)):el('span'));if(editing)row.append(btn('✏️ Editar','btn edit-item',()=>editUnit(p,u)));body.append(row)}};d.ontoggle=()=>{if(d.open){opened.add(p);paint()}else opened.delete(p)};if(uc||opened.has(p)||(n&&!all)){d.open=true;paint()}d.append(sum,body);list.append(d)}
-  if(list.childElementCount===1){list.firstChild.open=true;list.firstChild.ontoggle()}
-  if(!list.childElementCount)list.append(el('div','empty','Nada encontrado.'))};
- c.append(searchBox(uq,'Comarca, vara, telefone ou e-mail',v=>{uq=v;fill()}),sel,...(editing?[btn('＋ Novo endereço','btn edit-item',()=>editPlace())]:[]),list);fill();s.append(c);return s}
+/* Textos e Unidades seguem o mesmo padrão dos Conhecimentos: início com busca, depois lista à esquerda e leitura à direita */
+let tq='',tg=0,ts=null,tsplit=false,uq='',uc='',us=null,usplit=false;
+function hero(heading,sub,box){const h=el('div','hero');h.append(el('h1','',heading),el('p','',sub),box);return h}
+function page(heroBox,newBtn,leftTitle,rows,rightTitle,panels){const s=el('div','scroll'),c=el('div','col'),cols=el('div','home'),left=el('div'),right=el('div'),list=el('div','list'),stack=el('div','stack0');
+ c.append(heroBox);if(editing&&newBtn)c.append(newBtn);list.append(...rows);stack.append(...panels);left.append(el('h2','',leftTitle),list);right.append(el('h2','',rightTitle),stack);cols.append(left,right);c.append(cols);s.append(c);return s}
+function row(code,name,run){const b=btn('','line',run);b.append(el('code','',code),el('span','',name));return b}
+function split(reading,head,hits,content){const wrap=el('div','split'+(reading?' reading':'')),side=el('div','side'),top=el('div','top'),list=el('div','scroll'),main=el('div','scroll main');top.append(...head);list.append(...hits);main.append(content);side.append(top,list);wrap.append(side,main);return wrap}
+function hit(on,name,sub,run){const b=btn('','hit'+(on?' on':''),run);b.append(marked(el('b'),name,tab==='textos'?tq:uq),el('small','',sub));return b}
+const wide=()=>innerWidth>800;
+function withBlanks(text){const pre=el('pre');String(text).split(/(\[[^\]\n]{2,40}\])/).forEach((part,i)=>pre.append(i%2?el('mark','',part):part));return pre}
+const groupName=g=>g.titulo.replace(/^\S+\s/,''),groupIcon=g=>g.titulo.split(' ')[0];
+function textHits(){const n=norm(tq);return T.grupos.flatMap((g,i)=>(tq||i===tg)?g.itens.map(it=>({it,i})):[]).filter(x=>norm(x.it.nome+' '+x.it.codigo+' '+x.it.texto).includes(n))}
+function openText(it,i){ts=it;tg=i;tsplit=true;render()}
+function textos(){const total=T.grupos.reduce((n,g)=>n+g.itens.length,0);
+ if(!tq&&!tsplit){const panels=T.grupos.map((g,i)=>{const b=btn('','panel card c'+i,()=>{tg=i;tsplit=true;ts=null;render()});b.append(el('span','ico',groupIcon(g)),el('h3','',groupName(g)),el('span','n',g.itens.length+' textos'));return b});
+  return page(hero('Qual texto você precisa?',total+' textos da extensão, prontos para copiar',searchBox('','Nome, código ou trecho do texto',v=>{tq=v;render(true)})),btn('＋ Novo texto','btn',()=>editText()),'Favoritos',T.grupos[0].itens.slice(0,8).map(it=>row(it.codigo||'—',it.nome,()=>openText(it,0))),'Grupos',panels)}
+ const found=textHits();let cur=found.find(x=>x.it===ts);if(!cur&&wide())cur=found[0];
+ const chips=el('div','chips');T.grupos.forEach((g,i)=>chips.append(btn(groupName(g),'chip'+(!tq&&i===tg?' on':''),()=>{tq='';tg=i;ts=null;tsplit=true;render()})));
+ const head=[searchBox(tq,'Pesquisar nos textos',v=>{tq=v;ts=null;tsplit=true;render(true)}),chips,el('div','n',found.length+' texto(s) · ↑ ↓ para navegar')];if(editing)head.push(btn('＋ Novo texto','btn',()=>editText()));
+ const a=el('article');if(!cur)a.append(el('div','empty','Nenhum texto encontrado.'));else{const it=cur.it,bar=el('div','bar');
+  a.append(el('div','crumb',[groupName(T.grupos[cur.i]),it.codigo,it.nota].filter(Boolean).join(' › ')),el('h1','',it.nome),bar);
+  bar.append(btn('← Lista','btn back',()=>{ts=null;render()}),btn('Copiar texto','btn p',b=>copy(it.texto,b)));if(editing)bar.append(btn('✏️ Editar','btn',()=>{tg=cur.i;editText(it)}));
+  const s=section('Texto');s.append(withBlanks(it.texto));a.append(s,el('p','n note','Cópia dos textos da extensão, versão '+T.versaoExtensao+'. Os campos destacados são para preencher.'))}
+ return split(!!ts,head,found.map(x=>hit(cur&&x.it===cur.it,x.it.nome,[x.it.codigo,groupName(T.grupos[x.i])].filter(Boolean).join(' · '),()=>openText(x.it,x.i))),a)}
+function placeHits(){const n=norm(uq),out=[];for(const p of U.locais){if(uc&&p.comarca!==uc)continue;const all=norm(p.comarca+' '+p.local+' '+p.endereco).includes(n),units=all?p.unidades:p.unidades.filter(u=>norm(u.join(' ')).includes(n));if(all||units.length)out.push({p,units})}return out}
+function openPlace(p){us=p;usplit=true;render()}
+const comarcas=()=>[...new Set(U.locais.map(l=>l.comarca))].sort((a,b)=>a.localeCompare(b,'pt-BR'));
+function unidades(){const contacts=U.locais.reduce((n,l)=>n+l.unidades.length,0);
+ if(!uq&&!uc&&!usplit){const panel=el('div','panel chips');for(const c of comarcas())panel.append(btn(c,'chip',()=>{uc=c;us=null;usplit=true;render()}));
+  const busiest=[...U.locais].sort((a,b)=>b.unidades.length-a.unidades.length).slice(0,8);
+  return page(hero('Qual unidade você procura?',contacts+' contatos em '+comarcas().length+' comarcas',searchBox('','Comarca, vara, telefone ou e-mail',v=>{uq=v;render(true)})),btn('＋ Novo endereço','btn',()=>editPlace()),'Fóruns com mais contatos',busiest.map(p=>row(String(p.unidades.length),p.local,()=>openPlace(p))),'Comarcas',[panel])}
+ const found=placeHits();let cur=found.find(x=>x.p===us);if(!cur&&wide())cur=found[0];
+ const sel=el('select');sel.append(new Option('Todas as comarcas',''),...comarcas().map(x=>new Option(x,x)));sel.value=uc;sel.onchange=()=>{uc=sel.value;us=null;usplit=true;render()};
+ const head=[searchBox(uq,'Comarca, vara, telefone ou e-mail',v=>{uq=v;us=null;usplit=true;render(true)}),sel,el('div','n',found.length+' endereço(s) · ↑ ↓ para navegar')];if(editing)head.push(btn('＋ Novo endereço','btn',()=>editPlace()));
+ const a=el('article');if(!cur)a.append(el('div','empty','Nenhuma unidade encontrada.'));else{const p=cur.p,bar=el('div','bar'),grid=el('div','contacts');
+  a.append(el('div','crumb',p.comarca),el('h1','',p.local),bar);bar.append(btn('← Lista','btn back',()=>{us=null;render()}),btn('Copiar endereço','btn p',b=>copy(p.endereco,b)));
+  if(editing)bar.append(btn('✏️ Editar endereço','btn',()=>editPlace(p)),btn('＋ Adicionar contato','btn',()=>editUnit(p)));
+  const s=section('Endereço');s.append(el('p','',p.endereco));a.append(s,el('h2','',cur.units.length+' contato(s)'),grid);
+  for(const u of cur.units){const [name,sector,tel,mail]=u,c=el('div','contact');c.append(el('b','',name));if(sector)c.append(el('small','n',sector));for(const [ico,v] of [['📞',tel],['✉️',mail]])if(v)c.append(btn(ico+' '+v,'copyline',b=>copy(v,b)));if(editing)c.append(btn('✏️ Editar','btn edit-item',()=>editUnit(p,u)));grid.append(c)}}
+ return split(!!us,head,found.map(x=>hit(cur&&x.p===cur.p,x.p.local,x.p.comarca+' · '+x.units.length+' contato(s)',()=>openPlace(x.p))),a)}
+let last={screen:'',item:''};
+// anima só quando a tela ou o item muda, nunca a cada letra digitada
 function render(typing){const view=$('#view');if(!original){view.replaceChildren(el('div','empty','Carregando…'));return}
- const old=view.querySelector('.scroll:not(.main)')?.scrollTop||0,was=view.dataset.tab;view.dataset.tab=tab;
+ const keep=[...view.querySelectorAll('.scroll')].map(x=>x.scrollTop);
  view.replaceChildren(tab==='textos'?(T?textos():el('div','empty','Carregando…')):tab==='unidades'?(U?unidades():el('div','empty','Carregando…')):(q||cat||open)?browse():home());
- const same=view.querySelector('.scroll:not(.main)');if(same&&was===tab&&!typing)same.scrollTop=old;
- document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('on',b.dataset.tab===tab));if(typing){const i=$('#q');i.focus();i.setSelectionRange(i.value.length,i.value.length)}}
+ const screen=tab+(view.querySelector('.split')?'-split':'-home'),item=screen+(view.querySelector('article h1')?.textContent||'');
+ if(screen!==last.screen)view.firstChild.classList.add('enter');else{if(item!==last.item)view.querySelector('article')?.classList.add('enter');view.querySelectorAll('.scroll').forEach((x,i)=>{if(!x.classList.contains('main')||item===last.item)x.scrollTop=keep[i]||0})}
+ last={screen,item};view.querySelectorAll('.line,.hit,.panel,.sec,.contact').forEach((x,i)=>x.style.setProperty('--i',Math.min(i,14)));
+ document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('on',x.dataset.tab===tab));slide();
+ if(typing){const i=$('#q');i.focus();i.setSelectionRange(i.value.length,i.value.length)}}
+// marcador que desliza até a aba escolhida
+function slide(){const on=$('.tab.on'),mark=$('#tabmark');if(on&&mark){mark.style.width=on.offsetWidth+'px';mark.style.transform='translateX('+on.offsetLeft+'px)'}}
+addEventListener('resize',slide);
+function goHome(){if(tab==='base'){q='';cat='';open=null}else if(tab==='textos'){tq='';ts=null;tsplit=false;tg=0}else{uq='';uc='';us=null;usplit=false}}
 const HASH={base:'#conhecimentos',textos:'#textos',unidades:'#unidades'};
 const fromHash=()=>location.hash==='#textos'?'textos':location.hash==='#unidades'?'unidades':'base';
-document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{if(b.dataset.tab===tab&&tab==='base'){q='';cat='';open=null}tab=b.dataset.tab;history.replaceState(null,'',HASH[tab]);render()});
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{if(b.dataset.tab===tab)goHome();tab=b.dataset.tab;history.replaceState(null,'',HASH[tab]);render()});
 addEventListener('hashchange',()=>{tab=fromHash();render()});
 $('#theme').onclick=()=>{const d=document.documentElement;d.dataset.theme=d.dataset.theme==='dark'?'light':'dark';put('tjesTema2',d.dataset.theme)};
 document.documentElement.dataset.theme=get('tjesTema2','dark');
-addEventListener('keydown',e=>{if($('dialog[open]')||/^(TEXTAREA|SELECT)$/.test(e.target.tagName))return;const input=$('#q');if(e.key==='/'&&document.activeElement!==input){e.preventDefault();input?.focus()}else if(e.key==='Escape'){q='';cat='';open=null;render()}else if(tab==='base'&&(e.key==='ArrowDown'||e.key==='ArrowUp')&&(q||cat||open)){e.preventDefault();const l=results(),i=l.findIndex(r=>r.id===open),n=l[Math.max(0,Math.min(Math.min(l.length,80)-1,i+(e.key==='ArrowDown'?1:-1)))];if(n){open=n.id;render(document.activeElement===input);$('.hit.on')?.scrollIntoView({block:'nearest'})}}});
+addEventListener('keydown',e=>{if($('dialog[open]')||/^(TEXTAREA|SELECT)$/.test(e.target.tagName))return;const input=$('#q');if(e.key==='/'&&document.activeElement!==input){e.preventDefault();input?.focus()}else if(e.key==='Escape'){goHome();render()}else if(tab!=='base'&&(e.key==='ArrowDown'||e.key==='ArrowUp')){const hits=[...document.querySelectorAll('.hit')],i=hits.findIndex(x=>x.classList.contains('on')),n=hits[i+(e.key==='ArrowDown'?1:-1)];if(n){e.preventDefault();const typing=document.activeElement===input;n.click();if(typing)$('#q').focus();$('.hit.on')?.scrollIntoView({block:'nearest'})}}else if(tab==='base'&&(e.key==='ArrowDown'||e.key==='ArrowUp')&&(q||cat||open)){e.preventDefault();const l=results(),i=l.findIndex(r=>r.id===open),n=l[Math.max(0,Math.min(Math.min(l.length,80)-1,i+(e.key==='ArrowDown'?1:-1)))];if(n){open=n.id;render(document.activeElement===input);$('.hit.on')?.scrollIntoView({block:'nearest'})}}});
 render();
 /* modo de edição: nada é gravado no site; as alterações ficam neste navegador e saem no arquivo baixado */
 const KEY='tjes_admin_rascunho_v1',clone=x=>JSON.parse(JSON.stringify(x));
@@ -123,7 +158,7 @@ function exportList(){const rows=[['Código','Título','Assunto','Grupo'],...res
 function drafts(){const out={tipo:'tjes-alteracoes'};if(changed())out.biblioteca={...original,records:R};
  for(const name of TJES.names){const p=published[name],mine=p&&TJES.draft(name,p.base);if(mine&&JSON.stringify(mine)!==JSON.stringify(p.data))out[name]=mine}return out}
 function editBar(){$('#editStart').hidden=editing;$('#editBar').hidden=!editing;const has=editing&&Object.keys(drafts()).length>1;$('#editDownload').disabled=$('#editDiscard').disabled=!has}
-function loadOthers(){T=published.textos&&(editing&&TJES.draft('textos',published.textos.base)||clone(published.textos.data));U=published.unidades&&(editing&&TJES.draft('unidades',published.unidades.base)||clone(published.unidades.data));opened.clear()}
+function loadOthers(){ts=us=null;T=published.textos&&(editing&&TJES.draft('textos',published.textos.base)||clone(published.textos.data));U=published.unidades&&(editing&&TJES.draft('unidades',published.unidades.base)||clone(published.unidades.data))}
 function setEditing(on){let draft=null;
  if(on){try{draft=JSON.parse(localStorage.getItem(KEY));if(!Array.isArray(draft.records)||!draft.records.length)draft=null}catch{draft=null}
   if(draft&&draft.base!==baseSha&&!confirm('Há um rascunho feito sobre uma versão antiga da base. Usar mesmo assim? (Cancelar mostra a base atual)'))draft=null}
@@ -148,15 +183,15 @@ function editArticle(r){const isNew=!r,old=r||{id:'',title:'',category:'',group:
 const saveOther=(name,data)=>TJES.save(name,published[name].base,data);
 function editText(item){const items=T.grupos[tg].itens,isNew=!item,it=item||{nome:'',codigo:'',texto:'',nota:''};
  TJES.ask(isNew?'Novo texto':'Editar texto',[['Nome',it.nome],['Código do serviço',it.codigo],['Texto',it.texto,12]],([nome,codigo,texto])=>{
-  if(!nome||!texto){alert('Preencha o nome e o texto.');return false}Object.assign(it,{nome,codigo,texto});if(isNew)items.unshift(it);saveOther('textos',T)},
-  isNew?null:()=>{items.splice(items.indexOf(it),1);saveOther('textos',T)})}
+  if(!nome||!texto){alert('Preencha o nome e o texto.');return false}Object.assign(it,{nome,codigo,texto});if(isNew)items.unshift(it);ts=it;tsplit=true;tq='';saveOther('textos',T)},
+  isNew?null:()=>{items.splice(items.indexOf(it),1);ts=null;saveOther('textos',T)})}
 function editPlace(place){const isNew=!place,p=place||{comarca:uc,local:'',endereco:'',unidades:[]};
  TJES.ask(isNew?'Novo endereço':'Editar endereço',[['Comarca',p.comarca],['Fórum / local',p.local],['Endereço (com CEP)',p.endereco,3]],([comarca,local,endereco])=>{
-  if(!comarca||!local){alert('Preencha a comarca e o local.');return false}Object.assign(p,{comarca,local,endereco});if(isNew){U.locais.unshift(p);uc=comarca;uq=''}else if(uc)uc=comarca;saveOther('unidades',U)},
-  isNew?null:()=>{U.locais.splice(U.locais.indexOf(p),1);saveOther('unidades',U)})}
+  if(!comarca||!local){alert('Preencha a comarca e o local.');return false}Object.assign(p,{comarca,local,endereco});if(isNew){U.locais.unshift(p);uc=comarca;uq=''}else if(uc)uc=comarca;us=p;usplit=true;saveOther('unidades',U)},
+  isNew?null:()=>{U.locais.splice(U.locais.indexOf(p),1);us=null;saveOther('unidades',U)})}
 function editUnit(place,unit){const isNew=!unit,u=unit||['','','',''];
  TJES.ask(isNew?'Novo contato':'Editar contato',[['Unidade (vara, secretaria)',u[0]],['Setor',u[1]],['Telefone / ramal',u[2]],['E-mail',u[3]]],values=>{
-  if(!values[0]){alert('Preencha a unidade.');return false}if(isNew)place.unidades.push(values);else place.unidades.splice(place.unidades.indexOf(u),1,values);opened.add(place);saveOther('unidades',U)},
+  if(!values[0]){alert('Preencha a unidade.');return false}if(isNew)place.unidades.push(values);else place.unidades.splice(place.unidades.indexOf(u),1,values);saveOther('unidades',U)},
   isNew?null:()=>{place.unidades.splice(place.unidades.indexOf(u),1);saveOther('unidades',U)})}
 document.addEventListener('tjes-saved',()=>{editBar();render();toast('Alteração salva neste navegador')});
 $('#editStart').onclick=()=>{if(original)setEditing(true)};

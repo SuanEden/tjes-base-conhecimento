@@ -21,14 +21,14 @@ for(const [width,height] of [[1366,700],[390,750]]){
  assert.equal(await page.locator('article h1').innerText(),'Título do teste');assert.match(await page.locator('article').innerText(),/detalhe/);
  // textos
  await page.locator('[data-tab=textos]').click();await page.locator('button',{hasText:'Novo texto'}).click();await fill([['Nome','Texto do teste'],['Texto','Conteúdo']]);
- assert.match(await page.locator('.text').first().innerText(),/Texto do teste/);await overflow();await shot('textos');
+ assert.equal(await page.locator('article h1').innerText(),'Texto do teste');await overflow();await shot('textos');
  // unidades
- await page.locator('[data-tab=unidades]').click();await page.locator('#view select').selectOption('Aracruz');await page.locator('button',{hasText:'Adicionar contato'}).click();await fill([['Unidade','Sala do teste']]);
+ await page.locator('[data-tab=unidades]').click();await page.locator('.home .chip',{hasText:'Aracruz'}).click();if(width<800)await page.locator('.hit').first().click();await page.locator('button',{hasText:'Adicionar contato'}).click();await fill([['Unidade','Sala do teste']]);
  assert.match(await page.locator('#view').innerText(),/Sala do teste/);await overflow();await shot('unidades');
  const file=JSON.parse(await download('#editDownload'));assert.deepEqual(Object.keys(file).sort(),['biblioteca','textos','tipo','unidades']);
  assert.ok(file.biblioteca.records.some(r=>r.title==='Título do teste'&&r.guide.steps[0].items[0]==='detalhe'));
  await page.reload();await ready();assert.ok(await page.locator('#editBar').isVisible());assert.match(await page.locator('#view').innerText(),/./);
- await page.locator('#editStop').click();await page.locator('[data-tab=textos]').click();await page.waitForTimeout(300);assert.ok(!(await page.locator('#view').innerText()).includes('Texto do teste'));
+ await page.locator('#editStop').click();await page.locator('[data-tab=textos]').click();await page.locator('#q').fill('Texto do teste');await page.waitForTimeout(300);assert.equal(await page.locator('.hit').count(),0);
  await page.locator('#editStart').click();await page.locator('#editDiscard').click();await page.waitForTimeout(300);assert.ok(await page.locator('#editDownload').isDisabled());
  await page.locator('#theme').click();assert.equal(await page.evaluate(()=>document.documentElement.dataset.theme),'light');await overflow();
  assert.deepEqual(errors,[]);console.log(width+'x'+height+' ok');await page.close()}
