@@ -136,11 +136,20 @@ let chosen=null;
 const openedFolders=new Set();
 const folderKind=n=>/^central|contadoria|cejusc|distribui/i.test(n)?2:/secretaria inteligente/i.test(n)?0:/vara|juizado/i.test(n)?1:3;
 const KIND_NAMES=['Secretarias Inteligentes','Varas e Juizados','Centrais e Contadoria','Serviços do fórum'];
-function folder(key,name,count,force){const d=el('details','folder'),s=el('summary');s.append(el('span','',name),el('span','n',count));d.append(s);d.open=force||openedFolders.has(key);d.ontoggle=()=>{if(!force)openedFolders[d.open?'add':'delete'](key)};return d}
-function contactRow(label,u,term){const line=el('div','mini-row'),who=el('span'),how=el('span','how');marked(who,label,term);for(const v of [u[2],u[3]])if(v)how.append(btn(v,'copyline',b=>copy(v,b)));line.append(who,how);return line}
-function folders(p,units,force,term){const out=[];KIND_NAMES.forEach((kind,k)=>{const mine=units.filter(u=>folderKind(u[0])===k);if(!mine.length)return;const key=p.comarca+'|'+p.local+'|'+kind,top=folder(key,kind,mine.length,force);
- if(k<2)for(const name of new Set(mine.map(u=>u[0]))){const inside=mine.filter(u=>u[0]===name),sub=folder(key+'|'+name,name,inside.length,force);for(const u of inside)sub.append(contactRow(u[1]||'Geral',u,term));top.append(sub)}
- else for(const u of mine)top.append(contactRow([u[0],u[1]].filter(Boolean).join(' · '),u,term));out.push(top)});return out}
+function folder(key,name,count,force){const d=el('details','folder'),s=el('summary');s.append(el('span','',name),el('span','badge',count));d.append(s);d.open=force||openedFolders.has(key);d.ontoggle=()=>{if(!force)openedFolders[d.open?'add':'delete'](key)};return d}
+const byName=(a,b)=>a.localeCompare(b,'pt-BR',{numeric:true});
+// uma linha por contato; o e-mail que se repete aparece uma vez só, no alto da pasta
+function fill(box,rows,term){const count=new Map();for(const r of rows)if(r.u[3])count.set(r.u[3],(count.get(r.u[3])||0)+1);
+ const [mail,times]=[...count].sort((a,b)=>b[1]-a[1])[0]||[],shared=times>1?mail:'';
+ if(shared){const top=btn('✉️ '+shared,'copyline shared',b=>copy(shared,b));top.title='E-mail desta pasta (clique para copiar)';box.append(top)}
+ for(const {label,u} of rows){const line=el('div','crow'),who=el('div','who'),how=el('div','how'),extra=label.match(/^(.*?)\s*\((Assessoria[^)]*)\)$/);
+  const name=el('span');marked(name,extra?extra[1]:label,term);who.append(name);if(extra)who.append(el('small','n',extra[2]));
+  if(u[2])how.append(btn(u[2],'phone',b=>copy(u[2],b)));if(u[3]&&u[3]!==shared)how.append(btn(u[3],'copyline mail',b=>copy(u[3],b)));
+  line.append(who,how);box.append(line)}}
+function folders(p,units,force,term){const out=[];KIND_NAMES.forEach((kind,k)=>{const mine=units.filter(u=>folderKind(u[0])===k);if(!mine.length)return;const key=p.comarca+'|'+p.local+'|'+kind,top=folder(key,kind,mine.length,force);top.classList.add('c'+k);
+ if(k<2)for(const name of [...new Set(mine.map(u=>u[0]))].sort(byName)){const inside=mine.filter(u=>u[0]===name),sub=folder(key+'|'+name,name,inside.length,force);fill(sub,inside.map(u=>({label:u[1]||'Geral',u})),term);top.append(sub)}
+ else fill(top,mine.map(u=>({label:[u[0],u[1]].filter(Boolean).join(' · '),u})),term);out.push(top)});return out}
+function placeHead(name,address,go){const box=el('div','place-head'),text=el('div');text.append(go?btn(name,'place',go):el('b','',name),el('p','n',address));box.append(text,btn('Copiar endereço','btn',b=>copy(address,b)));return box}
 function dashboard(){const data=byCounty(),list=[...data.values()].sort((a,b)=>b.contacts-a.contacts),contacts=list.reduce((n,c)=>n+c.contacts,0);
  const s=el('div','scroll'),c=el('div','col'),kpis=el('div','kpis'),grid=el('div','dash'),side=el('div','panel rank');
  let term='';const box=searchBox('','Pesquisar no mapa: comarca, vara, telefone ou e-mail',v=>{term=v;chosen=null;paint()});box.classList.add('mapsearch');
@@ -150,16 +159,16 @@ function dashboard(){const data=byCounty(),list=[...data.values()].sort((a,b)=>b
  // todas as palavras precisam aparecer no contato (ou no nome e endereço do fórum)
  function search(){const words=norm(term).split(/\s+/).filter(Boolean),out=[];if(!words.length)return null;for(const p of U.locais){const head=norm(p.comarca+' '+p.local+' '+p.endereco),all=words.every(w=>head.includes(w)),units=all?p.unidades:p.unidades.filter(u=>{const line=head+' '+norm(u.join(' '));return words.every(w=>line.includes(w))});if(all||units.length)out.push({p,units,all})}return out}
  function paint(){const hits=chosen?null:search(),lit=new Set((hits||[]).map(h=>countyKey(h.p.comarca)));
-  const x=chosen?data.get(countyKey(chosen)):lit.size===1&&data.get([...lit][0]);
+  const x=chosen?data.get(countyKey(chosen)):lit.size===1&&data.get([...lit][0]);grid.classList.toggle('wide',!!x||!!hits);
   kpis.replaceChildren();(hits?[['Comarcas encontradas',lit.size],['Endereços',hits.length],['Contatos',hits.reduce((n,h)=>n+h.units.length,0)],['% dos contatos',pct(hits.reduce((n,h)=>n+h.units.length,0),contacts)]]:x?[['Posição no estado',list.indexOf(x)+1],['Endereços',x.places],['Contatos',x.contacts],['% dos contatos',pct(x.contacts,contacts)]]:[['Comarcas',list.length],['Endereços',U.locais.length],['Contatos',contacts],['Média por comarca',Math.round(contacts/list.length)]]).forEach(([label,value],i)=>{const k=el('div','panel kpi c'+i),v=el('strong');countUp(v,value);k.append(el('span','n',label),v);kpis.append(k)});
   grid.querySelectorAll('path').forEach(p=>{const key=countyKey(p.dataset.comarca);p.classList.toggle('sel',hits?lit.has(key):!!x&&p.dataset.comarca===x.name)});grid.querySelector('svg')?.classList.toggle('filtered',!!x||!!hits);
   side.replaceChildren();
   if(hits){side.append(el('h3','',hits.length?'Resultados':'Nada encontrado'));
    const town=MAPA&&!hits.length&&MAPA.municipios.find(m=>countyKey(m[0])===countyKey(term));if(town)side.append(el('p','n',town[0]+' não tem fórum nesta lista.'));
    const found=hits.reduce((n,h)=>n+h.units.length,0);
-   for(const h of hits){side.append(btn(h.p.comarca+' · '+h.p.local,'place',()=>{uc=h.p.comarca;uq='';openPlace(h.p)}),el('p','n',h.p.endereco),...folders(h.p,h.units,found<=40,term))}
+   for(const h of hits){side.append(placeHead(h.p.comarca+' · '+h.p.local,h.p.endereco,()=>{uc=h.p.comarca;uq='';openPlace(h.p)}),...folders(h.p,h.units,found<=40,term))}
    if(hits.length)side.append(btn('Ver resultados completos →','btn p',()=>{uq=term;uc='';us=null;usplit=true;render()}))}
-  else if(x){side.append(el('h3','',x.name));for(const p of U.locais.filter(l=>countyKey(l.comarca)===countyKey(x.name)))side.append(el('b','place-name',p.local),el('p','n',p.endereco),...folders(p,p.unidades,false,''));
+  else if(x){side.append(el('h3','',x.name));for(const p of U.locais.filter(l=>countyKey(l.comarca)===countyKey(x.name)))side.append(placeHead(p.local,p.endereco),...folders(p,p.unidades,false,''));
    side.append(btn('Ver todos os contatos →','btn p',()=>pickCounty(x.name)),btn('Limpar seleção','btn',()=>select(chosen)))}
   else{side.append(el('h3','','Comarcas com mais contatos'));list.slice(0,10).forEach(y=>{const b=btn('','barrow',()=>select(y.name)),bar=el('i');bar.style.width=Math.round(y.contacts/list[0].contacts*100)+'%';const track=el('span','track');track.append(bar);b.append(el('span','',y.name),track,el('b','',y.contacts));side.append(b)});
    const all=el('select');all.setAttribute('aria-label','Outra comarca');all.append(new Option('Ver outra comarca…',''),...comarcas().map(v=>new Option(v,v)));all.onchange=()=>all.value&&select(all.value);side.append(all)}}
