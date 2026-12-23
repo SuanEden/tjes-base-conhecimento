@@ -368,6 +368,15 @@ body.view-unidades .workspace,body.view-unidades .dash-search,body.view-unidades
 .unit-line{display:flex;align-items:center;gap:8px;margin-top:5px}.unit-line button{min-height:26px;padding:2px 8px;font-size:11px}
 /* modo administrador */
 #admBar[hidden]{display:none}
+/* edição nas abas */
+#gSteps,#gDescription,#gCollect,#gClosing{min-height:110px!important;height:130px}
+body.view-textos #new,body.view-unidades #new{display:none!important}
+.edit-item{margin:8px 8px 0 0;min-height:28px;padding:3px 10px}.add-item{margin-bottom:10px}
+.edit-dialog{width:min(640px,94vw);border:1px solid var(--line);border-radius:14px;background:var(--surface);color:var(--ink);padding:20px;margin:auto}
+.edit-dialog::backdrop{background:#000a}.edit-dialog form{display:grid;gap:10px}.edit-dialog h3{margin:0}
+.edit-dialog label{display:grid;gap:5px;font-size:12px;font-weight:700}
+.edit-dialog input,.edit-dialog textarea{padding:10px;border:1px solid var(--line);border-radius:9px;background:var(--surface-2);color:var(--ink);font:inherit;font-size:14px}
+.edit-actions{display:flex;gap:8px;flex-wrap:wrap}
 /* a base ocupa a tela inteira; a administração só aparece quando pedida */
 @media(min-width:900px){
  #ajuda,#admin,.editor-panel .panelhead{display:none!important}
@@ -623,9 +632,14 @@ function guide(text){const g={steps:[],description:[],collect:[],closing:[],extr
    const step={text:b.text,items:[]};g.steps.push(step);parent=/:$/.test(b.text)?step:b.type==='bullet'?null:parent&&b.type==='step'?null:null}
  }
  g.collect=[...new Set(g.collect)];return g}
+// texto <-> campos do formulário: um passo por linha; sub-item começa com "-"
+const toFields=g=>({steps:g.steps.flatMap(s=>[s.text,...s.items.map(i=>'- '+i)]).join('\n'),description:g.description.join('\n'),collect:g.collect.join('\n'),closing:g.closing.join('\n')});
+function fromFields(f){const lines=v=>v.split('\n').map(x=>x.trim()).filter(Boolean),steps=[];for(const line of lines(f.steps)){const sub=line.match(/^-\s*(.+)/);if(sub&&steps.length)steps[steps.length-1].items.push(sub[1]);else steps.push({text:line,items:[]})}
+ return {steps,description:lines(f.description),collect:lines(f.collect),closing:lines(f.closing)}}
+const guideOf=r=>r.guide?{...r.guide,extra:guide(r.text).extra}:guide(r.text);
 function contentView(r){const wrap=document.createElement('div'),pre=document.createElement('pre');pre.textContent=r.text||'Não há conteúdo cadastrado';
- if(!sections(r.text).length){wrap.append(pre);return wrap}
- const g=guide(r.text),organized=document.createElement('div');organized.className='organized';
+ if(!r.guide&&!sections(r.text).length){wrap.append(pre);return wrap}
+ const g=guideOf(r),organized=document.createElement('div');organized.className='organized';
  const make=(tag,cls,text)=>{const el=document.createElement(tag);if(cls)el.className=cls;if(text!==undefined)el.textContent=text;return el};
  const part=(title,copy)=>{const box=make('section'),h=make('h4','',title);if(copy){const b=button('Copiar','',()=>copyContent(copy));b.classList.add('copy-part');h.append(b)}box.append(h);organized.append(box);return box};
  const none=box=>box.append(make('p','none','Não informado na base.'));
@@ -649,8 +663,13 @@ const id=document.createElement('div');id.className='article-meta';id.textConten
 if(!auth?.authenticated){mode='view';toast('Entre como administrador para alterar conhecimentos');renderArticle();return}const r=mode==='new'?{id:nextKnowledgeCode(),title:'',category:'',group:'',text:'',path:'',pages:0}:records.find(x=>x.id===selected);if(!r){mode='view';renderArticle();return}const h=document.createElement('h2');h.textContent=mode==='new'?'Cadastrar conhecimento':'Modificar conhecimento';const intro=document.createElement('p');intro.className='subtitle';intro.textContent='Preencha os campos. As alterações serão salvas como rascunho local.';el.append(h,intro);
 const form=document.createElement('form');form.style.marginTop='20px';function field(name,label,value,isLong=false){const wrapper=document.createElement('div');wrapper.className='field';const lab=document.createElement('label');lab.htmlFor=name;lab.textContent=label;const input=document.createElement(isLong?'textarea':'input');input.id=name;input.value=String(value??'');input.addEventListener('input',()=>{dirty=true});input.maxLength=isLong?100000:250;input.required=['id','title','text'].includes(name);wrapper.append(lab,input);form.append(wrapper);return input}
 const codeField=field('id','Código *',r.id);codeField.readOnly=true;codeField.title=mode==='new'?'Código gerado automaticamente para o novo conhecimento.':'O código é permanente. Crie outro artigo para usar outro código.';field('title','Título *',r.title);field('categoryField','Categoria',r.category);field('group','Grupo',r.group);field('text','Conteúdo do conhecimento *',r.text,true);
+const shown=toFields(guideOf(r)),guideInputs={steps:field('gSteps','Passo a passo (um por linha; sub-item começa com -)',shown.steps,true),description:field('gDescription','Descrição',shown.description,true),collect:field('gCollect','Informações para coletar (uma por linha)',shown.collect,true),closing:field('gClosing','Fechamento',shown.closing,true)};
+for(const input of Object.values(guideInputs))input.required=false;
 const acts=document.createElement('div');acts.className='form-actions';const save=document.createElement('button');save.className='btn primary';save.type='submit';save.textContent='Salvar rascunho';acts.append(save,button('Cancelar','',()=>{if(dirty&&!confirm('Descartar as alterações não salvas?'))return;dirty=false;mode='view';renderArticle()}));if(mode==='edit')acts.append(button('Excluir do rascunho','danger',()=>{if(!auth?.authenticated){toast('Acesso administrativo necessário');return}if(!confirm('Excluir este artigo apenas do rascunho local?'))return;records=records.filter(x=>x.id!==selected);selected=null;mode='view';persist();categories();groups();renderDashboard();renderList();renderArticle();renderAdminDashboard();toast('Artigo excluído do rascunho')}));form.append(acts);
-form.onsubmit=e=>{e.preventDefault();if(!auth?.authenticated){toast('Acesso administrativo necessário');return}const id=$('id').value.trim(),title=$('title').value.trim(),text=$('text').value.trim();if(!id||!title||!text){toast('Preencha código, título e conteúdo');return}if(mode==='edit'&&id!==selected){toast('O código de um artigo existente não pode ser alterado');return}if(records.some(x=>x.id===id&&(mode==='new'||x.id!==selected))){toast('Este código já existe');return}const value={...r,id,title,text,category:$('categoryField').value.trim(),group:$('group').value.trim()};if(mode==='new')records.unshift(value);else records=records.map(x=>x.id===selected?value:x);selected=id;mode='view';try{persist();categories();groups();renderDashboard();renderList();renderArticle();renderAdminDashboard();toast('Rascunho salvo neste navegador')}catch(err){toast('Falha ao salvar: '+err.message)}};el.append(form)}
+form.onsubmit=e=>{e.preventDefault();if(!auth?.authenticated){toast('Acesso administrativo necessário');return}const id=$('id').value.trim(),title=$('title').value.trim(),text=$('text').value.trim();if(!id||!title||!text){toast('Preencha código, título e conteúdo');return}if(mode==='edit'&&id!==selected){toast('O código de um artigo existente não pode ser alterado');return}if(records.some(x=>x.id===id&&(mode==='new'||x.id!==selected))){toast('Este código já existe');return}const value={...r,id,title,text,category:$('categoryField').value.trim(),group:$('group').value.trim()};
+const typed=Object.fromEntries(Object.entries(guideInputs).map(([k,input])=>[k,input.value.trim()]));
+// só guarda o passo a passo se foi mexido; apagar os quatro campos volta ao automático
+if(Object.values(typed).every(v=>!v))delete value.guide;else if(Object.keys(typed).some(k=>typed[k]!==shown[k].trim()))value.guide=fromFields(typed);if(mode==='new')records.unshift(value);else records=records.map(x=>x.id===selected?value:x);selected=id;mode='view';try{persist();categories();groups();renderDashboard();renderList();renderArticle();renderAdminDashboard();toast('Rascunho salvo neste navegador')}catch(err){toast('Falha ao salvar: '+err.message)}};el.append(form)}
 $('query').addEventListener('input',e=>{query=e.target.value;if(query.trim()&&category!=='__home'){category='';$('category').value=''}if(mode==='view')selected=query.trim()?ranked()[0]?.r.id||null:null;renderList();renderArticle()});
 if(wideLayout.matches&&!location.hash)$('query').focus({preventScroll:true});
 $('clearSearch').onclick=()=>{$('query').value='';query='';selected=null;renderList();renderArticle();$('query').focus()};
@@ -736,23 +755,27 @@ window.addEventListener('beforeunload',event=>{if(dirty){event.preventDefault();
 let editing=false;
 const EDIT_KEY='tjesEdicao';
 function redraw(){categories();groups();renderDashboard();renderList();renderArticle();renderAdminDashboard();editPanel()}
-function editPanel(){$('editStart').hidden=editing;$('admBar').hidden=!editing;
+async function changes(){const out={tipo:'tjes-alteracoes'};if(original&&JSON.stringify(records)!==JSON.stringify(original.records))out.biblioteca={...original,records};
+ for(const name of TJES.names){try{const file=await TJES.published(name),mine=TJES.draft(name,file.base);if(mine&&JSON.stringify(mine)!==JSON.stringify(file.data))out[name]=mine}catch{}}return out}
+async function editPanel(){$('editStart').hidden=editing;$('admBar').hidden=!editing;
  if(!editing)return;
- const changed=!!original&&JSON.stringify(records)!==JSON.stringify(original.records);
+ const changed=Object.keys(await changes()).length>1;
  $('editDownload').disabled=!changed;$('editDownload').textContent=changed?'⬇ Baixar alterações':'Sem alterações';
  $('pubStatus').textContent='Modo de edição ligado. As alterações ficam só neste computador.'}
 function editOn(){
  let draft=null;try{draft=JSON.parse(localStorage.getItem(KEY)||'null');if(draft)valid(draft.records)}catch{draft=null}
  if(draft&&draft.base!==baseBlobSha&&!confirm('Há um rascunho feito sobre uma versão antiga da base. Usar mesmo assim? (Cancelar mostra a base atual)'))draft=null;
- editing=true;auth={authenticated:true,login:'edição local'};records=clone(draft?draft.records:original.records);mode='view';store(EDIT_KEY,true);redraw()}
-function editOff(){if(dirty&&!confirm('Há alterações não salvas. Sair mesmo assim?'))return;editing=false;auth={authenticated:false};dirty=false;mode='view';records=clone(original.records);store(EDIT_KEY,false);$('pubStatus').textContent='Modo de edição desligado.';redraw()}
+ editing=true;auth={authenticated:true,login:'edição local'};records=clone(draft?draft.records:original.records);mode='view';store(EDIT_KEY,true);document.body.classList.add('is-editing');redraw();document.dispatchEvent(new Event('tjes-edit'))}
+function editOff(){if(dirty&&!confirm('Há alterações não salvas. Sair mesmo assim?'))return;editing=false;auth={authenticated:false};dirty=false;mode='view';records=clone(original.records);store(EDIT_KEY,false);$('pubStatus').textContent='Modo de edição desligado.';document.body.classList.remove('is-editing');redraw();document.dispatchEvent(new Event('tjes-edit'))}
 try{localStorage.removeItem('tjesAdm')}catch{}
 $('editStart').onclick=()=>{if(!original)return;editOn();history.replaceState(null,'',location.pathname);showAdmin()};
-$('admLeave').onclick=editOff;$('editDownload').onclick=()=>$('export').onclick();
+$('admLeave').onclick=editOff;$('editDownload').onclick=async()=>{if(dirty){toast('Salve ou cancele a edição antes de baixar');return}const link=document.createElement('a');link.href=URL.createObjectURL(new Blob([JSON.stringify(await changes())],{type:'application/json'}));link.download='tjes-alteracoes.json';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),1000)};
+document.addEventListener('tjes-saved',()=>{editPanel();toast('Alteração salva neste navegador')});
 editPanel();
 (async()=>{if(!stored(EDIT_KEY,false))return;while(!original)await new Promise(done=>setTimeout(done,100));editOn()})();
 })();
 </script>
+<script src="editor.js"></script>
 <script src="textos.js"></script>
 <script src="unidades.js"></script>
 </body>
