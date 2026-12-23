@@ -78,3 +78,7 @@ html{color-scheme:light}[data-theme=dark]{color-scheme:dark}
 .mini-row{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-top:1px solid var(--line)}.mini-row button{text-align:right}
 .mapsearch{position:sticky;top:8px;z-index:3;max-width:640px;margin:0 auto;border-radius:14px;box-shadow:0 10px 34px color-mix(in srgb,var(--acc) 22%,transparent)}
 .rank .place{display:block;text-align:left;font-weight:650;margin-top:12px;color:var(--acc)}.how{display:flex;flex-direction:column;align-items:flex-end}.how button{margin:0}
+.folder{border:1px solid var(--line);border-radius:9px;margin-top:7px}.folder .folder{margin:6px 8px;background:var(--soft)}
+.folder>summary{list-style:none;cursor:pointer;display:flex;gap:9px;align-items:center;padding:9px 11px;font-weight:600}.folder>summary::-webkit-details-marker{display:none}.folder>summary:before{content:'📁'}.folder[open]>summary:before{content:'📂'}.folder>summary .n{margin-left:auto;font-weight:400}
+.folder>.mini-row{padding:7px 11px 7px 34px}.place-name{display:block;margin-top:12px}
+@media(min-width:801px){.mapcard{position:sticky;top:68px}}
