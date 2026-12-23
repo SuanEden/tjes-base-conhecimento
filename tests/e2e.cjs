@@ -3,6 +3,8 @@ const {chromium}=require('playwright'),assert=require('assert'),fs=require('fs')
 const base=process.env.SITE_URL||'http://127.0.0.1:4173/';
 for(const [width,height] of [[1366,700],[390,750]]){
  const page=await browser.newPage({viewport:{width,height},acceptDownloads:true}),errors=[];page.on('pageerror',e=>errors.push(e.message));page.on('dialog',d=>d.accept());
+ // os testes não dependem do que está publicado no serviço do Google
+ await page.route('**/publicar.json',r=>r.fulfill({json:{url:''}}));
  const shot=name=>page.screenshot({path:`artifacts/${name}-${width}.png`});
  const overflow=async()=>assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth),0,'sem rolagem lateral');
  const ready=async()=>{await page.locator('#view .empty',{hasText:'Carregando'}).waitFor({state:'detached',timeout:30000});await page.waitForTimeout(500)};
