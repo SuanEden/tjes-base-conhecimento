@@ -9,8 +9,8 @@
   const words=plain(search.value).split(/\s+/).filter(Boolean),nav=document.getElementById('textGroups');nav.replaceChildren();list.replaceChildren();
   const found=data.grupos.map(g=>g.itens.filter(i=>{const all=plain(i.nome+' '+i.codigo+' '+i.texto);return words.every(w=>all.includes(w))}));
   data.grupos.forEach((g,n)=>{const b=make('button','tool',g.titulo+' ('+found[n].length+')');b.type='button';b.setAttribute('aria-pressed',String(n===group));b.onclick=()=>{group=n;render();list.scrollTop=0};nav.append(b)});
-  for(const item of found[group]){const box=make('details','text-item'),head=make('summary','',item.nome),body=make('pre','',item.texto),button=make('button','tool','Copiar');
-   head.append(make('small','',[item.codigo,item.nota].filter(Boolean).join(' · ')));button.type='button';button.onclick=()=>copy(item.texto,button);box.append(head,button,body);list.append(box)}
+  for(const item of found[group]){const box=make('details','text-item'),head=make('summary','',item.nome),body=make('pre','',item.texto),button=make('button','tool quick-copy','Copiar');
+   head.append(make('small','',[item.codigo,item.nota].filter(Boolean).join(' · ')));button.type='button';button.onclick=event=>{event.preventDefault();copy(item.texto,button)};head.append(button);box.append(head,body);list.append(box)}
   if(!found[group].length)list.append(make('p','text-empty','Nenhum texto encontrado neste grupo.'));
   document.getElementById('textVersion').textContent='Cópia dos textos da extensão, versão '+data.versaoExtensao+'. Somente consulta.';
  }
