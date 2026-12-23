@@ -366,6 +366,10 @@ body.view-unidades .workspace,body.view-unidades .dash-search,body.view-unidades
 .unit-body>.tool{margin-top:10px}
 .unit-row{margin-top:10px;padding-top:10px;border-top:1px solid var(--line);font-size:13.5px;overflow-wrap:anywhere}
 .unit-line{display:flex;align-items:center;gap:8px;margin-top:5px}.unit-line button{min-height:26px;padding:2px 8px;font-size:11px}
+/* modo administrador */
+#admBar[hidden],.adm-form[hidden]{display:none}
+.adm-form{display:grid;gap:10px;max-width:420px;margin-bottom:14px}.adm-form label{display:grid;gap:5px;font-size:12px;font-weight:700}
+.adm-form input{padding:10px;border:1px solid var(--line);border-radius:9px;background:var(--surface-2);color:var(--ink);font:inherit}.adm-form p{margin:0;color:var(--muted);font-size:12px}
 /* a base ocupa a tela inteira; a administração só aparece quando pedida */
 @media(min-width:900px){
  #ajuda,#admin,.editor-panel .panelhead{display:none!important}
@@ -403,6 +407,7 @@ body.view-unidades .workspace,body.view-unidades .dash-search,body.view-unidades
   <div class="console-sticky"><div class="console-brand"><span class="console-brand-mark" aria-hidden="true">TJ</span> Central de serviços · TJES</div><div class="heading">
    <div><p class="eyebrow">Biblioteca institucional · TJES</p><h1 class="brand-title"><img src="logo.svg" alt="" width="34" height="34">Base de Conhecimento</h1><p class="subtitle">Digite o que o solicitante relatou. Encontre o problema e consulte o guia completo de atendimento.</p></div>
    <nav class="tabs" id="tabs" aria-label="Seções"><a href="#conhecimentos">📚 Conhecimentos</a><a href="#textos">🧩 Textos da extensão</a><a href="#unidades">📍 Unidades</a></nav>
+   <div class="tools" id="admBar" hidden><button class="btn primary" type="button" id="admPublish" disabled>Sem alterações</button><button class="tool" type="button" id="admLeave">Sair do adm</button></div>
    <div class="tools"><button class="tool" id="csvList" type="button">⇩ Exportar lista</button><button class="tool" id="look" type="button" aria-expanded="false" aria-controls="lookMenu">🎨 Aparência</button>
     <div class="menu" id="lookMenu" hidden><p>Tema</p><div role="group" aria-label="Tema"><button type="button" data-mode="claro">Claro</button><button type="button" data-mode="escuro">Escuro</button><button type="button" data-mode="sistema">Do sistema</button></div><p>Cor de destaque</p><div role="group" aria-label="Cor de destaque"><button type="button" data-cor="blue"><i style="background:#3b82f6"></i>Azul</button><button type="button" data-cor="green"><i style="background:#10b981"></i>Verde</button><button type="button" data-cor="violet"><i style="background:#8b5cf6"></i>Violeta</button><button type="button" data-cor="amber"><i style="background:#f59e0b"></i>Âmbar</button></div></div></div>
    <div class="buttons"><button class="btn primary admin-only" id="new" type="button"><span aria-hidden="true">＋</span> Novo conhecimento</button></div>
@@ -456,6 +461,22 @@ body.view-unidades .workspace,body.view-unidades .dash-search,body.view-unidades
    </div>
    <div class="panel section-card" id="publication" aria-labelledby="publicationTitle">
     <div class="section-title"><span class="section-icon" aria-hidden="true">⇧</span><div><h2 id="publicationTitle">Acesso e publicação</h2><p>Autenticação individual, controle de autorização e publicação protegida da base central.</p></div></div>
+    <div id="admAccess">
+     <form id="admSetup" class="adm-form" hidden><strong>Primeiro acesso neste computador</strong>
+      <p>Cole a sua chave do GitHub (só na primeira vez) e crie uma senha.</p>
+      <label>Chave do GitHub<input id="admToken" type="password" required autocomplete="off"></label>
+      <label>Crie uma senha (8 ou mais)<input id="admNew" type="password" required autocomplete="new-password"></label>
+      <label>Repita a senha<input id="admNew2" type="password" required autocomplete="new-password"></label>
+      <button class="btn primary" type="submit">Ativar modo administrador</button>
+      <p>Como criar a chave: no GitHub, Settings → Developer settings → Fine-grained tokens. Escolha só o repositório tjes-base-conhecimento e a permissão Contents: Read and write.</p></form>
+     <form id="admEnter" class="adm-form" hidden><strong>Entrar como administrador</strong>
+      <label>Senha<input id="admPass" type="password" required autocomplete="current-password"></label>
+      <button class="btn primary" type="submit">Entrar</button><button class="btn" type="button" id="admForget">Esqueci a senha</button></form>
+     <form id="admChange" class="adm-form" hidden><strong>Trocar a senha</strong>
+      <label>Nova senha<input id="admOther" type="password" required autocomplete="new-password"></label>
+      <label>Repita a nova senha<input id="admOther2" type="password" required autocomplete="new-password"></label>
+      <button class="btn" type="submit">Trocar senha</button></form>
+    </div>
     <div class="admin-login-card"><div><strong id="adminLoginTitle">Entre para administrar a biblioteca</strong><p id="pubStatus" role="status" aria-live="polite">Verificando disponibilidade da autenticação segura…</p></div><div class="admin-actions"><button class="btn primary" type="button" id="login" hidden>Entrar com GitHub</button><button class="btn primary" type="button" id="publish" hidden>Publicar alterações</button><button class="btn" type="button" id="logout" hidden>Sair da conta</button></div></div>
     <div class="admin-detail"><h3>Proteção de publicação</h3><p>A publicação exige uma conta GitHub autorizada, sessão segura, validação de integridade e conferência da versão de origem. Se outra pessoa publicar primeiro, o sistema bloqueia a sobrescrita e pede para atualizar a base.</p></div>
    </div>
@@ -478,7 +499,7 @@ body.view-unidades .workspace,body.view-unidades .dash-search,body.view-unidades
 <div id="toast" class="toast" hidden role="status" aria-live="polite"></div>
 <script>
 (()=>{'use strict';
-const $=id=>document.getElementById(id),KEY='tjes_admin_rascunho_v1';let original=null,records=[],selected=null,mode='view',query='',category='__home',groupFilter='',sortMode='relevance',dirty=false,auth=null,publishedVersion=null,baseBlobSha=null;
+const $=id=>document.getElementById(id),KEY='tjes_admin_rascunho_v1';let admToken=null,original=null,records=[],selected=null,mode='view',query='',category='__home',groupFilter='',sortMode='relevance',dirty=false,auth=null,publishedVersion=null,baseBlobSha=null;
 const norm=s=>String(s??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 const clone=x=>JSON.parse(JSON.stringify(x));
 function toast(t){let e=$('toast');e.textContent=t;e.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>e.hidden=true,3500)}
@@ -508,7 +529,7 @@ function previewTitle(r){
  const lines=String(r.text||'').split('\n').map(x=>x.trim()).filter(Boolean);
  return lines.filter((line,i)=>i>0&&!/^(GSC|CRIADO EM|PUBLICADO|VISUALIZAÇÕES|USOS|ÚLTIMA|PROBLEMA|SOLUÇÃO)/i.test(line)).slice(0,2).join(' ').slice(0,160)||title;
 }
-function persist(){if(!auth?.authenticated)throw Error('Acesso administrativo necessário');valid(records);localStorage.setItem(KEY,JSON.stringify({savedAt:new Date().toISOString(),records}));dirty=false;renderAdminDashboard()}
+function persist(){if(!auth?.authenticated)throw Error('Acesso administrativo necessário');valid(records);localStorage.setItem(KEY,JSON.stringify({savedAt:new Date().toISOString(),base:baseBlobSha,records}));dirty=false;renderAdminDashboard()}
 function categoryLabel(value){const labels={faq:'Perguntas frequentes',servicos:'Serviços',grupos:'Grupos',cat0009:'Conhecimento'};return labels[String(value||'').toLowerCase()]||String(value||'Sem categoria')}
 function groups(){const select=$('groupFilter'),prior=select.value;select.replaceChildren();const all=document.createElement('option');all.value='';all.textContent='Todos os grupos';select.append(all);for(const value of [...new Set(records.map(x=>String(x.group||'').trim()).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'pt-BR'))){const option=document.createElement('option');option.value=value;option.textContent=value;select.append(option)}select.value=prior&&[...select.options].some(o=>o.value===prior)?prior:'';groupFilter=select.value}
 function categories(){const select=$('category'),prior=select.value;select.replaceChildren();const all=document.createElement('option');all.value='';all.textContent='Todas as categorias';select.append(all);for(const cat of [...new Set(records.map(x=>x.category).filter(Boolean))].sort()){const opt=document.createElement('option');opt.value=cat;opt.textContent=categoryLabel(cat);select.append(opt)}select.value=prior&&[...select.options].some(o=>o.value===prior)?prior:'';if(!String(category).startsWith('__'))category=select.value}function renderDashboard(){
@@ -655,7 +676,7 @@ document.addEventListener('keydown',event=>{
  if(event.key==='Escape'&&document.activeElement===$('query')){$('query').value='';query='';selected=null;renderList();renderArticle()}
  if((event.key==='ArrowDown'||event.key==='ArrowUp')&&document.activeElement===$('query')&&mode==='view'&&wideLayout.matches){event.preventDefault();const hits=ranked(),now=hits.findIndex(h=>h.r.id===selected),next=Math.max(0,Math.min(hits.length-1,now+(event.key==='ArrowDown'?1:-1)));if(hits.length){selected=hits[next].r.id;renderList();renderArticle();$('results').querySelector('.result.active')?.scrollIntoView({block:'nearest'})}}
 });$('category').addEventListener('change',e=>{category=e.target.value;selected=ranked()[0]?.r.id||null;renderList();renderArticle()});$('groupFilter').addEventListener('change',e=>{groupFilter=e.target.value;selected=ranked()[0]?.r.id||null;renderList();renderArticle()});$('sortResults').addEventListener('change',e=>{sortMode=e.target.value;selected=ranked()[0]?.r.id||null;renderList();renderArticle()});$('new').onclick=()=>{if(!auth?.authenticated){toast('Acesso administrativo necessário');return}if(dirty&&!confirm('Descartar as alterações não salvas?'))return;dirty=false;selected=null;mode='new';renderList();renderArticle();$('id')?.focus()};$('export').onclick=()=>{if(!auth?.authenticated){toast('Acesso administrativo necessário');return}if(dirty){toast('Salve ou cancele a edição antes de exportar o backup');return}try{valid(records);const data={...original,records:clone(records)},blob=new Blob([JSON.stringify(data,null,2)+'\n'],{type:'application/json'}),url=URL.createObjectURL(blob),link=document.createElement('a');link.href=url;link.download='tjes-base-rascunho.json';link.click();setTimeout(()=>URL.revokeObjectURL(url),1500);toast('Rascunho exportado; não publicado')}catch(e){toast('Não foi possível exportar: '+e.message)}};
-function renderAdminDashboard(){const count=original?.records?.length||records.length;$('adminPublishedCount').textContent=count.toLocaleString('pt-BR');$('adminDraftCount').textContent=records.length.toLocaleString('pt-BR');const changed=!!original&&JSON.stringify(records)!==JSON.stringify(original.records);$('adminDraftCaption').textContent=changed?'Há diferenças entre o rascunho e a base publicada':'Nenhuma alteração pendente';$('adminDraftState').textContent=changed?'Existem alterações locais que ainda não foram publicadas.':'O conteúdo local corresponde à base carregada.';$('adminVersion').textContent=publishedVersion?'v'+publishedVersion:'—';$('adminVersionCaption').textContent=publishedVersion?'Versão oficial identificada':'Versão oficial ainda não consultada';const yes=!!auth?.authenticated;document.body.classList.toggle('is-admin',yes);$('adminRole').textContent=yes?'Administrador · '+auth.login:'Acesso de leitura';$('adminUserState').textContent=yes?'Sessão administrativa ativa para '+auth.login+'.':'Acesso administrativo não autenticado.';$('adminConnection').dataset.state=auth?.configured?'ok':'warning';$('adminConnection').textContent=auth?.configured?'Serviço de autenticação configurado':'Servidor administrativo ainda não configurado';$('new').hidden=!yes;$('export').hidden=!yes;$('import').hidden=!yes;$('reset').hidden=!yes;$('login').hidden=yes||!auth?.configured;$('logout').hidden=!yes;$('publish').hidden=!yes||!changed;$('adminLoginTitle').textContent=yes?'Você está autenticado como '+auth.login:'Entre para administrar a biblioteca';}
+function renderAdminDashboard(){if(admToken!==null)queueMicrotask(admPanel);const count=original?.records?.length||records.length;$('adminPublishedCount').textContent=count.toLocaleString('pt-BR');$('adminDraftCount').textContent=records.length.toLocaleString('pt-BR');const changed=!!original&&JSON.stringify(records)!==JSON.stringify(original.records);$('adminDraftCaption').textContent=changed?'Há diferenças entre o rascunho e a base publicada':'Nenhuma alteração pendente';$('adminDraftState').textContent=changed?'Existem alterações locais que ainda não foram publicadas.':'O conteúdo local corresponde à base carregada.';$('adminVersion').textContent=publishedVersion?'v'+publishedVersion:'—';$('adminVersionCaption').textContent=publishedVersion?'Versão oficial identificada':'Versão oficial ainda não consultada';const yes=!!auth?.authenticated;document.body.classList.toggle('is-admin',yes);$('adminRole').textContent=yes?'Administrador · '+auth.login:'Acesso de leitura';$('adminUserState').textContent=yes?'Sessão administrativa ativa para '+auth.login+'.':'Acesso administrativo não autenticado.';$('adminConnection').dataset.state=auth?.configured?'ok':'warning';$('adminConnection').textContent=auth?.configured?'Serviço de autenticação configurado':'Servidor administrativo ainda não configurado';$('new').hidden=!yes;$('export').hidden=!yes;$('import').hidden=!yes;$('reset').hidden=!yes;$('login').hidden=yes||!auth?.configured;$('logout').hidden=!yes;$('publish').hidden=!yes||!changed;$('adminLoginTitle').textContent=yes?'Você está autenticado como '+auth.login:'Entre para administrar a biblioteca';}
 async function refreshPublication(){
  try{
   const res=await fetch('./versao.json',{cache:'no-store'});
@@ -728,6 +749,56 @@ $('reset').onclick=()=>{
 };
 window.addEventListener('beforeunload',event=>{if(dirty){event.preventDefault();event.returnValue=''}});
 (async()=>{try{const res=await fetch('./biblioteca-tjes.json',{cache:'no-cache'});if(!res.ok)throw Error('Biblioteca indisponível');const raw=await res.text();original=JSON.parse(raw);valid(original.records);baseBlobSha=await gitBlobSha(raw);records=clone(original.records);categories();groups();renderDashboard();renderList();renderArticle();renderAdminDashboard();void refreshPublication()}catch(err){$('total').textContent='Indisponível';$('results').textContent='Não foi possível carregar os artigos: '+err.message}})();
+// modo administrador sem servidor: a chave do GitHub fica cifrada neste computador e quem autoriza a gravação é o GitHub
+const ADM_KEY='tjesAdm',REPO_API='https://api.github.com/repos/SuanEden/tjes-base-conhecimento';
+const b64=bytes=>btoa(String.fromCharCode(...new Uint8Array(bytes))),unb64=text=>Uint8Array.from(atob(text),c=>c.charCodeAt(0));
+async function admKey(password,salt){const base=await crypto.subtle.importKey('raw',new TextEncoder().encode(password),'PBKDF2',false,['deriveKey']);return crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:310000,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['encrypt','decrypt'])}
+async function admSave(token,password){const salt=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12)),data=await crypto.subtle.encrypt({name:'AES-GCM',iv},await admKey(password,salt),new TextEncoder().encode(token));localStorage.setItem(ADM_KEY,JSON.stringify({salt:b64(salt),iv:b64(iv),data:b64(data)}))}
+async function admOpen(password){const saved=JSON.parse(localStorage.getItem(ADM_KEY));return new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:unb64(saved.iv)},await admKey(password,unb64(saved.salt)),unb64(saved.data)))}
+async function gh(path,token,method='GET',body){const response=await fetch(REPO_API+path,{method,cache:'no-store',headers:{Accept:'application/vnd.github+json',Authorization:'Bearer '+token},body:body&&JSON.stringify(body)});
+ if(!response.ok)throw Error(response.status===401?'Chave do GitHub inválida ou vencida':response.status===403||response.status===404?'Esta chave não tem permissão para gravar neste projeto':'O GitHub respondeu '+response.status);return response.json()}
+const hasSaved=()=>{try{return !!localStorage.getItem(ADM_KEY)}catch{return false}};
+function redraw(){categories();groups();renderDashboard();renderList();renderArticle();renderAdminDashboard();admPanel()}
+function admPanel(){const on=!!admToken,saved=hasSaved();
+ $('admSetup').hidden=on||saved;$('admEnter').hidden=on||!saved;$('admChange').hidden=!on;
+ const changed=on&&!!original&&JSON.stringify(records)!==JSON.stringify(original.records);
+ $('admBar').hidden=!on;$('admPublish').disabled=!changed;$('admPublish').textContent=changed?'⬆ Publicar alterações':'Sem alterações';
+ if(on){$('publish').hidden=false;$('logout').hidden=false;$('login').hidden=true;$('pubStatus').textContent='Modo administrador ativo. As alterações só vão para o site quando você publicar.'}}
+async function admStart(token){
+ const repo=await gh('',token);if(!repo.permissions?.push)throw Error('Esta chave não tem permissão para gravar neste projeto');
+ admToken=token;auth={authenticated:true,login:'administrador'};
+ let draft=null;try{draft=JSON.parse(localStorage.getItem(KEY)||'null');if(draft)valid(draft.records)}catch{draft=null}
+ if(draft&&draft.base!==baseBlobSha&&!confirm('Há um rascunho feito sobre uma versão antiga da base. Usar mesmo assim? (Cancelar mantém a base atual)'))draft=null;
+ records=clone(draft?draft.records:original.records);mode='view';redraw();toast('Modo administrador ativo')}
+function admLeave(){if(dirty&&!confirm('Há alterações não salvas. Sair mesmo assim?'))return;admToken=null;auth={authenticated:false};dirty=false;mode='view';records=clone(original.records);$('publish').hidden=true;$('logout').hidden=true;$('pubStatus').textContent='Você saiu do modo administrador.';redraw()}
+async function admPublish(){
+ if(dirty){toast('Salve o formulário como rascunho antes de publicar');return}
+ try{valid(records)}catch(error){toast(error.message);return}
+ if(JSON.stringify(records)===JSON.stringify(original.records)){toast('Não há alterações para publicar');return}
+ if(!confirm('Publicar no site? Todos que acessam o site verão as alterações.'))return;
+ $('publish').disabled=$('admPublish').disabled=true;$('pubStatus').textContent='Publicando…';
+ try{
+  const head=(await gh('/git/ref/heads/main',admToken)).object.sha,tree=(await gh('/git/commits/'+head,admToken)).tree.sha,files=(await gh('/git/trees/'+tree,admToken)).tree;
+  if(files.find(f=>f.path==='biblioteca-tjes.json')?.sha!==baseBlobSha)throw Error('A base mudou desde que você abriu o site. Recarregue a página (seu rascunho fica guardado).');
+  const manifest=JSON.parse(new TextDecoder().decode(unb64((await gh('/contents/versao.json?ref='+head,admToken)).content.replace(/\s/g,''))));
+  const blob=content=>gh('/git/blobs',admToken,'POST',{content,encoding:'utf-8'});
+  const data=(await blob(JSON.stringify({...original,records}))).sha;
+  const next={...manifest,contentVersion:manifest.contentVersion+1,recordCount:records.length,publishedOn:new Date().toISOString().slice(0,10),sourceBlobSha:data};
+  const newTree=await gh('/git/trees',admToken,'POST',{base_tree:tree,tree:[{path:'biblioteca-tjes.json',mode:'100644',type:'blob',sha:data},{path:'versao.json',mode:'100644',type:'blob',sha:(await blob(JSON.stringify(next,null,2)+'\n')).sha}]});
+  const commit=await gh('/git/commits',admToken,'POST',{message:'Publicar base de conhecimento v'+next.contentVersion,tree:newTree.sha,parents:[head]});
+  await gh('/git/refs/heads/main',admToken,'PATCH',{sha:commit.sha,force:false});
+  baseBlobSha=data;publishedVersion=next.contentVersion;original={...original,records:clone(records)};localStorage.removeItem(KEY);renderAdminDashboard();
+  $('pubStatus').textContent='Versão '+next.contentVersion+' publicada. O site atualiza em cerca de 1 minuto.';toast('Publicado! O site atualiza em cerca de 1 minuto.')
+ }catch(error){$('pubStatus').textContent='Não publicado: '+error.message;toast('Não publicado: '+error.message)}
+ finally{$('publish').disabled=false;admPanel()}}
+const admRun=(form,action)=>$(form).addEventListener('submit',async event=>{event.preventDefault();const button=event.submitter;button.disabled=true;try{await action();$(form).reset()}catch(error){toast(error.name==='OperationError'?'Senha incorreta':error.message)}finally{button.disabled=false}});
+const newPassword=(a,b)=>{const value=$(a).value;if(value.length<8)throw Error('A senha precisa de pelo menos 8 caracteres');if(value!==$(b).value)throw Error('As senhas não são iguais');return value};
+admRun('admSetup',async()=>{const token=$('admToken').value.trim(),password=newPassword('admNew','admNew2');await admStart(token);await admSave(token,password);admPanel()});
+admRun('admEnter',async()=>admStart(await admOpen($('admPass').value)));
+admRun('admChange',async()=>{const password=newPassword('admOther','admOther2');await admSave(admToken,password);toast('Senha trocada')});
+$('admForget').onclick=()=>{if(!confirm('Apagar a chave guardada neste computador? Será preciso cadastrar de novo.'))return;localStorage.removeItem(ADM_KEY);admPanel()};
+$('publish').onclick=$('admPublish').onclick=admPublish;$('logout').onclick=$('admLeave').onclick=admLeave;
+admPanel();
 })();
 </script>
 <script src="textos.js"></script>
