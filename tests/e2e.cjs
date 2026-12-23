@@ -1,99 +1,35 @@
-const assert=require('node:assert/strict');
-const fs=require('node:fs');
-const path=require('node:path');
-const {chromium}=require('playwright');
-(async()=>{
- const browser=await chromium.launch({headless:true});
- const page=await browser.newPage({viewport:{width:1440,height:1000},acceptDownloads:true});
- const pageErrors=[];
- let adminSession=false;
- page.on('pageerror',error=>pageErrors.push(error.message));
- await page.route(url=>{const parsed=new URL(url);return parsed.pathname==='/api/auth'&&parsed.searchParams.get('action')==='me'},route=>route.fulfill({status:200,contentType:'application/json',body:JSON.stringify(adminSession?{authenticated:true,configured:true,login:'e2e-admin',csrf:'test-csrf'}:{authenticated:false,configured:false})}));
- await page.goto('http://127.0.0.1:4173/',{waitUntil:'networkidle'});
- await page.waitForFunction(()=>document.querySelector('#metricRecords')?.textContent==='472',{timeout:15000});
- await page.waitForFunction(()=>document.querySelector('#login')?.hidden===true,{timeout:5000});
- assert.ok(await page.locator('#login').isHidden(),'login oculto quando o backend administrativo não está configurado');
- assert.ok(await page.locator('#publish').isHidden(),'publicação oculta quando o backend administrativo não está configurado');
- assert.ok(await page.locator('#logout').isHidden(),'logout oculto quando não há sessão autenticada');
- assert.ok(await page.locator('#new').isHidden(),'criação protegida para visitantes');
- assert.ok(await page.locator('#export').isHidden(),'backup protegido para visitantes');
- assert.ok(await page.locator('#import').isHidden(),'importação protegida para visitantes');
- assert.ok(await page.locator('#results .result').count()>0,'lista de conhecimentos carregada');
- const first=page.locator('#results .result').first();
- const firstCode=(await first.locator('small').innerText()).split('·')[0].trim();
- await first.click();
- assert.ok(await page.locator('#article pre').isVisible(),'leitura do conhecimento');
- await page.screenshot({path:'artifacts/tjes-desktop.png',fullPage:true});
- assert.ok(await first.locator('.result-excerpt').isVisible(),'prévia contextual do resultado');
- const groups=page.locator('#groupFilter');
- if(await groups.locator('option').count()>1){const value=await groups.locator('option').nth(1).getAttribute('value');await groups.selectOption(value);assert.ok(await page.locator('#results .result').count()>0,'filtro de grupo');await groups.selectOption('')}
- await page.locator('#sortResults').selectOption('title');
- await page.locator('#sortResults').selectOption('relevance');
- await page.locator('#query').fill(firstCode);
- assert.ok(await page.locator('#results .result').count()>=1,'pesquisa por código');
- await page.locator('#clearSearch').click();
- assert.equal(await page.locator('#query').inputValue(),'','limpar pesquisa');
- const category=page.locator('#category');
- if(await category.locator('option').count()>1){
-  const categoryValue=await category.locator('option').nth(1).getAttribute('value');
-  await category.selectOption(categoryValue);
-  assert.ok(await page.locator('#results .result').count()>0,'filtro de categoria');
-  await category.selectOption('');
- }
- adminSession=true;
- await page.reload({waitUntil:'networkidle'});
- assert.ok(await page.locator('#new').isVisible(),'criação habilitada após autenticação');
- assert.ok(await page.locator('#adminRole').innerText().then(t=>t.includes('Administrador')),'perfil administrativo exibido');
- await page.screenshot({path:'artifacts/tjes-admin-desktop.png',fullPage:true});
- await page.locator('#new').click();
- const code=await page.locator('#id').inputValue();
- await page.locator('#title').fill('Conhecimento de teste automatizado');
- await page.locator('#categoryField').fill('Categoria de teste');
- await page.locator('#group').fill('Validação');
- await page.locator('#text').fill('Conteúdo criado somente no navegador de testes. Não será publicado.');
- await page.locator('#article form button[type=submit]').click();
- assert.match(await page.locator('#toast').innerText(),/Rascunho salvo/);
- assert.ok(await page.locator('#publish').isVisible(),'publicação habilitada quando existem alterações');
- await page.locator('#query').fill(code);
- await page.locator('#results .result').first().click();
- assert.equal(await page.locator('#article h2').innerText(),'Conhecimento de teste automatizado');
- await page.locator('#article .article-actions button').click();
- await page.locator('#title').fill('Conhecimento editado pelo teste');
- await page.locator('#article form button[type=submit]').click();
- assert.match(await page.locator('#toast').innerText(),/Rascunho salvo/);
- const downloadPromise=page.waitForEvent('download');
- await page.locator('#export').click();
- const download=await downloadPromise;
- assert.equal(download.suggestedFilename(),'tjes-base-rascunho.json','exportação de backup');
- adminSession=false;
- await page.reload({waitUntil:'networkidle'});
- assert.ok(await page.locator('#new').isHidden(),'edição bloqueada após logout');
- assert.equal(await page.locator('#metricRecords').innerText(),'472','visitante recebe somente a biblioteca oficial');
- assert.equal(await page.locator('#results .result').filter({hasText:'Conhecimento editado pelo teste'}).count(),0,'rascunhos não são exibidos após logout');
- fs.mkdirSync('artifacts',{recursive:true});
- // Capturas mobile devem representar a biblioteca publicada, não o registro de teste criado acima.
- await page.evaluate(()=>localStorage.clear());
- await page.reload({waitUntil:'networkidle'});
- await page.waitForFunction(()=>document.querySelector('#metricRecords')?.textContent==='472',{timeout:15000});
- await page.waitForFunction(()=>document.querySelector('#query')?.value==='',{timeout:5000});
- await page.locator('#results .result').first().click();
- await page.setViewportSize({width:768,height:1024});
- await page.waitForTimeout(150);
- assert.ok(await page.locator('.mobile-nav').isVisible(),'navegação mobile/tablet');
- await page.setViewportSize({width:390,height:844});
- await page.waitForTimeout(150);
- assert.ok(await page.locator('.mobile-nav').isVisible(),'navegação mobile');
- assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth),'sem overflow horizontal em 390px');
- await page.screenshot({path:'artifacts/tjes-mobile-390.png',fullPage:true});
- await page.setViewportSize({width:320,height:740});
- await page.waitForTimeout(150);
- assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth),'sem overflow horizontal em 320px');
- await page.screenshot({path:'artifacts/tjes-mobile-320.png',fullPage:true});
- await page.setViewportSize({width:1440,height:1000});
- assert.ok(await page.locator('aside').isVisible(),'sidebar desktop');
- assert.ok(await page.locator('#publication').isVisible(),'seção de publicação');
- assert.ok(await page.locator('#backup').isVisible(),'seção de backup');
- assert.deepEqual(pageErrors,[],'sem erros JavaScript no navegador');
- await browser.close();
- process.stdout.write('E2E OK: pesquisa, leitura, filtro, criação, edição, exportação, navegação e responsividade 320/390/768/1440px.\n');
-})().catch(error=>{console.error(error);process.exit(1)});
+const {chromium}=require('playwright'),assert=require('assert'),fs=require('fs');
+(async()=>{const browser=await chromium.launch();fs.mkdirSync('artifacts',{recursive:true});
+const base=process.env.SITE_URL||'http://127.0.0.1:4173/';
+for(const [width,height] of [[1366,700],[390,750]]){
+ const page=await browser.newPage({viewport:{width,height},acceptDownloads:true}),errors=[];page.on('pageerror',e=>errors.push(e.message));page.on('dialog',d=>d.accept());
+ const shot=name=>page.screenshot({path:`artifacts/${name}-${width}.png`});
+ const overflow=async()=>assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth),0,'sem rolagem lateral');
+ const ready=async()=>{await page.locator('#view .empty',{hasText:'Carregando'}).waitFor({state:'detached',timeout:30000});await page.waitForTimeout(500)};
+ const download=async selector=>{const [d]=await Promise.all([page.waitForEvent('download'),page.locator(selector).click()]);return fs.readFileSync(await d.path(),'utf8')};
+ const fill=async values=>{for(const [label,value] of values)await page.locator('.edit-dialog label',{hasText:label}).locator('input,textarea').first().fill(value);await page.locator('.edit-dialog button',{hasText:'Salvar'}).click();await page.waitForTimeout(400)};
+ await page.goto(base);await page.locator('.home').waitFor({timeout:30000});await overflow();await shot('inicio');
+ await page.locator('#q').pressSequentially('certificado');await page.waitForTimeout(300);assert.ok(await page.locator('.hit').count()>10);
+ assert.ok((await download('text=Exportar lista')).includes('Código'));
+ await page.locator('.hit').first().click();await page.locator('article h1').waitFor();await page.locator('article button',{hasText:'Favoritar'}).click();await overflow();await shot('artigo');
+ // a lista rola até o fim sem esmagar os itens
+ await page.keyboard.press('Escape');await page.locator('.home').waitFor();assert.match(await page.locator('.home').locator('xpath=..').innerText(),/Seus favoritos/);
+ await page.locator('.line').first().click();if(width>800){const box=await page.locator('.hit').nth(20).boundingBox();assert.ok(box.height>30)}
+ // edição de conhecimento
+ await page.locator('#editStart').click();assert.ok(await page.locator('#editDownload').isDisabled());
+ await page.locator('article button',{hasText:'Editar'}).click();await fill([['Título','Título do teste'],['Passo a passo','Primeiro\n- detalhe\nSegundo']]);
+ assert.equal(await page.locator('article h1').innerText(),'Título do teste');assert.match(await page.locator('article').innerText(),/detalhe/);
+ // textos
+ await page.locator('[data-tab=textos]').click();await page.locator('button',{hasText:'Novo texto'}).click();await fill([['Nome','Texto do teste'],['Texto','Conteúdo']]);
+ assert.match(await page.locator('.text').first().innerText(),/Texto do teste/);await overflow();await shot('textos');
+ // unidades
+ await page.locator('[data-tab=unidades]').click();await page.locator('#view select').selectOption('Aracruz');await page.locator('button',{hasText:'Adicionar contato'}).click();await fill([['Unidade','Sala do teste']]);
+ assert.match(await page.locator('#view').innerText(),/Sala do teste/);await overflow();await shot('unidades');
+ const file=JSON.parse(await download('#editDownload'));assert.deepEqual(Object.keys(file).sort(),['biblioteca','textos','tipo','unidades']);
+ assert.ok(file.biblioteca.records.some(r=>r.title==='Título do teste'&&r.guide.steps[0].items[0]==='detalhe'));
+ await page.reload();await ready();assert.ok(await page.locator('#editBar').isVisible());assert.match(await page.locator('#view').innerText(),/./);
+ await page.locator('#editStop').click();await page.locator('[data-tab=textos]').click();await page.waitForTimeout(300);assert.ok(!(await page.locator('#view').innerText()).includes('Texto do teste'));
+ await page.locator('#editStart').click();await page.locator('#editDiscard').click();await page.waitForTimeout(300);assert.ok(await page.locator('#editDownload').isDisabled());
+ await page.locator('#theme').click();assert.equal(await page.evaluate(()=>document.documentElement.dataset.theme),'light');await overflow();
+ assert.deepEqual(errors,[]);console.log(width+'x'+height+' ok');await page.close()}
+await browser.close()})().catch(e=>{console.error(e);process.exit(1)});

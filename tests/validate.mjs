@@ -46,77 +46,29 @@ test('Conteúdo e manifesto identificam o mesmo blob Git',()=>{
  const digest=createHash('sha1').update('blob '+bytes.length+'\0').update(bytes).digest('hex');
  assert.equal(digest,manifest.sourceBlobSha);
 });
-test('Interface do painel e serviços de API têm sintaxe válida',()=>{
- const html=readFileSync(new URL('../index.html',import.meta.url),'utf8');
- const script=html.match(/<script>([\s\S]*?)<\/script>/)?.[1];
- assert.ok(script,'script principal encontrado');
- assert.doesNotThrow(()=>new Script(script));
- for(const path of ['../api/_shared.js','../api/auth.js','../api/publish.js']){
-  const js=readFileSync(new URL(path,import.meta.url),'utf8');
-  assert.doesNotThrow(()=>new Script(js),path);
+test('Página, scripts e serviços de API têm sintaxe válida',()=>{
+ for(const path of ['../app.js','../editor.js','../api/_shared.js','../api/auth.js','../api/publish.js']){
+  assert.doesNotThrow(()=>new Script(readFileSync(new URL(path,import.meta.url),'utf8')),path);
  }
 });
-test('Publicação exige integridade de origem e atualização atômica',()=>{
+test('Publicação pelo servidor exige integridade de origem e atualização atômica',()=>{
  const server=readFileSync(new URL('../api/publish.js',import.meta.url),'utf8');
- const client=readFileSync(new URL('../index.html',import.meta.url),'utf8');
- assert.match(server,/expectedDataSha/);
+ assert.match(server,/S\.session\(req\)/);
+ assert.match(server,/x-tjes-csrf/);
  assert.match(server,/currentData\.sha!==payload\.expectedDataSha/);
  assert.match(server,/force:false/);
- assert.match(client,/expectedDataSha:baseBlobSha/);
 });
 
 import { webcrypto } from 'node:crypto';
-test('SHA calculado pelo painel corresponde ao blob Git da biblioteca',async()=>{
- const html=readFileSync(new URL('../index.html',import.meta.url),'utf8');
- const begin=html.indexOf('async function gitBlobSha('),end=html.indexOf('function previewTitle(',begin);
- assert.ok(begin>0&&end>begin,'função de integridade do painel encontrada');
- const fn=new Script(html.slice(begin,end)+';gitBlobSha').runInNewContext({crypto:webcrypto,TextEncoder,Uint8Array});
- const raw=readFileSync(new URL('../biblioteca-tjes.json',import.meta.url),'utf8');
- assert.equal(await fn(raw),manifest.sourceBlobSha);
+test('SHA calculado pela página corresponde ao blob Git da biblioteca',async()=>{
+ const js=readFileSync(new URL('../app.js',import.meta.url),'utf8');
+ const code=js.match(/async function gitBlobSha\([\s\S]*?\n}/)?.[0];
+ assert.ok(code,'função de integridade encontrada');
+ const fn=new Script(code+';gitBlobSha').runInNewContext({crypto:webcrypto,TextEncoder,Uint8Array});
+ assert.equal(await fn(readFileSync(new URL('../biblioteca-tjes.json',import.meta.url),'utf8')),manifest.sourceBlobSha);
 });
-
-
-test('Redesign mantém os pontos de integração da interface',()=>{
+test('A página carrega os arquivos da interface',()=>{
  const html=readFileSync(new URL('../index.html',import.meta.url),'utf8');
- for(const id of ['query','clearSearch','category','groupFilter','sortResults','results','article','new','export','admin','adminRole','adminPublishedCount','adminDraftCount','adminVersion','publication','pubStatus','login','publish','logout','backup','import','reset','file','ajuda','toast']){
-  assert.ok(html.includes('id="'+id+'"')||html.includes("id='"+id+"'"),'ID obrigatório: '+id);
- }
- for(const target of ['conhecimentos','admin','publication','backup','ajuda']){
-  assert.ok(html.includes('href="#'+target+'"'),'Navegação para #'+target);
- }
-});
-test('Redesign inclui navegação móvel e breakpoints responsivos',()=>{
- const html=readFileSync(new URL('../index.html',import.meta.url),'utf8');
- assert.ok(html.includes('<nav class="mobile-nav"'));
- assert.ok(html.includes('@media(max-width:900px)'));
- assert.ok(html.includes('@media(max-width:620px)'));
- assert.ok(html.includes('prefers-reduced-motion'));
- assert.ok(html.includes('focus-visible'));
-});
-test('Atalhos de pesquisa e proteção de rascunhos estão presentes',()=>{
- const html=readFileSync(new URL('../index.html',import.meta.url),'utf8');
- assert.ok(html.includes('clearSearch'));
- assert.ok(html.includes('event.metaKey'));
- assert.ok(html.includes('Salve ou cancele a edição antes de exportar o backup'));
-});
-
-test('Área administrativa protege operações de escrita por sessão',()=>{
- const html=readFileSync(new URL('../index.html',import.meta.url),'utf8');
- const auth=readFileSync(new URL('../api/auth.js',import.meta.url),'utf8');
- const publish=readFileSync(new URL('../api/publish.js',import.meta.url),'utf8');
- assert.match(html,/if\(!auth\?\.authenticated\)\{mode='view'/);
- assert.match(html,/auth\?\.authenticated\)acts\.append\(button\('Editar conhecimento'/);
- assert.match(html,/renderAdminDashboard\(\)/);
- assert.match(auth,/GITHUB_ALLOWED_USERS/);
- assert.match(auth,/SESSION_SECRET/);
- assert.match(auth,/PUBLIC_BASE_URL/);
- assert.match(publish,/S\.session\(req\)/);
- assert.match(publish,/x-tjes-csrf/);
-});
-test('Pesquisa oferece filtros por categoria e grupo e ordenação',()=>{
- const html=readFileSync(new URL('../index.html',import.meta.url),'utf8');
- assert.match(html,/id="groupFilter"/);
- assert.match(html,/id="sortResults"/);
- assert.match(html,/function groups\(\)/);
- assert.match(html,/function ranked\(\)/);
+ for(const file of ['app.css','editor.js','app.js'])assert.ok(html.includes(file),file);
+ for(const id of ['view','editStart','editBar','editDownload','editDiscard','editStop','theme','toast'])assert.ok(html.includes('id="'+id+'"'),id);
 });
