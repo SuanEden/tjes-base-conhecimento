@@ -76,3 +76,5 @@ html{color-scheme:light}[data-theme=dark]{color-scheme:dark}
 @media(max-width:800px){.kpis{grid-template-columns:repeat(2,1fr)}.dash{grid-template-columns:1fr}.barrow{grid-template-columns:120px 1fr 30px}}
 .filtered .m:not(.sel){opacity:.35}.m.sel{stroke:var(--ink);stroke-width:3}.rank .btn{margin:12px 8px 0 0}.rank p{margin-bottom:6px}
 .mini-row{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-top:1px solid var(--line)}.mini-row button{text-align:right}
+.mapsearch{position:sticky;top:8px;z-index:3;max-width:640px;margin:0 auto;border-radius:14px;box-shadow:0 10px 34px color-mix(in srgb,var(--acc) 22%,transparent)}
+.rank .place{display:block;text-align:left;font-weight:650;margin-top:12px;color:var(--acc)}.how{display:flex;flex-direction:column;align-items:flex-end}.how button{margin:0}

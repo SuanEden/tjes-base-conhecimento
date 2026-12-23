@@ -119,7 +119,8 @@ let MAPA=null;
 const countyKey=s=>norm(s).trim();
 function byCounty(){const m=new Map();for(const l of U.locais){const c=m.get(countyKey(l.comarca))||{name:l.comarca,contacts:0,places:0};c.contacts+=l.unidades.length;c.places++;m.set(countyKey(l.comarca),c)}return m}
 const pickCounty=c=>{uc=c;us=null;usplit=true;render()};
-function countUp(node,end){if(matchMedia('(prefers-reduced-motion:reduce)').matches){node.textContent=end;return}const start=performance.now(),step=now=>{const p=Math.min(1,(now-start)/700);node.textContent=Math.round(end*(1-(1-p)**3));if(p<1)requestAnimationFrame(step)};node.textContent=0;requestAnimationFrame(step)}
+const pct=(n,total)=>!n?0:Math.round(n/total*100)||'<1';
+function countUp(node,end){if(typeof end!=='number'){node.textContent=end;return}if(matchMedia('(prefers-reduced-motion:reduce)').matches){node.textContent=end;return}const start=performance.now(),step=now=>{const p=Math.min(1,(now-start)/700);node.textContent=Math.round(end*(1-(1-p)**3));if(p<1)requestAnimationFrame(step)};node.textContent=0;requestAnimationFrame(step)}
 function svgEl(tag,attrs){const e=document.createElementNS('http://www.w3.org/2000/svg',tag);for(const k in attrs)e.setAttribute(k,attrs[k]);return e}
 function mapCard(data,select){const card=el('div','panel mapcard'),tip=el('div','tip'),svg=svgEl('svg',{viewBox:'-4 -4 '+(MAPA.largura+8)+' '+(MAPA.altura+8),role:'img','aria-label':'Mapa das comarcas do Espírito Santo'});tip.hidden=true;
  const sorted=[...data.values()].map(c=>c.contacts).sort((a,b)=>a-b),cuts=[.25,.5,.75,.9].map(p=>sorted[Math.floor(p*(sorted.length-1))]);
@@ -133,13 +134,23 @@ function mapCard(data,select){const card=el('div','panel mapcard'),tip=el('div',
 let chosen=null;
 function dashboard(){const data=byCounty(),list=[...data.values()].sort((a,b)=>b.contacts-a.contacts),contacts=list.reduce((n,c)=>n+c.contacts,0);
  const s=el('div','scroll'),c=el('div','col'),kpis=el('div','kpis'),grid=el('div','dash'),side=el('div','panel rank');
- c.append(hero('Qual unidade você procura?','Clique numa comarca do mapa ou pesquise',searchBox('','Comarca, vara, telefone ou e-mail',v=>{uq=v;render(true)})));if(editing)c.append(btn('＋ Novo endereço','btn',()=>editPlace()));
+ let term='';const box=searchBox('','Pesquisar no mapa: comarca, vara, telefone ou e-mail',v=>{term=v;chosen=null;paint()});box.classList.add('mapsearch');
+ box.querySelector('input').onkeydown=e=>{if(e.key==='Enter'&&term.trim()){uq=term;uc='';us=null;usplit=true;render()}else if(e.key==='Escape'){e.stopPropagation();e.target.value=term='';paint()}};
+ const head=el('div','hero');head.append(el('h1','','Qual unidade você procura?'),el('p','','Digite para acender as comarcas no mapa, ou clique em uma'));c.append(head,box);if(editing)c.append(btn('＋ Novo endereço','btn',()=>editPlace()));
  const select=name=>{chosen=chosen===name?null:name;paint()};
- function paint(){const x=chosen&&data.get(countyKey(chosen));
-  kpis.replaceChildren();(x?[['Posição no estado',list.indexOf(x)+1],['Endereços',x.places],['Contatos',x.contacts],['% dos contatos',Math.round(x.contacts/contacts*100)]]:[['Comarcas',list.length],['Endereços',U.locais.length],['Contatos',contacts],['Média por comarca',Math.round(contacts/list.length)]]).forEach(([label,value],i)=>{const k=el('div','panel kpi c'+i),v=el('strong');countUp(v,value);k.append(el('span','n',label),v);kpis.append(k)});
-  grid.querySelectorAll('path').forEach(p=>p.classList.toggle('sel',!!x&&p.dataset.comarca===x.name));grid.querySelector('svg')?.classList.toggle('filtered',!!x);
+ // todas as palavras precisam aparecer no contato (ou no nome e endereço do fórum)
+ function search(){const words=norm(term).split(/\s+/).filter(Boolean),out=[];if(!words.length)return null;for(const p of U.locais){const head=norm(p.comarca+' '+p.local+' '+p.endereco),all=words.every(w=>head.includes(w)),units=all?p.unidades:p.unidades.filter(u=>{const line=head+' '+norm(u.join(' '));return words.every(w=>line.includes(w))});if(all||units.length)out.push({p,units,all})}return out}
+ function paint(){const hits=chosen?null:search(),lit=new Set((hits||[]).map(h=>countyKey(h.p.comarca)));
+  const x=chosen?data.get(countyKey(chosen)):lit.size===1&&data.get([...lit][0]);
+  kpis.replaceChildren();(hits?[['Comarcas encontradas',lit.size],['Endereços',hits.length],['Contatos',hits.reduce((n,h)=>n+h.units.length,0)],['% dos contatos',pct(hits.reduce((n,h)=>n+h.units.length,0),contacts)]]:x?[['Posição no estado',list.indexOf(x)+1],['Endereços',x.places],['Contatos',x.contacts],['% dos contatos',pct(x.contacts,contacts)]]:[['Comarcas',list.length],['Endereços',U.locais.length],['Contatos',contacts],['Média por comarca',Math.round(contacts/list.length)]]).forEach(([label,value],i)=>{const k=el('div','panel kpi c'+i),v=el('strong');countUp(v,value);k.append(el('span','n',label),v);kpis.append(k)});
+  grid.querySelectorAll('path').forEach(p=>{const key=countyKey(p.dataset.comarca);p.classList.toggle('sel',hits?lit.has(key):!!x&&p.dataset.comarca===x.name)});grid.querySelector('svg')?.classList.toggle('filtered',!!x||!!hits);
   side.replaceChildren();
-  if(x){side.append(el('h3','',x.name));for(const p of U.locais.filter(l=>countyKey(l.comarca)===countyKey(x.name))){side.append(el('b','',p.local),el('p','n',p.endereco));for(const u of p.unidades.slice(0,5)){const line=el('div','mini-row');line.append(el('span','',u[0]));if(u[2])line.append(btn(u[2],'copyline',b=>copy(u[2],b)));side.append(line)}}
+  if(hits){side.append(el('h3','',hits.length?'Resultados':'Nada encontrado'));
+   const town=MAPA&&!hits.length&&MAPA.municipios.find(m=>countyKey(m[0])===countyKey(term));if(town)side.append(el('p','n',town[0]+' não tem fórum nesta lista.'));
+   for(const h of hits.slice(0,6)){side.append(btn(h.p.comarca+' · '+h.p.local,'place',()=>{uc=h.p.comarca;uq='';openPlace(h.p)}),el('p','n',h.p.endereco));
+    for(const u of h.units.slice(0,h.all?3:6)){const line=el('div','mini-row'),who=el('span'),how=el('span','how');marked(who,[u[0],u[1]].filter(Boolean).join(' · '),term);for(const v of [u[2],u[3]])if(v)how.append(btn(v,'copyline',b=>copy(v,b)));line.append(who,how);side.append(line)}}
+   if(hits.length)side.append(btn('Ver resultados completos →','btn p',()=>{uq=term;uc='';us=null;usplit=true;render()}))}
+  else if(x){side.append(el('h3','',x.name));for(const p of U.locais.filter(l=>countyKey(l.comarca)===countyKey(x.name))){side.append(el('b','',p.local),el('p','n',p.endereco));for(const u of p.unidades.slice(0,5)){const line=el('div','mini-row');line.append(el('span','',u[0]));if(u[2])line.append(btn(u[2],'copyline',b=>copy(u[2],b)));side.append(line)}}
    side.append(btn('Ver todos os contatos →','btn p',()=>pickCounty(x.name)),btn('Limpar seleção','btn',()=>select(chosen)))}
   else{side.append(el('h3','','Comarcas com mais contatos'));list.slice(0,10).forEach(y=>{const b=btn('','barrow',()=>select(y.name)),bar=el('i');bar.style.width=Math.round(y.contacts/list[0].contacts*100)+'%';const track=el('span','track');track.append(bar);b.append(el('span','',y.name),track,el('b','',y.contacts));side.append(b)});
    const all=el('select');all.setAttribute('aria-label','Outra comarca');all.append(new Option('Ver outra comarca…',''),...comarcas().map(v=>new Option(v,v)));all.onchange=()=>all.value&&select(all.value);side.append(all)}}
