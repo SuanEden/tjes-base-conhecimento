@@ -8,157 +8,265 @@
      "nome": "Reset de senha — Chefia",
      "codigo": "1840",
      "texto": "O solicitante entrou em contato com a Central de Serviços para solicitar a redefinição de sua senha de acesso.\n\nDados do solicitante:\n• Nome do solicitante: [PREENCHER].\n• Contato: [PREENCHER].",
-     "nota": ""
+     "nota": "",
+     "ref": {
+      "arquivo": "atendimentos-padrao.json",
+      "id": "reset-senha-1840",
+      "perfil": "Chefia"
+     }
     },
     {
      "nome": "Reset de senha — Chefiado",
      "codigo": "1840",
      "texto": "O solicitante entrou em contato com a Central de Serviços para solicitar a redefinição de senha de acesso de um chefiado.\n\nDados do solicitante (chefia):\n• Nome do solicitante: [PREENCHER].\n• Contato: [PREENCHER].\n\nDados do usuário afetado (chefiado):\n• Nome do chefiado: [PREENCHER].\n• CPF do chefiado: [PREENCHER].",
-     "nota": ""
+     "nota": "",
+     "ref": {
+      "arquivo": "atendimentos-padrao.json",
+      "id": "reset-senha-1840",
+      "perfil": "Chefiado"
+     }
     },
     {
      "nome": "Senha Expirada — Chefia",
      "codigo": "1841",
      "texto": "O solicitante entrou em contato com a Central de Serviços para relatar a expiração de sua senha de acesso e solicitar orientação.\n\nDados do solicitante:\n• Nome do solicitante: [PREENCHER].\n• Contato: [PREENCHER].",
-     "nota": ""
+     "nota": "",
+     "ref": {
+      "arquivo": "atendimentos-padrao.json",
+      "id": "senha-expirada-1841",
+      "perfil": "Chefia"
+     }
     },
     {
      "nome": "Senha Expirada — Chefiado",
      "codigo": "1841",
      "texto": "O solicitante entrou em contato com a Central de Serviços para relatar a expiração da senha de acesso de um chefiado e solicitar orientação.\n\nDados do solicitante (chefia):\n• Nome do solicitante: [PREENCHER].\n• Contato: [PREENCHER].\n\nDados do usuário afetado (chefiado):\n• Nome do chefiado: [PREENCHER].\n• CPF do chefiado: [PREENCHER].",
-     "nota": ""
+     "nota": "",
+     "ref": {
+      "arquivo": "atendimentos-padrao.json",
+      "id": "senha-expirada-1841",
+      "perfil": "Chefiado"
+     }
     },
     {
      "nome": "PJeOffice indisponível",
      "codigo": "1990",
      "texto": "O solicitante entrou em contato com a Central de Serviços para relatar uma ocorrência no sistema PJe 1º Grau, referente à categoria \"ERRO NAS FUNCIONALIDADES\".\n\nDados do solicitante:\n• Nome do solicitante: [PREENCHER].\n• Contato: [PREENCHER].\n• CPF: [PREENCHER].\n• E-mail: [PREENCHER].\n• Perfil no PJe: [PREENCHER].\n• Servidor do PJES (qual comarca) ou externo/advogado: [PREENCHER].\n\nOcorrência relatada:\n• Mensagem de erro: \"PJeOffice indisponível\".\n• Detalhes da ocorrência: Ao tentar realizar uma assinatura no sistema PJe 1º Grau, é apresentada a mensagem de erro \"PJeOffice indisponível\", impossibilitando a conclusão da assinatura.\n• Instância: 1º Grau.\n• Número de um processo de exemplo: [PREENCHER].\n• Momento em que o erro acontece: [PREENCHER].",
-     "nota": ""
+     "nota": "",
+     "ref": {
+      "arquivo": "atendimentos-padrao.json",
+      "id": "pjeoffice-indisponivel-1990"
+     }
     },
     {
      "nome": "Desbloqueio de usuário",
      "codigo": "1833",
      "texto": "O solicitante entrou em contato com a Central de Serviços para informar que seu usuário encontra-se bloqueado, impossibilitando o acesso à sua conta, e solicitar o desbloqueio.\n\nDados do solicitante:\n• Nome do solicitante: [PREENCHER].\n• Contato: [PREENCHER].\n• CPF: [PREENCHER].",
-     "nota": ""
+     "nota": "",
+     "ref": {
+      "arquivo": "atendimentos-padrao.json",
+      "id": "favorito-1833"
+     }
     },
     {
      "nome": "Instalação de driver — Certificado digital",
      "codigo": "1617",
      "texto": "O solicitante entrou em contato com a Central de Serviços para solicitar a instalação do driver necessário para utilização do certificado digital em seu equipamento.\n\nDados do solicitante:\n• Nome do solicitante: [PREENCHER].\n• Contato: [PREENCHER].\n\nIdentificação do equipamento:\n• IP do equipamento: [PREENCHER].\n\nDisponibilidade para atendimento:\n• Horário disponível para atendimento (se necessário): [PREENCHER].",
-     "nota": ""
+     "nota": "",
+     "ref": {
+      "arquivo": "atendimentos-padrao.json",
+      "id": "favorito-1617"
+     }
     },
     {
      "nome": "Computador — Instalar ou configurar",
      "codigo": "1626",
      "texto": "O solicitante entrou em contato com a Central de Serviços para solicitar suporte para instalação ou configuração de um computador.\n\nDados do solicitante:\n• Nome do solicitante: [PREENCHER].\n• Contato: [PREENCHER].\n\nLocalização do atendimento:\n• Unidade/lotação: [PREENCHER].\n• Endereço completo: [PREENCHER].\n• Andar: [PREENCHER].\n• Sala: [PREENCHER].\n• Horário disponível para atendimento: [PREENCHER].\n\nIdentificação do equipamento:\n• Patrimônio: [PREENCHER].\n• IP do equipamento: [PREENCHER].\n\nDetalhes da solicitação:\n• Instalação ou configuração solicitada: [PREENCHER].",
-     "nota": ""
+     "nota": "",
+     "ref": {
+      "arquivo": "atendimentos-padrao.json",
+      "id": "favorito-1626"
+     }
     },
     {
      "nome": "Computador — Problema",
      "codigo": "1628",
      "texto": "O solicitante entrou em contato com a Central de Serviços para relatar um problema em computador e solicitar avaliação técnica e reparo, conforme necessidade.\n\nDados do solicitante:\n• Nome do solicitante: [PREENCHER].\n• Contato: [PREENCHER].\n\nLocalização do atendimento:\n• Unidade/lotação: [PREENCHER].\n• Endereço completo: [PREENCHER].\n• Andar: [PREENCHER].\n• Sala: [PREENCHER].\n• Horário disponível para atendimento: [PREENCHER].\n\nIdentificação do equipamento:\n• Patrimônio: [PREENCHER].\n• IP (quando aplicável): [PREENCHER].\n\nDetalhes da solicitação:\n• Sintoma apresentado no computador: [PREENCHER].",
-     "nota": ""
+     "nota": "",
+     "ref": {
+      "arquivo": "atendimentos-padrao.json",
+      "id": "favorito-1628"
+     }
     },
     {
      "nome": "Impressora",
      "codigo": "1635",
      "texto": "O solicitante entrou em contato com a Central de Serviços para relatar um problema em impressora e solicitar avaliação técnica e reparo, conforme necessidade.\n\nDados do solicitante:\n• Nome do solicitante: [PREENCHER].\n• Contato: [PREENCHER].\n\nLocalização do atendimento:\n• Unidade/lotação: [PREENCHER].\n• Endereço completo: [PREENCHER].\n• Andar: [PREENCHER].\n• Sala: [PREENCHER].\n• Horário disponível para atendimento: [PREENCHER].\n\nIdentificação do equipamento:\n• Patrimônio: [PREENCHER].\n• IP (quando aplicável): [PREENCHER].\n\nDetalhes da solicitação:\n• Sintoma na impressão: [PREENCHER].",
-     "nota": ""
+     "nota": "",
+     "ref": {
+      "arquivo": "atendimentos-padrao.json",
+      "id": "favorito-1635"
+     }
     },
     {
      "nome": "Leitor de código de barras",
      "codigo": "1640",
      "texto": "O solicitante entrou em contato com a Central de Serviços para relatar um problema em leitor de código de barras e solicitar avaliação técnica e reparo, conforme necessidade.\n\nDados do solicitante:\n• Nome do solicitante: [PREENCHER].\n• Contato: [PREENCHER].\n\nLocalização do atendimento:\n• Unidade/lotação: [PREENCHER].\n• Endereço completo: [PREENCHER].\n• Andar: [PREENCHER].\n• Sala: [PREENCHER].\n• Horário disponível para atendimento: [PREENCHER].\n\nIdentificação do equipamento:\n• Patrimônio: [PREENCHER].\n\nDetalhes da solicitação:\n• Comportamento durante a leitura: [PREENCHER].",
-     "nota": ""
+     "nota": "",
+     "ref": {
+      "arquivo": "atendimentos-padrao.json",
+      "id": "favorito-1640"
+     }
     },
     {
      "nome": "Monitor",
      "codigo": "1655",
      "texto": "O solicitante entrou em contato com a Central de Serviços para relatar um problema em monitor e solicitar avaliação técnica e reparo, conforme necessidade.\n\nDados do solicitante:\n• Nome do solicitante: [PREENCHER].\n• Contato: [PREENCHER].\n\nLocalização do atendimento:\n• Unidade/lotação: [PREENCHER].\n• Endereço completo: [PREENCHER].\n• Andar: [PREENCHER].\n• Sala: [PREENCHER].\n• Horário disponível para atendimento: [PREENCHER].\n\nIdentificação do equipamento:\n• Patrimônio: [PREENCHER].\n\nDetalhes da solicitação:\n• Sintoma apresentado na imagem ou alimentação: [PREENCHER].",
-     "nota": ""
+     "nota": "",
+     "ref": {
+      "arquivo": "atendimentos-padrao.json",
+      "id": "favorito-1655"
+     }
     },
     {
      "nome": "Nobreak",
      "codigo": "1645",
      "texto": "O solicitante entrou em contato com a Central de Serviços para relatar um problema em nobreak e solicitar avaliação técnica e reparo, conforme necessidade.\n\nDados do solicitante:\n• Nome do solicitante: [PREENCHER].\n• Contato: [PREENCHER].\n\nLocalização do atendimento:\n• Unidade/lotação: [PREENCHER].\n• Endereço completo: [PREENCHER].\n• Andar: [PREENCHER].\n• Sala: [PREENCHER].\n• Horário disponível para atendimento: [PREENCHER].\n\nIdentificação do equipamento:\n• Patrimônio: [PREENCHER].\n\nDetalhes da solicitação:\n• Comportamento do nobreak: [PREENCHER].",
-     "nota": ""
+     "nota": "",
+     "ref": {
+      "arquivo": "atendimentos-padrao.json",
+      "id": "favorito-1645"
+     }
     },
     {
      "nome": "Notebook",
      "codigo": "1651",
      "texto": "O solicitante entrou em contato com a Central de Serviços para relatar um problema em notebook e solicitar avaliação técnica e reparo, conforme necessidade.\n\nDados do solicitante:\n• Nome do solicitante: [PREENCHER].\n• Contato: [PREENCHER].\n\nLocalização do atendimento:\n• Unidade/lotação: [PREENCHER].\n• Endereço completo: [PREENCHER].\n• Andar: [PREENCHER].\n• Sala: [PREENCHER].\n• Horário disponível para atendimento: [PREENCHER].\n\nIdentificação do equipamento:\n• Patrimônio: [PREENCHER].\n• IP (quando aplicável): [PREENCHER].\n\nDetalhes da solicitação:\n• Sintoma apresentado no notebook: [PREENCHER].",
-     "nota": ""
+     "nota": "",
+     "ref": {
+      "arquivo": "atendimentos-padrao.json",
+      "id": "favorito-1651"
+     }
     },
     {
      "nome": "Periféricos",
      "codigo": "1666",
      "texto": "O solicitante entrou em contato com a Central de Serviços para relatar um problema em periférico e solicitar avaliação técnica e reparo, conforme necessidade.\n\nDados do solicitante:\n• Nome do solicitante: [PREENCHER].\n• Contato: [PREENCHER].\n\nLocalização do atendimento:\n• Unidade/lotação: [PREENCHER].\n• Endereço completo: [PREENCHER].\n• Andar: [PREENCHER].\n• Sala: [PREENCHER].\n• Horário disponível para atendimento: [PREENCHER].\n\nIdentificação do equipamento:\n• Patrimônio: [PREENCHER].\n\nDetalhes da solicitação:\n• Tipo de periférico e sintoma: [PREENCHER].",
-     "nota": ""
+     "nota": "",
+     "ref": {
+      "arquivo": "atendimentos-padrao.json",
+      "id": "favorito-1666"
+     }
     },
     {
      "nome": "Scanner",
      "codigo": "1660",
      "texto": "O solicitante entrou em contato com a Central de Serviços para relatar um problema em scanner e solicitar avaliação técnica e reparo, conforme necessidade.\n\nDados do solicitante:\n• Nome do solicitante: [PREENCHER].\n• Contato: [PREENCHER].\n\nLocalização do atendimento:\n• Unidade/lotação: [PREENCHER].\n• Endereço completo: [PREENCHER].\n• Andar: [PREENCHER].\n• Sala: [PREENCHER].\n• Horário disponível para atendimento: [PREENCHER].\n\nIdentificação do equipamento:\n• Patrimônio: [PREENCHER].\n• IP (quando aplicável): [PREENCHER].\n\nDetalhes da solicitação:\n• Sintoma durante a digitalização: [PREENCHER].",
-     "nota": ""
+     "nota": "",
+     "ref": {
+      "arquivo": "atendimentos-padrao.json",
+      "id": "favorito-1660"
+     }
     },
     {
      "nome": "Outros equipamentos",
      "codigo": "1672",
      "texto": "O solicitante entrou em contato com a Central de Serviços para relatar um problema em outro equipamento e solicitar avaliação técnica e reparo, conforme necessidade.\n\nDados do solicitante:\n• Nome do solicitante: [PREENCHER].\n• Contato: [PREENCHER].\n\nLocalização do atendimento:\n• Unidade/lotação: [PREENCHER].\n• Endereço completo: [PREENCHER].\n• Andar: [PREENCHER].\n• Sala: [PREENCHER].\n• Horário disponível para atendimento: [PREENCHER].\n\nIdentificação do equipamento:\n• Patrimônio: [PREENCHER].\n• IP (quando aplicável): [PREENCHER].\n\nDetalhes da solicitação:\n• Tipo de equipamento e sintoma: [PREENCHER].",
-     "nota": ""
+     "nota": "",
+     "ref": {
+      "arquivo": "atendimentos-padrao.json",
+      "id": "favorito-1672"
+     }
     },
     {
      "nome": "PJe 1º Grau — Login em loop",
      "codigo": "1755",
      "texto": "O solicitante entrou em contato com a Central de Serviços para relatar uma falha de autenticação no PJe 1º Grau. Ao tentar efetuar o login, o sistema entra em um ciclo repetitivo de autenticação (loop), impedindo o acesso.\n\nDados do solicitante:\n• Nome do solicitante: [PREENCHER].\n• Contato: [PREENCHER].\n• CPF: [PREENCHER].\n• E-mail: [PREENCHER].\n• Perfil no PJe: [PREENCHER].\n• Servidor do PJES (qual comarca) ou externo/advogado: [PREENCHER].\n\nDados da ocorrência:\n• Navegador utilizado: [PREENCHER].\n• Forma de autenticação: [PREENCHER].",
-     "nota": ""
+     "nota": "",
+     "ref": {
+      "arquivo": "atendimentos-padrao.json",
+      "id": "favorito-1755"
+     }
     },
     {
      "nome": "Advogado",
      "codigo": "2168",
      "texto": "O solicitante entrou em contato com a Central de Serviços para solicitar a criação de acesso ao PJe 1º Grau para advogado.\n\nDados do solicitante:\n• Nome do solicitante: [PREENCHER].\n• Contato: [PREENCHER].\n\nDados do usuário para criação de acesso:\n• Nome completo do usuário: [PREENCHER].\n• CPF do usuário: [PREENCHER].\n• E-mail do usuário: [PREENCHER].\n• Número da OAB/UF: [PREENCHER].\n• Telefone do usuário: [PREENCHER].\n• Se o formulário foi enviado por e-mail (data, hora e e-mail de envio): [PREENCHER].",
-     "nota": ""
+     "nota": "",
+     "ref": {
+      "arquivo": "atendimentos-padrao.json",
+      "id": "favorito-2168"
+     }
     },
     {
      "nome": "Gestor de lotação — Varas",
      "codigo": "1753",
      "texto": "O solicitante entrou em contato com a Central de Serviços para solicitar a criação de acesso ao PJe 1º Grau para gestor de lotação de vara.\n\nDados do solicitante:\n• Nome do solicitante: [PREENCHER].\n• Contato: [PREENCHER].\n\nDados do usuário para criação de acesso:\n• Nome completo do usuário: [PREENCHER].\n• CPF do usuário: [PREENCHER].\n• E-mail do usuário: [PREENCHER].\n• Cargo/Função do usuário: [PREENCHER].\n• Unidade/lotação (vara, comarca ou setor): [PREENCHER].\n• Telefone do usuário: [PREENCHER].\n• Vínculo (servidor do pjes (qual comarca) ou externo/advogado): [PREENCHER].\n• Se o formulário foi enviado por e-mail (data, hora e e-mail de envio): [PREENCHER].",
-     "nota": ""
+     "nota": "",
+     "ref": {
+      "arquivo": "atendimentos-padrao.json",
+      "id": "favorito-1753"
+     }
     },
     {
      "nome": "NAPES",
      "codigo": "2169",
      "texto": "O solicitante entrou em contato com a Central de Serviços para solicitar a inclusão ou exclusão de acesso ao PJe 1º Grau para usuário do NAPES.\n\nDados do solicitante:\n• Nome do solicitante: [PREENCHER].\n• Contato: [PREENCHER].\n\nDados do usuário para criação de acesso:\n• Tipo (inclusão ou exclusão): [CONFERIR].\n• Nome completo do usuário: [PREENCHER].\n• CPF do usuário: [PREENCHER].\n• E-mail do usuário: [PREENCHER].\n• Tipo de acesso/perfil no PJe: [PREENCHER].\n• Unidade judiciária: [PREENCHER].\n• Telefone do usuário: [PREENCHER].\n• Vínculo (servidor do pjes (qual comarca) ou externo/advogado): [PREENCHER].\n• Se o formulário foi enviado por e-mail (data, hora e e-mail de envio): [PREENCHER].",
-     "nota": ""
+     "nota": "",
+     "ref": {
+      "arquivo": "atendimentos-padrao.json",
+      "id": "favorito-2169"
+     }
     },
     {
      "nome": "Perito",
      "codigo": "1752",
      "texto": "O solicitante entrou em contato com a Central de Serviços para solicitar a criação de acesso ao PJe 1º Grau para perito.\n\nDados do solicitante:\n• Nome do solicitante: [PREENCHER].\n• Contato: [PREENCHER].\n\nDados do usuário para criação de acesso:\n• Nome completo do usuário: [PREENCHER].\n• CPF do usuário: [PREENCHER].\n• E-mail do usuário: [PREENCHER].\n• Unidade/lotação (vara, comarca ou setor): [PREENCHER].\n• Tipo de acesso/perfil no PJe: [PREENCHER].\n• Telefone do usuário: [PREENCHER].\n• Vínculo (servidor do pjes (qual comarca) ou externo/advogado): [PREENCHER].\n• Se o formulário foi enviado por e-mail (data, hora e e-mail de envio): [PREENCHER].",
-     "nota": ""
+     "nota": "",
+     "ref": {
+      "arquivo": "atendimentos-padrao.json",
+      "id": "favorito-1752"
+     }
     },
     {
      "nome": "Servidor/Estagiário",
      "codigo": "1751",
      "texto": "O solicitante entrou em contato com a Central de Serviços para solicitar a criação de acesso ao PJe 1º Grau para servidor ou estagiário.\n\nDados do solicitante:\n• Nome do solicitante: [PREENCHER].\n• Contato: [PREENCHER].\n\nDados do usuário para criação de acesso:\n• Nome completo do usuário: [PREENCHER].\n• CPF do usuário: [PREENCHER].\n• E-mail do usuário: [PREENCHER].\n• Cargo/Função do usuário: [PREENCHER].\n• Unidade/lotação (vara, comarca ou setor): [PREENCHER].\n• Tipo de acesso/perfil no PJe: [PREENCHER].\n• Telefone do usuário: [PREENCHER].\n• Vínculo (servidor do pjes (qual comarca) ou externo/advogado): [PREENCHER].\n• Se o formulário foi enviado por e-mail (data, hora e e-mail de envio): [PREENCHER].",
-     "nota": ""
+     "nota": "",
+     "ref": {
+      "arquivo": "atendimentos-padrao.json",
+      "id": "favorito-1751"
+     }
     },
     {
      "nome": "Instalação do PJeOffice",
      "codigo": "1637",
      "texto": "O solicitante entrou em contato com a Central de Serviços para solicitar a instalação do PJeOffice em seu equipamento, a fim de utilizá-lo nas atividades realizadas no sistema PJe.\n\nDados do solicitante:\n• Nome do solicitante: [PREENCHER].\n• Contato: [PREENCHER].\n\nIdentificação do equipamento:\n• IP do equipamento: [PREENCHER].\n\nDisponibilidade para atendimento:\n• Horário disponível para atendimento (se necessário): [PREENCHER].",
-     "nota": ""
+     "nota": "",
+     "ref": {
+      "arquivo": "atendimentos-padrao.json",
+      "id": "favorito-1637-pjeoffice"
+     }
     },
     {
      "nome": "Fornecimento de certificado digital",
      "codigo": "1615",
      "texto": "O solicitante entrou em contato com a Central de Serviços para solicitar o fornecimento de certificado digital.\n\nDados do solicitante:\n• Nome do solicitante: [PREENCHER].\n• Contato: [PREENCHER].\n• Data de nascimento: [PREENCHER].\n• CPF: [PREENCHER].\n• Matrícula: [PREENCHER].\n• Cargo/Função: [PREENCHER].\n• Unidade/lotação: [PREENCHER].\n\nMotivo da Solicitação: (ESPECIFICANDO SE É EMISSÃO OU RENOVAÇÃO DE CERTIFICADO.)\n\nSolicitação:\n• Tipo de solicitação (novo certificado, renovação ou token): [PREENCHER].\n• Validade do certificado atual (se houver): [PREENCHER].\n• Situação do pedido anterior (sem pedido, em aberto ou aguardando visita): [PREENCHER].\n• Já possui token: [PREENCHER].\n• Telefone WhatsApp: [PREENCHER].",
-     "nota": ""
+     "nota": "",
+     "ref": {
+      "arquivo": "atendimentos-padrao.json",
+      "id": "favorito-1615"
+     }
     },
     {
      "nome": "PJe 1º Grau — Indisponibilidade (orientação)",
      "codigo": "1748",
      "texto": "O solicitante entrou em contato com a Central de Serviços para obter informações sobre a indisponibilidade do sistema PJe 1º Grau.\n\nDados do solicitante:\n• Nome do solicitante: [PREENCHER].\n• Contato: [PREENCHER].\n• CPF: [PREENCHER].\n• E-mail: [PREENCHER].\n• Perfil no PJe: [PREENCHER].\n• Servidor do PJES (qual comarca) ou externo/advogado: [PREENCHER].\n\nOrientação prestada:\n• Conforme comunicado do TJES de 04/12/2026, a rede interna poderá apresentar instabilidade ou indisponibilidade entre as 8h de 05/12/2026 e as 18h de 08/12/2026, devido à manutenção programada da infraestrutura de rede e segurança da informação.\n• Os sistemas e serviços que dependem da rede interna poderão ficar instáveis ou inacessíveis durante esse período. Orientado a aguardar o término da manutenção e, caso o problema persista, entrar em contato com a Central de Serviços de TI.",
-     "nota": ""
+     "nota": "",
+     "ref": {
+      "arquivo": "atendimentos-padrao.json",
+      "id": "favorito-1748-pje-indisponibilidade"
+     }
     }
    ]
   },
@@ -169,331 +277,551 @@
      "nome": "PJe 1º Grau - Falha em tarefa de secretaria",
      "codigo": "1756",
      "texto": "O solicitante entrou em contato com a Central de Serviços para relatar uma falha em tarefa de secretaria no PJe 1º Grau.\n\nDados do solicitante:\n• Nome do solicitante: [PREENCHER].\n• Contato: [PREENCHER].\n• CPF: [PREENCHER].\n• Perfil no PJe: [PREENCHER].\n• Unidade/lotação: [PREENCHER].\n• E-mail: [PREENCHER].\n• Servidor do PJES (qual comarca) ou externo/advogado: [PREENCHER].\n\nOcorrência relatada:\n• Instância: 1º Grau.\n• Tarefa em que ocorre: [PREENCHER].\n• Número de um processo de exemplo: [PREENCHER].\n• Mensagem de erro: [PREENCHER].\n• Momento em que o erro acontece: [PREENCHER].\n• Descrição do problema: [PREENCHER].",
-     "nota": ""
+     "nota": "",
+     "ref": {
+      "arquivo": "modelos-servicos.json",
+      "id": "1756"
+     }
     },
     {
      "nome": "PJe 1º Grau - Falha em tarefa de gabinete",
      "codigo": "1757",
      "texto": "O solicitante entrou em contato com a Central de Serviços para relatar uma falha em tarefa de gabinete no PJe 1º Grau.\n\nDados do solicitante:\n• Nome do solicitante: [PREENCHER].\n• Contato: [PREENCHER].\n• CPF: [PREENCHER].\n• Perfil no PJe: [PREENCHER].\n• Unidade/lotação: [PREENCHER].\n• E-mail: [PREENCHER].\n• Servidor do PJES (qual comarca) ou externo/advogado: [PREENCHER].\n\nOcorrência relatada:\n• Instância: 1º Grau.\n• Tarefa em que ocorre: [PREENCHER].\n• Número de um processo de exemplo: [PREENCHER].\n• Mensagem de erro: [PREENCHER].\n• Momento em que o erro acontece: [PREENCHER].\n• Descrição do problema: [PREENCHER].",
-     "nota": ""
+     "nota": "",
+     "ref": {
+      "arquivo": "modelos-servicos.json",
+      "id": "1757"
+     }
     },
     {
      "nome": "PJe 1º Grau - Falha em tarefa de distribuição",
      "codigo": "1758",
      "texto": "O solicitante entrou em contato com a Central de Serviços para relatar uma falha em tarefa de distribuição no PJe 1º Grau.\n\nDados do solicitante:\n• Nome do solicitante: [PREENCHER].\n• Contato: [PREENCHER].\n• CPF: [PREENCHER].\n• Perfil no PJe: [PREENCHER].\n• Unidade/lotação: [PREENCHER].\n• E-mail: [PREENCHER].\n• Servidor do PJES (qual comarca) ou externo/advogado: [PREENCHER].\n\nOcorrência relatada:\n• Instância: 1º Grau.\n• Tarefa em que ocorre: [PREENCHER].\n• Número de um processo de exemplo: [PREENCHER].\n• Mensagem de erro: [PREENCHER].\n• Momento em que o erro acontece: [PREENCHER].\n• Descrição do problema: [PREENCHER].",
-     "nota": ""
+     "nota": "",
+     "ref": {
+      "arquivo": "modelos-servicos.json",
+      "id": "1758"
+     }
     },
     {
      "nome": "PJe 1º Grau - Falha em tarefa de contadoria",
      "codigo": "1759",
      "texto": "O solicitante entrou em contato com a Central de Serviços para relatar uma falha em tarefa de contadoria no PJe 1º Grau.\n\nDados do solicitante:\n• Nome do solicitante: [PREENCHER].\n• Contato: [PREENCHER].\n• CPF: [PREENCHER].\n• Perfil no PJe: [PREENCHER].\n• Unidade/lotação: [PREENCHER].\n• E-mail: [PREENCHER].\n• Servidor do PJES (qual comarca) ou externo/advogado: [PREENCHER].\n\nOcorrência relatada:\n• Instância: 1º Grau.\n• Tarefa em que ocorre: [PREENCHER].\n• Número de um processo de exemplo: [PREENCHER].\n• Mensagem de erro: [PREENCHER].\n• Momento em que o erro acontece: [PREENCHER].\n• Descrição do problema: [PREENCHER].",
-     "nota": ""
+     "nota": "",
+     "ref": {
+      "arquivo": "modelos-servicos.json",
+      "id": "1759"
+     }
     },
     {
      "nome": "PJe 1º Grau - Falha em tarefa de digitalização",
      "codigo": "1760",
      "texto": "O solicitante entrou em contato com a Central de Serviços para relatar uma falha em tarefa de digitalização no PJe 1º Grau.\n\nDados do solicitante:\n• Nome do solicitante: [PREENCHER].\n• Contato: [PREENCHER].\n• CPF: [PREENCHER].\n• Perfil no PJe: [PREENCHER].\n• Unidade/lotação: [PREENCHER].\n• E-mail: [PREENCHER].\n• Servidor do PJES (qual comarca) ou externo/advogado: [PREENCHER].\n\nOcorrência relatada:\n• Instância: 1º Grau.\n• Tarefa em que ocorre: [PREENCHER].\n• Número de um processo de exemplo: [PREENCHER].\n• Mensagem de erro: [PREENCHER].\n• Momento em que o erro acontece: [PREENCHER].\n• Descrição do problema: [PREENCHER].",
-     "nota": ""
+     "nota": "",
+     "ref": {
+      "arquivo": "modelos-servicos.json",
+      "id": "1760"
+     }
     },
     {
      "nome": "PJe 1º Grau - Falha em funcionalidade",
      "codigo": "1990",
      "texto": "O solicitante entrou em contato com a Central de Serviços para relatar uma falha em funcionalidade do PJe 1º Grau.\n\nDados do solicitante:\n• Nome do solicitante: [PREENCHER].\n• Contato: [PREENCHER].\n• CPF: [PREENCHER].\n• Perfil no PJe: [PREENCHER].\n• Unidade/lotação: [PREENCHER].\n• E-mail: [PREENCHER].\n• Servidor do PJES (qual comarca) ou externo/advogado: [PREENCHER].\n\nOcorrência relatada:\n• Instância: 1º Grau.\n• Funcionalidade em que ocorre: [PREENCHER].\n• Número de um processo de exemplo: [PREENCHER].\n• Mensagem de erro: [PREENCHER].\n• Momento em que o erro acontece: [PREENCHER].\n• Descrição do problema: [PREENCHER].\n• O que já foi testado (em erro de protocolo: navegador e tamanho dos anexos): [PREENCHER].",
-     "nota": ""
+     "nota": "",
+     "ref": {
+      "arquivo": "modelos-servicos.json",
+      "id": "1990"
+     }
     },
     {
      "nome": "PJe 1º Grau - Falha na Plataforma Socioeducativa (PSE)",
      "codigo": "2108",
      "texto": "O solicitante entrou em contato com a Central de Serviços para relatar uma falha na Plataforma Socioeducativa (PSE) no PJe 1º Grau.\n\nDados do solicitante:\n• Nome do solicitante: [PREENCHER].\n• Contato: [PREENCHER].\n• CPF: [PREENCHER].\n• Perfil no PJe: [PREENCHER].\n• Unidade/lotação: [PREENCHER].\n• E-mail: [PREENCHER].\n• Servidor do PJES (qual comarca) ou externo/advogado: [PREENCHER].\n\nOcorrência relatada:\n• Instância: 1º Grau.\n• Funcionalidade em que ocorre: [PREENCHER].\n• Número de um processo de exemplo: [PREENCHER].\n• Mensagem de erro: [PREENCHER].\n• Momento em que o erro acontece: [PREENCHER].\n• Descrição do problema: [PREENCHER].",
-     "nota": ""
+     "nota": "",
+     "ref": {
+      "arquivo": "modelos-servicos.json",
+      "id": "2108"
+     }
     },
     {
      "nome": "PJe 2º Grau - Falha em gabinete de desembargador",
      "codigo": "1968",
      "texto": "O solicitante entrou em contato com a Central de Serviços para relatar uma falha em gabinete de desembargador no PJe 2º Grau.\n\nDados do solicitante:\n• Nome do solicitante: [PREENCHER].\n• Contato: [PREENCHER].\n• CPF: [PREENCHER].\n• Perfil no PJe: [PREENCHER].\n• Unidade/lotação: [PREENCHER].\n• E-mail: [PREENCHER].\n• Servidor do PJES (qual comarca) ou externo/advogado: [PREENCHER].\n\nOcorrência relatada:\n• Instância: Tribunal de Justiça.\n• Tarefa em que ocorre: [PREENCHER].\n• Número de um processo de exemplo: [PREENCHER].\n• Mensagem de erro: [PREENCHER].\n• Momento em que o erro acontece: [PREENCHER].\n• Descrição do problema: [PREENCHER].",
-     "nota": ""
+     "nota": "",
+     "ref": {
+      "arquivo": "modelos-servicos.json",
+      "id": "1968"
+     }
     },
     {
      "nome": "PJe 2º Grau/Turma Recursal - Falha em secretaria ou Turma Recursal",
      "codigo": "1969",
      "texto": "O solicitante entrou em contato com a Central de Serviços para relatar uma falha em secretaria ou Turma Recursal no PJe 2º Grau/Turma Recursal.\n\nDados do solicitante:\n• Nome do solicitante: [PREENCHER].\n• Contato: [PREENCHER].\n• CPF: [PREENCHER].\n• Perfil no PJe: [PREENCHER].\n• Unidade/lotação: [PREENCHER].\n• E-mail: [PREENCHER].\n• Servidor do PJES (qual comarca) ou externo/advogado: [PREENCHER].\n\nOcorrência relatada:\n• Ambiente (2º Grau ou Turma Recursal): [CONFERIR].\n• Tarefa em que ocorre: [PREENCHER].\n• Número de um processo de exemplo: [PREENCHER].\n• Mensagem de erro: [PREENCHER].\n• Momento em que o erro acontece: [PREENCHER].\n• Descrição do problema: [PREENCHER].",
-     "nota": ""
+     "nota": "",
+     "ref": {
+      "arquivo": "modelos-servicos.json",
+      "id": "1969"
+     }
     },
     {
      "nome": "PJeCor - Falha no sistema",
      "codigo": "1769",
      "texto": "O solicitante entrou em contato com a Central de Serviços para relatar uma falha no PJeCor.\n\nDados do solicitante:\n• Nome do solicitante: [PREENCHER].\n• Contato: [PREENCHER].\n• CPF: [PREENCHER].\n• Perfil no PJe: [PREENCHER].\n• Unidade/lotação: [PREENCHER].\n• E-mail: [PREENCHER].\n• Servidor do PJES (qual comarca) ou externo/advogado: [PREENCHER].\n\nOcorrência relatada:\n• Funcionalidade em que ocorre: [PREENCHER].\n• Número de um processo de exemplo: [PREENCHER].\n• Mensagem de erro: [PREENCHER].\n• Momento em que o erro acontece: [PREENCHER].\n• Descrição do problema: [PREENCHER].\n• Instância (Turma Recursal ou Tribunal de Justiça): [PREENCHER].",
-     "nota": ""
+     "nota": "",
+     "ref": {
+      "arquivo": "modelos-servicos.json",
+      "id": "1769"
+     }
     },
     {
      "nome": "PJe 1º Grau - Falha no login",
      "codigo": "1755",
      "texto": "O solicitante entrou em contato com a Central de Serviços para relatar uma falha ao entrar no PJe 1º Grau.\n\nDados do solicitante:\n• Nome do solicitante: [PREENCHER].\n• Contato: [PREENCHER].\n• CPF: [PREENCHER].\n• Perfil no PJe: [PREENCHER].\n• Unidade/lotação: [PREENCHER].\n• E-mail: [PREENCHER].\n• Servidor do PJES (qual comarca) ou externo/advogado: [PREENCHER].\n\nOcorrência relatada:\n• Instância: 1º Grau.\n• Forma de acesso (senha ou certificado digital): [PREENCHER].\n• Mensagem de erro: [PREENCHER].\n• Momento em que o erro acontece: [PREENCHER].\n• Navegador utilizado: [PREENCHER].\n• Descrição do problema: [PREENCHER].\n• Número de um processo de exemplo: [PREENCHER].\n• Ambiente do PJe (1º Grau, Tribunal ou Turma Recursal): [PREENCHER].\n• Erro ao gerar o link de senha (se for o caso): [PREENCHER].",
-     "nota": ""
+     "nota": "",
+     "ref": {
+      "arquivo": "modelos-servicos.json",
+      "id": "1755"
+     }
     },
     {
      "nome": "PJe 1º Grau - Dúvida ou orientação",
      "codigo": "1748",
      "texto": "O solicitante entrou em contato com a Central de Serviços para obter orientação sobre o uso do PJe 1º Grau.\n\nDados do solicitante:\n• Nome do solicitante: [PREENCHER].\n• Contato: [PREENCHER].\n• Perfil no PJe: [PREENCHER].\n• Unidade/lotação: [PREENCHER].\n• CPF: [PREENCHER].\n• E-mail: [PREENCHER].\n• Servidor do PJES (qual comarca) ou externo/advogado: [PREENCHER].\n\nDúvida relatada:\n• Tarefa ou funcionalidade: [PREENCHER].\n• Dúvida do solicitante: [PREENCHER].",
-     "nota": ""
+     "nota": "",
+     "ref": {
+      "arquivo": "modelos-servicos.json",
+      "id": "1748"
+     }
     },
     {
      "nome": "PJe 2º Grau/Turma Recursal - Dúvida ou orientação",
      "codigo": "1761",
      "texto": "O solicitante entrou em contato com a Central de Serviços para obter orientação sobre o uso do PJe 2º Grau/Turma Recursal.\n\nDados do solicitante:\n• Nome do solicitante: [PREENCHER].\n• Contato: [PREENCHER].\n• Perfil no PJe: [PREENCHER].\n• Unidade/lotação: [PREENCHER].\n• CPF: [PREENCHER].\n• E-mail: [PREENCHER].\n• Servidor do PJES (qual comarca) ou externo/advogado: [PREENCHER].\n\nDúvida relatada:\n• Ambiente (2º Grau ou Turma Recursal): [CONFERIR].\n• Tarefa ou funcionalidade: [PREENCHER].\n• Dúvida do solicitante: [PREENCHER].",
-     "nota": ""
+     "nota": "",
+     "ref": {
+      "arquivo": "modelos-servicos.json",
+      "id": "1761"
+     }
     },
     {
      "nome": "PJeCor - Dúvida ou orientação",
      "codigo": "1768",
      "texto": "O solicitante entrou em contato com a Central de Serviços para obter orientação sobre o uso do PJeCor.\n\nDados do solicitante:\n• Nome do solicitante: [PREENCHER].\n• Contato: [PREENCHER].\n• Perfil no PJe: [PREENCHER].\n• Unidade/lotação: [PREENCHER].\n• CPF: [PREENCHER].\n• E-mail: [PREENCHER].\n• Servidor do PJES (qual comarca) ou externo/advogado: [PREENCHER].\n\nDúvida relatada:\n• Tarefa ou funcionalidade: [PREENCHER].\n• Dúvida do solicitante: [PREENCHER].",
-     "nota": ""
+     "nota": "",
+     "ref": {
+      "arquivo": "modelos-servicos.json",
+      "id": "1768"
+     }
     },
     {
      "nome": "PJe 1º Grau - Sugestão de melhoria",
      "codigo": "1754",
      "texto": "O solicitante entrou em contato com a Central de Serviços para registrar uma sugestão de melhoria no PJe 1º Grau.\n\nDados do solicitante:\n• Nome do solicitante: [PREENCHER].\n• Contato: [PREENCHER].\n• Perfil no PJe: [PREENCHER].\n• Unidade/lotação: [PREENCHER].\n• CPF: [PREENCHER].\n• E-mail: [PREENCHER].\n• Servidor do PJES (qual comarca) ou externo/advogado: [PREENCHER].\n\nSugestão relatada:\n• Tarefa ou funcionalidade: [PREENCHER].\n• Como funciona hoje: [PREENCHER].\n• O que o solicitante sugere: [PREENCHER].\n• Motivo: [PREENCHER].",
-     "nota": ""
+     "nota": "",
+     "ref": {
+      "arquivo": "modelos-servicos.json",
+      "id": "1754"
+     }
     },
     {
      "nome": "PJe 2º Grau/Turma Recursal - Sugestão de melhoria",
      "codigo": "1762",
      "texto": "O solicitante entrou em contato com a Central de Serviços para registrar uma sugestão de melhoria no PJe 2º Grau/Turma Recursal.\n\nDados do solicitante:\n• Nome do solicitante: [PREENCHER].\n• Contato: [PREENCHER].\n• Perfil no PJe: [PREENCHER].\n• Unidade/lotação: [PREENCHER].\n• CPF: [PREENCHER].\n• E-mail: [PREENCHER].\n• Servidor do PJES (qual comarca) ou externo/advogado: [PREENCHER].\n\nSugestão relatada:\n• Ambiente (2º Grau ou Turma Recursal): [CONFERIR].\n• Tarefa ou funcionalidade: [PREENCHER].\n• Como funciona hoje: [PREENCHER].\n• O que o solicitante sugere: [PREENCHER].\n• Motivo: [PREENCHER].",
-     "nota": ""
+     "nota": "",
+     "ref": {
+      "arquivo": "modelos-servicos.json",
+      "id": "1762"
+     }
     },
     {
      "nome": "PJe 1º Grau - Alteração de dados pessoais",
      "codigo": "1749",
      "texto": "O solicitante entrou em contato com a Central de Serviços para solicitar a alteração de dados pessoais no PJe 1º Grau.\n\nDados do solicitante:\n• Nome do solicitante: [PREENCHER].\n• Contato: [PREENCHER].\n• CPF: [PREENCHER].\n• Perfil no PJe: [PREENCHER].\n• Unidade/lotação: [PREENCHER].\n• E-mail: [PREENCHER].\n• Servidor do PJES (qual comarca) ou externo/advogado: [PREENCHER].\n\nAlteração solicitada:\n• Dado a alterar: [PREENCHER].\n• Como está hoje: [PREENCHER].\n• Como deve ficar: [PREENCHER].\n• E-mail correto (se o do cadastro do PJe estiver errado): [PREENCHER].",
-     "nota": ""
+     "nota": "",
+     "ref": {
+      "arquivo": "modelos-servicos.json",
+      "id": "1749"
+     }
     },
     {
      "nome": "PJe 2º Grau/Turma Recursal - Alteração de dados pessoais",
      "codigo": "1764",
      "texto": "O solicitante entrou em contato com a Central de Serviços para solicitar a alteração de dados pessoais no PJe 2º Grau/Turma Recursal.\n\nDados do solicitante:\n• Nome do solicitante: [PREENCHER].\n• Contato: [PREENCHER].\n• CPF: [PREENCHER].\n• Perfil no PJe: [PREENCHER].\n• Unidade/lotação: [PREENCHER].\n• E-mail: [PREENCHER].\n• Servidor do PJES (qual comarca) ou externo/advogado: [PREENCHER].\n\nAlteração solicitada:\n• Ambiente (2º Grau ou Turma Recursal): [CONFERIR].\n• Dado a alterar: [PREENCHER].\n• Como está hoje: [PREENCHER].\n• Como deve ficar: [PREENCHER].",
-     "nota": ""
+     "nota": "",
+     "ref": {
+      "arquivo": "modelos-servicos.json",
+      "id": "1764"
+     }
     },
     {
      "nome": "Magistrado - Criação de acesso ao PJe 2º Grau/Turma Recursal",
      "codigo": "1765",
      "texto": "O solicitante entrou em contato com a Central de Serviços para solicitar a criação de acesso ao PJe 2º Grau/Turma Recursal para magistrado.\n\nDados do solicitante:\n• Nome do solicitante: [PREENCHER].\n• Contato: [PREENCHER].\n\nDados do usuário para criação de acesso:\n• Nome completo do usuário: [PREENCHER].\n• CPF do usuário: [PREENCHER].\n• E-mail do usuário: [PREENCHER].\n• Ambiente (2º Grau ou Turma Recursal): [CONFERIR].\n• Unidade/lotação (vara, comarca ou setor): [PREENCHER].\n• Tipo de acesso/perfil no PJe: [PREENCHER].\n• Telefone do usuário: [PREENCHER].\n• Vínculo (servidor do pjes (qual comarca) ou externo/advogado): [PREENCHER].\n• Se o formulário foi enviado por e-mail (data, hora e e-mail de envio): [PREENCHER].",
-     "nota": ""
+     "nota": "",
+     "ref": {
+      "arquivo": "modelos-servicos.json",
+      "id": "1765"
+     }
     },
     {
      "nome": "Servidor/Estagiário - Criação de acesso ao PJe 2º Grau/Turma Recursal",
      "codigo": "1766",
      "texto": "O solicitante entrou em contato com a Central de Serviços para solicitar a criação de acesso ao PJe 2º Grau/Turma Recursal para servidor ou estagiário.\n\nDados do solicitante:\n• Nome do solicitante: [PREENCHER].\n• Contato: [PREENCHER].\n\nDados do usuário para criação de acesso:\n• Nome completo do usuário: [PREENCHER].\n• CPF do usuário: [PREENCHER].\n• E-mail do usuário: [PREENCHER].\n• Ambiente (2º Grau ou Turma Recursal): [CONFERIR].\n• Cargo/Função do usuário: [PREENCHER].\n• Unidade/lotação (vara, comarca ou setor): [PREENCHER].\n• Tipo de acesso/perfil no PJe: [PREENCHER].\n• Telefone do usuário: [PREENCHER].\n• Vínculo (servidor do pjes (qual comarca) ou externo/advogado): [PREENCHER].\n• Se o formulário foi enviado por e-mail (data, hora e e-mail de envio): [PREENCHER].",
-     "nota": ""
+     "nota": "",
+     "ref": {
+      "arquivo": "modelos-servicos.json",
+      "id": "1766"
+     }
     },
     {
      "nome": "Advogado - Criação de acesso ao PJe 2º Grau/Turma Recursal",
      "codigo": "2188",
      "texto": "O solicitante entrou em contato com a Central de Serviços para solicitar a criação de acesso ao PJe 2º Grau/Turma Recursal para advogado.\n\nDados do solicitante:\n• Nome do solicitante: [PREENCHER].\n• Contato: [PREENCHER].\n\nDados do usuário para criação de acesso:\n• Nome completo do usuário: [PREENCHER].\n• CPF do usuário: [PREENCHER].\n• E-mail do usuário: [PREENCHER].\n• Ambiente (2º Grau ou Turma Recursal): [CONFERIR].\n• Número da OAB/UF: [PREENCHER].\n• Telefone do usuário: [PREENCHER].\n• Se o formulário foi enviado por e-mail (data, hora e e-mail de envio): [PREENCHER].",
-     "nota": ""
+     "nota": "",
+     "ref": {
+      "arquivo": "modelos-servicos.json",
+      "id": "2188"
+     }
     },
     {
      "nome": "Turma Recursal - Criação de acesso ao PJe Turma Recursal",
      "codigo": "2208",
      "texto": "O solicitante entrou em contato com a Central de Serviços para solicitar a criação de acesso ao PJe Turma Recursal para usuário da Turma Recursal.\n\nDados do solicitante:\n• Nome do solicitante: [PREENCHER].\n• Contato: [PREENCHER].\n\nDados do usuário para criação de acesso:\n• Nome completo do usuário: [PREENCHER].\n• CPF do usuário: [PREENCHER].\n• E-mail do usuário: [PREENCHER].\n• Cargo/Função do usuário: [PREENCHER].\n• Unidade/lotação (vara, comarca ou setor): [PREENCHER].\n• Tipo de acesso/perfil no PJe: [PREENCHER].\n• Telefone do usuário: [PREENCHER].\n• Vínculo (servidor do pjes (qual comarca) ou externo/advogado): [PREENCHER].\n• Se o formulário foi enviado por e-mail (data, hora e e-mail de envio): [PREENCHER].",
-     "nota": ""
+     "nota": "",
+     "ref": {
+      "arquivo": "modelos-servicos.json",
+      "id": "2208"
+     }
     },
     {
      "nome": "Servidor/Estagiário - Criação de acesso ao PJeCor",
      "codigo": "1772",
      "texto": "O solicitante entrou em contato com a Central de Serviços para solicitar a criação de acesso ao PJeCor para servidor ou estagiário.\n\nDados do solicitante:\n• Nome do solicitante: [PREENCHER].\n• Contato: [PREENCHER].\n\nDados do usuário para criação de acesso:\n• Nome completo do usuário: [PREENCHER].\n• CPF do usuário: [PREENCHER].\n• E-mail do usuário: [PREENCHER].\n• Cargo/Função do usuário: [PREENCHER].\n• Unidade/lotação (vara, comarca ou setor): [PREENCHER].\n• Tipo de acesso/perfil no PJe: [PREENCHER].\n• Telefone do usuário: [PREENCHER].\n• Vínculo (servidor do pjes (qual comarca) ou externo/advogado): [PREENCHER].\n• Se o formulário foi enviado por e-mail (data, hora e e-mail de envio): [PREENCHER].",
-     "nota": ""
+     "nota": "",
+     "ref": {
+      "arquivo": "modelos-servicos.json",
+      "id": "1772"
+     }
     },
     {
      "nome": "PJe 2º Grau/Turma Recursal - Remoção de acesso",
      "codigo": "1767",
      "texto": "O solicitante entrou em contato com a Central de Serviços para solicitar a remoção de acesso ao PJe 2º Grau/Turma Recursal.\n\nDados do solicitante:\n• Nome do solicitante: [PREENCHER].\n• Contato: [PREENCHER].\n• Cargo/Função: [PREENCHER].\n• Unidade/lotação: [PREENCHER].\n• CPF: [PREENCHER].\n• E-mail: [PREENCHER].\n• Perfil no PJe: [PREENCHER].\n• Servidor do PJES (qual comarca) ou externo/advogado: [PREENCHER].\n\nAcesso a remover:\n• Ambiente (2º Grau ou Turma Recursal): [CONFERIR].\n• Nome completo do usuário: [PREENCHER].\n• CPF do usuário: [PREENCHER].\n• Unidade do usuário: [PREENCHER].\n• Perfil a remover: [PREENCHER].\n• Motivo: [PREENCHER].",
-     "nota": ""
+     "nota": "",
+     "ref": {
+      "arquivo": "modelos-servicos.json",
+      "id": "1767"
+     }
     },
     {
      "nome": "PJeCor - Remoção de acesso",
      "codigo": "1773",
      "texto": "O solicitante entrou em contato com a Central de Serviços para solicitar a remoção de acesso ao PJeCor.\n\nDados do solicitante:\n• Nome do solicitante: [PREENCHER].\n• Contato: [PREENCHER].\n• Cargo/Função: [PREENCHER].\n• Unidade/lotação: [PREENCHER].\n• CPF: [PREENCHER].\n• E-mail: [PREENCHER].\n• Perfil no PJe: [PREENCHER].\n• Servidor do PJES (qual comarca) ou externo/advogado: [PREENCHER].\n\nAcesso a remover:\n• Nome completo do usuário: [PREENCHER].\n• CPF do usuário: [PREENCHER].\n• Unidade do usuário: [PREENCHER].\n• Perfil a remover: [PREENCHER].\n• Motivo: [PREENCHER].",
-     "nota": ""
+     "nota": "",
+     "ref": {
+      "arquivo": "modelos-servicos.json",
+      "id": "1773"
+     }
     },
     {
      "nome": "PJeCor - Atualização de cadastro",
      "codigo": "1770",
      "texto": "O solicitante entrou em contato com a Central de Serviços para solicitar a alteração ou atualização de cadastro no PJeCor.\n\nDados do solicitante:\n• Nome do solicitante: [PREENCHER].\n• Contato: [PREENCHER].\n• CPF: [PREENCHER].\n• Perfil no PJe: [PREENCHER].\n• Unidade/lotação: [PREENCHER].\n• E-mail: [PREENCHER].\n• Servidor do PJES (qual comarca) ou externo/advogado: [PREENCHER].\n\nAlteração solicitada:\n• Dado a alterar: [PREENCHER].\n• Como está hoje: [PREENCHER].\n• Como deve ficar: [PREENCHER].",
-     "nota": ""
+     "nota": "",
+     "ref": {
+      "arquivo": "modelos-servicos.json",
+      "id": "1770"
+     }
     },
     {
      "nome": "PJe - Demanda de desenvolvimento",
      "codigo": "1774",
      "texto": "O solicitante entrou em contato com a Central de Serviços para registrar uma demanda de desenvolvimento do PJe.\n\nDados do solicitante:\n• Nome do solicitante: [PREENCHER].\n• Contato: [PREENCHER].\n• Perfil no PJe: [PREENCHER].\n• Unidade/lotação: [PREENCHER].\n• CPF: [PREENCHER].\n• E-mail: [PREENCHER].\n• Servidor do PJES (qual comarca) ou externo/advogado: [PREENCHER].\n\nDemanda relatada:\n• O que é necessário: [PREENCHER].\n• Motivo: [PREENCHER].",
-     "nota": ""
+     "nota": "",
+     "ref": {
+      "arquivo": "modelos-servicos.json",
+      "id": "1774"
+     }
     },
     {
      "nome": "Windows - Problema no computador",
      "codigo": "1646",
      "texto": "O solicitante entrou em contato com a Central de Serviços para relatar um problema no Windows.\n\nDados do solicitante:\n• Nome do solicitante: [PREENCHER].\n• Contato: [PREENCHER].\n• Unidade/lotação: [PREENCHER].\n\nOcorrência relatada:\n• O que acontece: [PREENCHER].\n• Mensagem de erro: [PREENCHER].\n• Quando começou: [PREENCHER].\n• Afeta só este usuário ou outros também: [PREENCHER].\n\nIdentificação do equipamento:\n• Patrimônio: [PREENCHER].\n• IP do equipamento: [PREENCHER].\n\nDisponibilidade para atendimento:\n• Horário disponível para atendimento: [PREENCHER].",
-     "nota": ""
+     "nota": "",
+     "ref": {
+      "arquivo": "modelos-servicos.json",
+      "id": "1646"
+     }
     },
     {
      "nome": "Contas e acessos - Problema de login",
      "codigo": "1834",
      "texto": "O solicitante entrou em contato com a Central de Serviços para relatar um problema de login.\n\nDados do solicitante:\n• Nome do solicitante: [PREENCHER].\n• Contato: [PREENCHER].\n• CPF: [PREENCHER].\n• Unidade/lotação: [PREENCHER].\n\nOcorrência relatada:\n• Onde tenta entrar (Windows, intranet, sistema ou outro): [PREENCHER].\n• Login utilizado: [PREENCHER].\n• Mensagem de erro: [PREENCHER].\n• Quando começou: [PREENCHER].",
-     "nota": ""
+     "nota": "",
+     "ref": {
+      "arquivo": "modelos-servicos.json",
+      "id": "1834"
+     }
     },
     {
      "nome": "Programas - Instalação de programa",
      "codigo": "1637",
      "texto": "O solicitante entrou em contato com a Central de Serviços para solicitar a instalação de um programa.\n\nDados do solicitante:\n• Nome do solicitante: [PREENCHER].\n• Contato: [PREENCHER].\n• Unidade/lotação: [PREENCHER].\n\nPrograma solicitado:\n• Nome do programa: [PREENCHER].\n• Versão (se souber): [PREENCHER].\n• Finalidade de uso: [PREENCHER].\n• Se possui licença: [PREENCHER].\n• Contrato de compra, com nome e telefone do responsável (se houver): [PREENCHER].\n• Mídia ou site de instalação: [PREENCHER].\n• Setores e quantidade de usuários por setor: [PREENCHER].\n• Justificativa: [PREENCHER].\n• Se for software livre, link que comprove o uso gratuito em empresa: [PREENCHER].\n\nIdentificação do equipamento:\n• Patrimônio: [PREENCHER].\n• IP do equipamento: [PREENCHER].\n\nDisponibilidade para atendimento:\n• Horário disponível para atendimento: [PREENCHER].",
-     "nota": ""
+     "nota": "",
+     "ref": {
+      "arquivo": "modelos-servicos.json",
+      "id": "1637"
+     }
     },
     {
      "nome": "Rede - Problema de acesso à internet",
      "codigo": "1625",
      "texto": "O solicitante entrou em contato com a Central de Serviços para solicitar suporte para acesso à internet.\n\nDados do solicitante:\n• Nome do solicitante: [PREENCHER].\n• Contato: [PREENCHER].\n• Unidade/lotação: [PREENCHER].\n\nOcorrência relatada:\n• Site ou sistema que não abre: [PREENCHER].\n• Outros sites funcionam: [PREENCHER].\n• Mensagem de erro: [PREENCHER].\n• Dia e hora em que ocorreu: [PREENCHER].\n• Afeta só este usuário ou outros também: [PREENCHER].\n• Endereço (URL) do site ou sistema: [PREENCHER].\n\nIdentificação do equipamento:\n• Patrimônio: [PREENCHER].\n• IP do equipamento: [PREENCHER].\n\nDisponibilidade para atendimento:\n• Horário disponível para atendimento: [PREENCHER].",
-     "nota": ""
+     "nota": "",
+     "ref": {
+      "arquivo": "modelos-servicos.json",
+      "id": "1625"
+     }
     },
     {
      "nome": "Rede - Acesso à rede",
      "codigo": "1623",
      "texto": "O solicitante entrou em contato com a Central de Serviços para solicitar acesso à rede.\n\nDados do solicitante:\n• Nome do solicitante: [PREENCHER].\n• Contato: [PREENCHER].\n• Unidade/lotação: [PREENCHER].\n\nDados do usuário para criação de acesso:\n• Nome completo do usuário: [PREENCHER].\n• CPF do usuário: [PREENCHER].\n• Unidade do usuário: [PREENCHER].\n\nAcesso solicitado:\n• Criar, alterar ou corrigir acesso: [CONFERIR].\n• Login de rede (se já existir): [PREENCHER].\n• Motivo: [PREENCHER].\n• Mensagem de erro (se houver): [PREENCHER].\n• Acessos necessários: [PREENCHER].",
-     "nota": ""
+     "nota": "",
+     "ref": {
+      "arquivo": "modelos-servicos.json",
+      "id": "1623"
+     }
     },
     {
      "nome": "Google - Acesso",
      "codigo": "1619",
      "texto": "O solicitante entrou em contato com a Central de Serviços para solicitar suporte de acesso ao Google.\n\nDados do solicitante:\n• Nome do solicitante: [PREENCHER].\n• Contato: [PREENCHER].\n• Unidade/lotação: [PREENCHER].\n\nOcorrência relatada:\n• Conta Google afetada: [PREENCHER].\n• Serviço Google (Drive, Agenda, Meet ou outro): [PREENCHER].\n• O que precisa acessar: [PREENCHER].\n• Mensagem de erro (se houver): [PREENCHER].",
-     "nota": ""
+     "nota": "",
+     "ref": {
+      "arquivo": "modelos-servicos.json",
+      "id": "1619"
+     }
     },
     {
      "nome": "E-mail Google - Erro",
      "codigo": "1621",
      "texto": "O solicitante entrou em contato com a Central de Serviços para relatar um erro no e-mail Google.\n\nDados do solicitante:\n• Nome do solicitante: [PREENCHER].\n• Contato: [PREENCHER].\n• Unidade/lotação: [PREENCHER].\n\nOcorrência relatada:\n• Conta de e-mail afetada: [PREENCHER].\n• O que tentava fazer: [PREENCHER].\n• Mensagem de erro: [PREENCHER].\n• Quando começou: [PREENCHER].\n• Acontece no navegador ou no celular: [PREENCHER].",
-     "nota": ""
+     "nota": "",
+     "ref": {
+      "arquivo": "modelos-servicos.json",
+      "id": "1621"
+     }
     },
     {
      "nome": "E-mail Google - Acesso",
      "codigo": "2028",
      "texto": "O solicitante entrou em contato com a Central de Serviços para solicitar acesso ao e-mail Google.\n\nDados do solicitante:\n• Nome do solicitante: [PREENCHER].\n• Contato: [PREENCHER].\n• Unidade/lotação: [PREENCHER].\n\nDados do usuário para criação de acesso:\n• Nome completo do usuário: [PREENCHER].\n• CPF do usuário: [PREENCHER].\n• Unidade do usuário: [PREENCHER].\n\nAcesso solicitado:\n• Conta de e-mail: [PREENCHER].\n• E-mail pessoal, delegado ou do setor: [CONFERIR].\n• O que precisa: [PREENCHER].",
-     "nota": ""
+     "nota": "",
+     "ref": {
+      "arquivo": "modelos-servicos.json",
+      "id": "2028"
+     }
     },
     {
      "nome": "Contas e acessos - Revisão de acessos",
      "codigo": "1839",
      "texto": "O solicitante entrou em contato com a Central de Serviços para solicitar a revisão de acessos.\n\nDados do solicitante:\n• Nome do solicitante: [PREENCHER].\n• Contato: [PREENCHER].\n• Unidade/lotação: [PREENCHER].\n\nDados do usuário para criação de acesso:\n• Nome completo do usuário: [PREENCHER].\n• CPF ou login do usuário: [PREENCHER].\n• Unidade do usuário: [PREENCHER].\n\nRevisão solicitada:\n• Sistema ou acesso a revisar: [PREENCHER].\n• Situação atual: [PREENCHER].\n• Como deve ficar: [PREENCHER].",
-     "nota": ""
+     "nota": "",
+     "ref": {
+      "arquivo": "modelos-servicos.json",
+      "id": "1839"
+     }
     },
     {
      "nome": "Certificado digital - Erro",
      "codigo": "1614",
      "texto": "O solicitante entrou em contato com a Central de Serviços para relatar um erro no certificado digital.\n\nDados do solicitante:\n• Nome do solicitante: [PREENCHER].\n• Contato: [PREENCHER].\n• Unidade/lotação: [PREENCHER].\n\nOcorrência relatada:\n• Modelo ou cor do token: [PREENCHER].\n• Sistema em que usa o certificado: [PREENCHER].\n• Mensagem de erro: [PREENCHER].\n• Validade do certificado: [PREENCHER].\n• Descrição do problema: [PREENCHER].\n• Credencial bloqueada ou esquecida (PIN ou PUK): [PREENCHER].\n\nIdentificação do equipamento:\n• Patrimônio: [PREENCHER].\n• IP do equipamento: [PREENCHER].\n\nDisponibilidade para atendimento:\n• Horário disponível para atendimento: [PREENCHER].",
-     "nota": ""
+     "nota": "",
+     "ref": {
+      "arquivo": "modelos-servicos.json",
+      "id": "1614"
+     }
     },
     {
      "nome": "Malote Digital - Erro",
      "codigo": "1461",
      "texto": "O solicitante entrou em contato com a Central de Serviços para relatar um erro no Malote Digital.\n\nDados do solicitante:\n• Nome do solicitante: [PREENCHER].\n• Contato: [PREENCHER].\n• Unidade/lotação: [PREENCHER].\n\nOcorrência relatada:\n• O que tentava fazer (enviar, receber, abrir ou entrar): [PREENCHER].\n• Tribunal ou unidade de destino: [PREENCHER].\n• Mensagem de erro: [PREENCHER].\n• Navegador utilizado: [PREENCHER].\n• Descrição do problema: [PREENCHER].\n• Versão do Malote Digital do TJES: [PREENCHER].\n• Versão do Malote Digital do destinatário: [PREENCHER].\n• Extensão do arquivo baixado, se não abre (.jsf ou .pdf): [PREENCHER].",
-     "nota": ""
+     "nota": "",
+     "ref": {
+      "arquivo": "modelos-servicos.json",
+      "id": "1461"
+     }
     },
     {
      "nome": "Impressora - Instalação",
      "codigo": "1633",
      "texto": "O solicitante entrou em contato com a Central de Serviços para solicitar a instalação de impressora.\n\nDados do solicitante:\n• Nome do solicitante: [PREENCHER].\n• Contato: [PREENCHER].\n• Unidade/lotação: [PREENCHER].\n\nImpressora a instalar:\n• Modelo: [PREENCHER].\n• Patrimônio da impressora: [PREENCHER].\n• IP da impressora (se houver): [PREENCHER].\n• Ligada por rede ou USB: [CONFERIR].\n• Endereço completo: [PREENCHER].\n• Andar: [PREENCHER].\n• Sala: [PREENCHER].\n• Tipo de impressora (comum, térmica, protocoladora ou etiquetadora): [PREENCHER].\n• Computador ligado à impressora por USB: [PREENCHER].\n\nIdentificação do equipamento:\n• Patrimônio: [PREENCHER].\n• IP do equipamento: [PREENCHER].\n\nDisponibilidade para atendimento:\n• Horário disponível para atendimento: [PREENCHER].",
-     "nota": ""
+     "nota": "",
+     "ref": {
+      "arquivo": "modelos-servicos.json",
+      "id": "1633"
+     }
     },
     {
      "nome": "Depósito Judicial Banestes - Erro",
      "codigo": "1584",
      "texto": "O solicitante entrou em contato com a Central de Serviços para relatar um erro no sistema de Depósito Judicial do Banestes.\n\nDados do solicitante:\n• Nome do solicitante: [PREENCHER].\n• Contato: [PREENCHER].\n• Unidade/lotação: [PREENCHER].\n\nOcorrência relatada:\n• Número da conta: [PREENCHER].\n• Número do alvará: [PREENCHER].\n• Depositante: [PREENCHER].\n• Favorecido: [PREENCHER].\n• Mensagem de erro: [PREENCHER].\n• Descrição do problema: [PREENCHER].",
-     "nota": ""
+     "nota": "",
+     "ref": {
+      "arquivo": "modelos-servicos.json",
+      "id": "1584"
+     }
     },
     {
      "nome": "BNMP/SEEU/SAREF - Erro",
      "codigo": "1490",
      "texto": "O solicitante entrou em contato com a Central de Serviços para relatar um erro em sistema conveniado.\n\nDados do solicitante:\n• Nome do solicitante: [PREENCHER].\n• Contato: [PREENCHER].\n• Unidade/lotação: [PREENCHER].\n\nOcorrência relatada:\n• Sistema (BNMP, SEEU ou SAREF): [CONFERIR].\n• O que tentava fazer: [PREENCHER].\n• Número de um processo de exemplo (se houver): [PREENCHER].\n• Mensagem de erro: [PREENCHER].\n• Quando começou: [PREENCHER].\n• Descrição do problema: [PREENCHER].",
-     "nota": ""
+     "nota": "",
+     "ref": {
+      "arquivo": "modelos-servicos.json",
+      "id": "1490"
+     }
     },
     {
      "nome": "Office - Problema",
      "codigo": "1644",
      "texto": "O solicitante entrou em contato com a Central de Serviços para relatar um problema em programa do Office.\n\nDados do solicitante:\n• Nome do solicitante: [PREENCHER].\n• Contato: [PREENCHER].\n• Unidade/lotação: [PREENCHER].\n\nOcorrência relatada:\n• Programa (Word, Excel ou outro): [PREENCHER].\n• O que acontece: [PREENCHER].\n• Mensagem de erro: [PREENCHER].\n• Acontece em todos os arquivos ou só em um: [PREENCHER].\n\nIdentificação do equipamento:\n• Patrimônio: [PREENCHER].\n• IP do equipamento: [PREENCHER].\n\nDisponibilidade para atendimento:\n• Horário disponível para atendimento: [PREENCHER].",
-     "nota": ""
+     "nota": "",
+     "ref": {
+      "arquivo": "modelos-servicos.json",
+      "id": "1644"
+     }
     },
     {
      "nome": "Malote Digital - Acesso",
      "codigo": "1460",
      "texto": "O solicitante entrou em contato com a Central de Serviços para solicitar acesso ao Malote Digital.\n\nDados do solicitante:\n• Nome do solicitante: [PREENCHER].\n• Contato: [PREENCHER].\n• Unidade/lotação: [PREENCHER].\n\nDados do usuário:\n• Nome completo do usuário: [PREENCHER].\n• CPF do usuário: [PREENCHER].\n• E-mail institucional ou setorial: [PREENCHER].\n• Login IDM (ou CPF, se usuário externo): [PREENCHER].\n• Unidade Organizacional (UO): [PREENCHER].\n• Função/perfil de atuação: [PREENCHER].\n• Tipo de vínculo (TJES ou serventia extrajudicial): [PREENCHER].\n\nSolicitação:\n• O que precisa (cadastro, senha ou alteração de dados): [PREENCHER].\n• Dados a alterar e motivo (se for alteração): [PREENCHER].\n• Tem acesso ao e-mail cadastrado: [PREENCHER].\n• Mensagem de erro (se houver): [PREENCHER].",
-     "nota": ""
+     "nota": "",
+     "ref": {
+      "arquivo": "modelos-servicos.json",
+      "id": "1460"
+     }
     },
     {
      "nome": "Contas e acessos - Criação de usuário",
      "codigo": "1830",
      "texto": "O solicitante entrou em contato com a Central de Serviços para solicitar a criação de usuário.\n\nDados do solicitante:\n• Nome do solicitante: [PREENCHER].\n• Contato: [PREENCHER].\n• Unidade/lotação: [PREENCHER].\n\nDados do usuário:\n• Nome completo do usuário: [PREENCHER].\n• CPF ou login do usuário: [PREENCHER].\n• Setor do usuário: [PREENCHER].\n• Acessos necessários: [PREENCHER].\n\nSolicitação:\n• Se for residente jurídico: localização, número do ato de designação e data de fim do contrato: [PREENCHER].",
-     "nota": ""
+     "nota": "",
+     "ref": {
+      "arquivo": "modelos-servicos.json",
+      "id": "1830"
+     }
     },
     {
      "nome": "Backup - Recuperação de arquivo",
      "codigo": "1693",
      "texto": "O solicitante entrou em contato com a Central de Serviços para solicitar a recuperação de arquivo ou pasta.\n\nDados do solicitante:\n• Nome do solicitante: [PREENCHER].\n• Contato: [PREENCHER].\n• Unidade/lotação: [PREENCHER].\n\nSolicitação:\n• Caminho do arquivo ou pasta: [PREENCHER].\n• Data provável em que foi apagado: [PREENCHER].\n• Data ou período do arquivo a restaurar: [PREENCHER].\n• Local na rede para restaurar: [PREENCHER].",
-     "nota": ""
+     "nota": "",
+     "ref": {
+      "arquivo": "modelos-servicos.json",
+      "id": "1693"
+     }
     },
     {
      "nome": "Rede - Localidade sem internet",
      "codigo": "1634",
      "texto": "O solicitante entrou em contato com a Central de Serviços para relatar uma localidade sem acesso à internet.\n\nDados do solicitante:\n• Nome do solicitante: [PREENCHER].\n• Contato: [PREENCHER].\n• Unidade/lotação: [PREENCHER].\n\nOcorrência relatada:\n• Nome do servidor contatado na comarca: [PREENCHER].\n• Telefone da comarca: [PREENCHER].\n• Informações do circuito: [PREENCHER].\n• Dia e hora em que começou: [PREENCHER].",
-     "nota": ""
+     "nota": "",
+     "ref": {
+      "arquivo": "modelos-servicos.json",
+      "id": "1634"
+     }
     },
     {
      "nome": "Firewall - Liberação de site ou aplicação",
      "codigo": "1696",
      "texto": "O solicitante entrou em contato com a Central de Serviços para solicitar a liberação de site ou aplicação.\n\nDados do solicitante:\n• Nome do solicitante: [PREENCHER].\n• Contato: [PREENCHER].\n• Unidade/lotação: [PREENCHER].\n\nSolicitação:\n• Justificativa para o acesso: [PREENCHER].\n• IP de origem: [PREENCHER].\n• IP de destino ou URL: [PREENCHER].\n• Portas de destino: [PREENCHER].\n• Duração (temporário, com início e fim, ou permanente): [PREENCHER].",
-     "nota": ""
+     "nota": "",
+     "ref": {
+      "arquivo": "modelos-servicos.json",
+      "id": "1696"
+     }
     },
     {
      "nome": "VPN - Acesso remoto",
      "codigo": "1630",
      "texto": "O solicitante entrou em contato com a Central de Serviços para solicitar suporte ao acesso remoto por VPN.\n\nDados do solicitante:\n• Nome do solicitante: [PREENCHER].\n• Contato: [PREENCHER].\n• Unidade/lotação: [PREENCHER].\n\nOcorrência relatada:\n• Usuário ou conta de rede afetada: [PREENCHER].\n• IP da estação de destino no TJES: [PREENCHER].\n• Unidade e localização da estação: [PREENCHER].\n• Mensagem de erro: [PREENCHER].\n• Momento do erro (na VPN ou na conexão remota): [PREENCHER].",
-     "nota": ""
+     "nota": "",
+     "ref": {
+      "arquivo": "modelos-servicos.json",
+      "id": "1630"
+     }
     },
     {
      "nome": "Acesso remoto - Problema",
      "codigo": "1632",
      "texto": "O solicitante entrou em contato com a Central de Serviços para relatar um problema de acesso remoto.\n\nDados do solicitante:\n• Nome do solicitante: [PREENCHER].\n• Contato: [PREENCHER].\n• Unidade/lotação: [PREENCHER].\n\nOcorrência relatada:\n• Usuário ou conta de rede afetada: [PREENCHER].\n• IP da estação de destino no TJES: [PREENCHER].\n• Unidade e localização da estação: [PREENCHER].\n• Mensagem de erro: [PREENCHER].\n• Momento do erro (na VPN ou na conexão remota): [PREENCHER].",
-     "nota": ""
+     "nota": "",
+     "ref": {
+      "arquivo": "modelos-servicos.json",
+      "id": "1632"
+     }
     },
     {
      "nome": "Certificado digital - Token",
      "codigo": "1616",
      "texto": "O solicitante entrou em contato com a Central de Serviços para solicitar o fornecimento de token.\n\nDados do solicitante:\n• Nome do solicitante: [PREENCHER].\n• Contato: [PREENCHER].\n• Unidade/lotação: [PREENCHER].\n\nSolicitação:\n• CPF do solicitante: [PREENCHER].\n• Existe pedido de certificado em aberto: [PREENCHER].\n• Já possui token: [PREENCHER].\n• Situação do token anterior (em uso, extraviado, roubado ou não possui): [PREENCHER].",
-     "nota": ""
+     "nota": "",
+     "ref": {
+      "arquivo": "modelos-servicos.json",
+      "id": "1616"
+     }
     },
     {
      "nome": "SISBAJUD - Acesso ou senha",
      "codigo": "1550",
      "texto": "O solicitante entrou em contato com a Central de Serviços para solicitar suporte de acesso ao SISBAJUD.\n\nDados do solicitante:\n• Nome do solicitante: [PREENCHER].\n• Contato: [PREENCHER].\n• Unidade/lotação: [PREENCHER].\n\nDados do usuário:\n• Nome completo do requerente: [PREENCHER].\n• CPF: [PREENCHER].\n• E-mail institucional: [PREENCHER].\n• Vínculo (magistrado ou assessor): [PREENCHER].\n• Falha cadastral que impede receber o link (se houver): [PREENCHER].",
-     "nota": ""
+     "nota": "",
+     "ref": {
+      "arquivo": "modelos-servicos.json",
+      "id": "1550"
+     }
     },
     {
      "nome": "E-Jud - Acesso",
      "codigo": "1553",
      "texto": "O solicitante entrou em contato com a Central de Serviços para solicitar acesso ao E-Jud.\n\nDados do solicitante:\n• Nome do solicitante: [PREENCHER].\n• Contato: [PREENCHER].\n• Unidade/lotação: [PREENCHER].\n\nDados do usuário:\n• Nome ou conta do usuário: [PREENCHER].\n• Unidade/lotação do usuário: [PREENCHER].\n• Responsável pela solicitação e função (chefia ou magistrado): [PREENCHER].\n• Permissão ou acesso requerido: [PREENCHER].",
-     "nota": ""
+     "nota": "",
+     "ref": {
+      "arquivo": "modelos-servicos.json",
+      "id": "1553"
+     }
     },
     {
      "nome": "Projudi - Acesso",
      "codigo": "1577",
      "texto": "O solicitante entrou em contato com a Central de Serviços para solicitar acesso ao Projudi.\n\nDados do solicitante:\n• Nome do solicitante: [PREENCHER].\n• Contato: [PREENCHER].\n• Unidade/lotação: [PREENCHER].\n\nDados do usuário:\n• Nome completo do usuário: [PREENCHER].\n• RG: [PREENCHER].\n• CPF do usuário: [PREENCHER].\n• Data de nascimento: [PREENCHER].\n• Matrícula (se houver): [PREENCHER].\n• Endereço e número: [PREENCHER].\n• Cidade/Estado: [PREENCHER].\n• E-mail do usuário: [PREENCHER].\n• Login: [PREENCHER].\n• Comarca e setor onde o usuário trabalha: [PREENCHER].\n• Categoria (servidor, estagiário, magistrado, advogado ou parte): [PREENCHER].\n• Se for magistrado: titular, substituto ou cooperador, e dados das audiências: [PREENCHER].",
-     "nota": ""
+     "nota": "",
+     "ref": {
+      "arquivo": "modelos-servicos.json",
+      "id": "1577"
+     }
     },
     {
      "nome": "Selo Digital - Acesso",
      "codigo": "1493",
      "texto": "O solicitante entrou em contato com a Central de Serviços para solicitar acesso ao Selo Digital.\n\nDados do solicitante:\n• Nome do solicitante: [PREENCHER].\n• Contato: [PREENCHER].\n• Unidade/lotação: [PREENCHER].\n\nSolicitação:\n• Número do ato ou portaria de designação: [PREENCHER].\n• E-mail corporativo da serventia: [PREENCHER].\n• Já acessa o sistema de selo: [PREENCHER].\n• A serventia tem acesso ao Malote Digital: [PREENCHER].",
-     "nota": ""
+     "nota": "",
+     "ref": {
+      "arquivo": "modelos-servicos.json",
+      "id": "1493"
+     }
     },
     {
      "nome": "Extrajudicial - Senha de e-mail da serventia",
      "codigo": "1536",
      "texto": "O solicitante entrou em contato com a Central de Serviços para solicitar a alteração de senha do e-mail da serventia.\n\nDados do solicitante:\n• Nome do solicitante: [PREENCHER].\n• Contato: [PREENCHER].\n• Unidade/lotação: [PREENCHER].\n\nSolicitação:\n• E-mail da serventia: [PREENCHER].\n• Tem acesso ao Malote Digital: [PREENCHER].",
-     "nota": ""
+     "nota": "",
+     "ref": {
+      "arquivo": "modelos-servicos.json",
+      "id": "1536"
+     }
     }
    ]
   },
@@ -504,37 +832,61 @@
      "nome": "Redefinição de senha no IDM realizada",
      "codigo": "SATE0013",
      "texto": "Foi realizado o procedimento de redefinição de senha por meio do IDM, conforme a Base de Conhecimento SATE0013, com encaminhamento da senha provisória pelo fluxo previsto e confirmação do resultado no atendimento.",
-     "nota": ""
+     "nota": "",
+     "ref": {
+      "arquivo": "finalizacoes-padrao.json",
+      "id": "idmsenha-realizada"
+     }
     },
     {
      "nome": "Certificado configurado e acesso/assinatura normalizado",
      "codigo": "SPJE0108",
      "texto": "Foram realizados os ajustes de configuração do certificado digital no PJeOffice, conforme a Base de Conhecimento SPJE0108, sendo confirmada a normalização do acesso ou da assinatura digital no PJe.",
-     "nota": ""
+     "nota": "",
+     "ref": {
+      "arquivo": "finalizacoes-padrao.json",
+      "id": "pje-certificado-configurado"
+     }
     },
     {
      "nome": "Token configurado e acesso confirmado",
      "codigo": "SPJE0115",
      "texto": "Foi realizada a configuração do certificado digital associado ao token no PJeOffice, conforme a Base de Conhecimento SPJE0115, com funcionamento confirmado após a tratativa.",
-     "nota": ""
+     "nota": "",
+     "ref": {
+      "arquivo": "finalizacoes-padrao.json",
+      "id": "pje-token-configurado"
+     }
     },
     {
      "nome": "Falha de autenticação tratada e acesso confirmado",
      "codigo": "SATE0747",
      "texto": "Foram realizados os procedimentos de verificação e correção da falha de autenticação no PJe, conforme a Base de Conhecimento SATE0747, com acesso normalizado e confirmado no atendimento.",
-     "nota": ""
+     "nota": "",
+     "ref": {
+      "arquivo": "finalizacoes-padrao.json",
+      "id": "pje-autenticacao-regularizada"
+     }
     },
     {
      "nome": "Encerramento por ausência de contato",
      "codigo": "SATE0375",
      "texto": "Após tentativas de contato sem retorno do solicitante dentro do prazo estabelecido, o chamado foi encerrado por ausência de contato, conforme a Base de Conhecimento SATE0375.",
-     "nota": "Em validação"
+     "nota": "Em validação",
+     "ref": {
+      "arquivo": "finalizacoes-padrao.json",
+      "id": "sem-retorno"
+     }
     },
     {
      "nome": "Procedimento encaminhado por e-mail",
      "codigo": "SATE0903",
      "texto": "Foi encaminhado ao solicitante o procedimento de correção da indisponibilidade do PJeOffice, com as orientações necessárias para sua execução, conforme a Base de Conhecimento SATE0903.",
-     "nota": "Em validação"
+     "nota": "Em validação",
+     "ref": {
+      "arquivo": "finalizacoes-padrao.json",
+      "id": "pjeoffice-envio"
+     }
     }
    ]
   },
@@ -545,31 +897,51 @@
      "nome": "Pendência — 1ª tentativa",
      "codigo": "SATE0375",
      "texto": "<nome do usuário> Boa tarde,\n\nFoi realizado tentativa de contato no telefone <número>, <esclarecer o motivo da pendência>, <número do chamado>.\n\nPara dar continuidade às atividades nos informe aqui, ou entre em contato com o Service Desk STI (27 3334-2201), para darmos continuidade ao atendimento.\n\nCaso essa ação não seja tomada nos próximos 03 dias úteis, o seu chamado será encerrado automaticamente.",
-     "nota": ""
+     "nota": "",
+     "ref": {
+      "arquivo": "procedimento-sate0375.json",
+      "id": "day1"
+     }
     },
     {
      "nome": "Pendência — 2ª tentativa",
      "codigo": "SATE0375",
      "texto": "<nome do usuário> Boa tarde,\n\nFoi realizado tentativa de contato no telefone <número>, <esclarecer o motivo da pendência>, <número do chamado>.\n\nPara dar continuidade às atividades nos informe aqui, ou entre em contato com o Service Desk STI (27 3334-2201), para darmos continuidade ao atendimento.\n\nCaso essa ação não seja tomada nos próximos 02 dias úteis, o seu chamado será encerrado automaticamente.",
-     "nota": ""
+     "nota": "",
+     "ref": {
+      "arquivo": "procedimento-sate0375.json",
+      "id": "day2"
+     }
     },
     {
      "nome": "Pendência — 3ª tentativa",
      "codigo": "SATE0375",
      "texto": "<nome do usuário> Boa tarde,\n\nFoi realizado tentativa de contato no telefone <número>, <esclarecer o motivo da pendência>, <número do chamado>.\n\nPara dar continuidade às atividades nos informe aqui, ou entre em contato com o Service Desk STI (27 3334-2201), para darmos continuidade ao atendimento.\n\nCaso essa ação não seja tomada no próximo dia útil, o seu chamado será encerrado automaticamente.",
-     "nota": ""
+     "nota": "",
+     "ref": {
+      "arquivo": "procedimento-sate0375.json",
+      "id": "day3"
+     }
     },
     {
      "nome": "Pendência — Encerramento sem retorno",
      "codigo": "SATE0375",
      "texto": "<nome do usuário> Boa tarde,\n\nInformamos que o chamado <número do chamado> foi encerrado por falta de retorno.\n\nCaso ainda seja necessário(a) o <motivo da solicitação do usuário>, favor proceder com a abertura de um novo chamado pela Central de Serviços ou entre em contato com o Service Desk STI (3334-2201).",
-     "nota": ""
+     "nota": "",
+     "ref": {
+      "arquivo": "procedimento-sate0375.json",
+      "id": "day4"
+     }
     },
     {
      "nome": "Pendência — Usuário VIP ou magistrado",
      "codigo": "SATE0375",
      "texto": "<nome do usuário> Boa tarde,\n\nFoi realizado tentativa de contato no telefone <número>, <esclarecer o motivo da pendência>, <número do chamado>.\n\nPara dar continuidade às atividades nos informe aqui, ou entre em contato com o Service Desk STI (27 3334-2201), para darmos continuidade ao atendimento.",
-     "nota": ""
+     "nota": "",
+     "ref": {
+      "arquivo": "procedimento-sate0375.json",
+      "id": "vip"
+     }
     }
    ]
   }
