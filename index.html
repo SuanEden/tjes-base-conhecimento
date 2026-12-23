@@ -338,6 +338,21 @@ html[data-theme=dark][data-accent=green]{--accent:#34d399;--accent-soft:#12382f;
 .organized .checklist{margin:0;padding:0;list-style:none}.organized .checklist li{display:flex;gap:9px;margin-bottom:6px}
 .organized .checklist li:before{content:"";flex:none;width:13px;height:13px;margin-top:4px;border:1.5px solid var(--muted-2);border-radius:3px}
 .organized .none{margin:0;color:var(--muted-2);font-size:13px}
+/* abas e textos da extensão */
+.tabs{display:flex;gap:6px;margin-right:auto}.heading>div:first-child{margin-right:0!important}
+.tabs a{padding:8px 12px;border-radius:9px;color:var(--muted);font-size:13px;font-weight:700;text-decoration:none}
+.tabs a[aria-current=true]{background:var(--action,#1f5d8f);color:#fff}
+body.view-textos .workspace,body.view-textos .dash-search,body.view-textos .console-meta,body.view-textos #csvList{display:none!important}
+.ext-view{display:flex;flex-direction:column;gap:10px}.ext-view[hidden]{display:none}
+.ext-view input{padding:11px 14px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);font:inherit;font-size:14px}
+.text-groups{display:flex;gap:8px;flex-wrap:wrap}
+.text-groups button[aria-pressed=true],html[data-theme=dark] .text-groups button[aria-pressed=true]{background:var(--action,#1f5d8f)!important;color:#fff!important}
+.text-note{margin:0;color:var(--muted-2);font-size:12px}
+.text-item{margin-bottom:8px;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink)}
+.text-item summary{cursor:pointer;font-weight:700;font-size:14px}.text-item summary small{margin-left:8px;color:var(--muted-2);font-weight:400}
+.text-item button{margin-top:10px}
+.text-item pre{margin:10px 0 0;padding:12px;border:1px solid var(--line);border-radius:8px;background:var(--surface-2);color:var(--ink);font:inherit;font-size:13.5px;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere}
+@media(min-width:900px){.ext-view{flex:1;min-height:0}.text-list{flex:1;min-height:0;overflow-y:auto}}
 /* a base ocupa a tela inteira; a administração só aparece quando pedida */
 @media(min-width:900px){
  #ajuda,#admin,.editor-panel .panelhead{display:none!important}
@@ -373,6 +388,7 @@ html[data-theme=dark][data-accent=green]{--accent:#34d399;--accent-soft:#12382f;
  <main id="conhecimentos">
   <div class="console-sticky"><div class="console-brand"><span class="console-brand-mark" aria-hidden="true">TJ</span> Central de serviços · TJES</div><div class="heading">
    <div><p class="eyebrow">Biblioteca institucional · TJES</p><h1>Base de Conhecimento</h1><p class="subtitle">Digite o que o solicitante relatou. Encontre o problema e consulte o guia completo de atendimento.</p></div>
+   <nav class="tabs" id="tabs" aria-label="Seções"><a href="#conhecimentos">📚 Conhecimentos</a><a href="#textos">🧩 Textos da extensão</a></nav>
    <div class="tools"><button class="tool" id="csvList" type="button">⇩ Exportar lista</button><button class="tool" id="look" type="button" aria-expanded="false" aria-controls="lookMenu">🎨 Aparência</button>
     <div class="menu" id="lookMenu" hidden><p>Tema</p><div role="group" aria-label="Tema"><button type="button" data-mode="claro">Claro</button><button type="button" data-mode="escuro">Escuro</button><button type="button" data-mode="sistema">Do sistema</button></div><p>Cor de destaque</p><div role="group" aria-label="Cor de destaque"><button type="button" data-cor="blue"><i style="background:#3b82f6"></i>Azul</button><button type="button" data-cor="green"><i style="background:#10b981"></i>Verde</button><button type="button" data-cor="violet"><i style="background:#8b5cf6"></i>Violeta</button><button type="button" data-cor="amber"><i style="background:#f59e0b"></i>Âmbar</button></div></div></div>
    <div class="buttons"><button class="btn primary admin-only" id="new" type="button"><span aria-hidden="true">＋</span> Novo conhecimento</button></div>
@@ -405,6 +421,12 @@ html[data-theme=dark][data-accent=green]{--accent:#34d399;--accent-soft:#12382f;
     <div class="article" id="article"><h2>Selecione um conhecimento</h2><p class="subtitle">O conteúdo completo, as orientações e os procedimentos serão exibidos aqui.</p></div>
    </section>
   </div>
+  <section class="ext-view" id="textos" hidden aria-label="Textos da extensão">
+   <input id="textQuery" type="search" placeholder="Pesquisar nos textos da extensão..." aria-label="Pesquisar nos textos da extensão" autocomplete="off">
+   <div class="text-groups" id="textGroups"></div>
+   <p class="text-note" id="textVersion"></p>
+   <div class="text-list" id="textList">Carregando…</div>
+  </section>
   <details class="admin-area" id="admin"><summary>Administração, backup e publicação</summary>
    <div class="admin-head"><div><p class="eyebrow">Área restrita · TJES</p><h2 id="adminTitle">Administração da biblioteca</h2><p>Gerencie conhecimentos, rascunhos, cópias de segurança e publicação oficial em um único lugar.</p></div><span class="chip" id="adminRole">Acesso de leitura</span></div>
    <div class="admin-grid">
@@ -436,7 +458,7 @@ html[data-theme=dark][data-accent=green]{--accent:#34d399;--accent-soft:#12382f;
 <div id="toast" class="toast" hidden role="status" aria-live="polite"></div>
 <script>
 (()=>{'use strict';
-const $=id=>document.getElementById(id),KEY='tjes_admin_rascunho_v1';let original=null,records=[],selected=null,mode='view',query='',category='',groupFilter='',sortMode='relevance',dirty=false,auth=null,publishedVersion=null,baseBlobSha=null;
+const $=id=>document.getElementById(id),KEY='tjes_admin_rascunho_v1';let original=null,records=[],selected=null,mode='view',query='',category='__home',groupFilter='',sortMode='relevance',dirty=false,auth=null,publishedVersion=null,baseBlobSha=null;
 const norm=s=>String(s??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 const clone=x=>JSON.parse(JSON.stringify(x));
 function toast(t){let e=$('toast');e.textContent=t;e.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>e.hidden=true,3500)}
@@ -469,7 +491,7 @@ function previewTitle(r){
 function persist(){if(!auth?.authenticated)throw Error('Acesso administrativo necessário');valid(records);localStorage.setItem(KEY,JSON.stringify({savedAt:new Date().toISOString(),records}));dirty=false;renderAdminDashboard()}
 function categoryLabel(value){const labels={faq:'Perguntas frequentes',servicos:'Serviços',grupos:'Grupos',cat0009:'Conhecimento'};return labels[String(value||'').toLowerCase()]||String(value||'Sem categoria')}
 function groups(){const select=$('groupFilter'),prior=select.value;select.replaceChildren();const all=document.createElement('option');all.value='';all.textContent='Todos os grupos';select.append(all);for(const value of [...new Set(records.map(x=>String(x.group||'').trim()).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'pt-BR'))){const option=document.createElement('option');option.value=value;option.textContent=value;select.append(option)}select.value=prior&&[...select.options].some(o=>o.value===prior)?prior:'';groupFilter=select.value}
-function categories(){const select=$('category'),prior=select.value;select.replaceChildren();const all=document.createElement('option');all.value='';all.textContent='Todas as categorias';select.append(all);for(const cat of [...new Set(records.map(x=>x.category).filter(Boolean))].sort()){const opt=document.createElement('option');opt.value=cat;opt.textContent=categoryLabel(cat);select.append(opt)}select.value=prior&&[...select.options].some(o=>o.value===prior)?prior:'';category=select.value}function renderDashboard(){
+function categories(){const select=$('category'),prior=select.value;select.replaceChildren();const all=document.createElement('option');all.value='';all.textContent='Todas as categorias';select.append(all);for(const cat of [...new Set(records.map(x=>x.category).filter(Boolean))].sort()){const opt=document.createElement('option');opt.value=cat;opt.textContent=categoryLabel(cat);select.append(opt)}select.value=prior&&[...select.options].some(o=>o.value===prior)?prior:'';if(!String(category).startsWith('__'))category=select.value}function renderDashboard(){
  const cats=[...new Set(records.map(x=>String(x.category||'').trim()).filter(Boolean))];
  const groups=[...new Set(records.map(x=>String(x.group||'').trim()).filter(Boolean))];
  $('metricRecords').textContent=records.length.toLocaleString('pt-BR');
@@ -483,7 +505,12 @@ function categories(){const select=$('category'),prior=select.value;select.repla
  if(!featured.length){const p=document.createElement('span');p.className='category-loading';p.textContent='Nenhuma categoria cadastrada.';host.append(p)}
  $('showAllCategories').onclick=()=>{category='';$('category').value='';selected=ranked()[0]?.r.id||null;renderList();renderArticle();$('results').scrollIntoView({behavior:'smooth',block:'nearest'})};
 }
-function ranked(){const words=norm(query).split(/[^a-z0-9]+/).filter(Boolean);const phrase=norm(query).trim();const hits=records.map(r=>{if(category==='__fav'){if(!favorites.includes(r.id))return null}else if(category==='__rec'){if(!recents.includes(r.id))return null}else if(category&&r.category!==category)return null;if(groupFilter&&String(r.group||'')!==groupFilter)return null;const id=norm(r.id),title=norm(previewTitle(r)+' '+r.title),body=norm(r.text),cat=norm(r.category),group=norm(r.group),all=[id,title,cat,group,body].join(' ');if(words.some(w=>!all.includes(w)))return null;let score=words.reduce((n,w)=>n+(id===w?100:id.startsWith(w)?45:id.includes(w)?24:0)+(title.startsWith(w)?35:title.includes(w)?16:0)+(cat.includes(w)?8:0)+(group.includes(w)?7:0)+(body.includes(w)?1:0),0);if(phrase&&title.includes(phrase))score+=60;if(phrase&&id===phrase)score+=120;return {r,rank:score}}).filter(Boolean);if(category==='__rec'&&!words.length&&sortMode==='relevance')return hits.sort((a,b)=>recents.indexOf(a.r.id)-recents.indexOf(b.r.id));if(sortMode==='title')return hits.sort((a,b)=>previewTitle(a.r).localeCompare(previewTitle(b.r),'pt-BR'));if(sortMode==='code')return hits.sort((a,b)=>a.r.id.localeCompare(b.r.id,'pt-BR'));return hits.sort((a,b)=>b.rank-a.rank||previewTitle(a.r).localeCompare(previewTitle(b.r),'pt-BR'))}
+function views(r){return Number((/\bEM\s+(\d+)\s+\d+\s+VISUALIZA/.exec(r.text||'')||[])[1])||0}
+// a lista de início não se reordena enquanto a pessoa clica: os recentes são os da entrada no Início
+let homeSeen=null;
+function homeList(){homeSeen??=recents.slice(0,8);const mine=homeSeen.map(id=>records.find(r=>r.id===id)).filter(Boolean),ids=new Set(mine.map(r=>r.id));
+ return [...mine.map(r=>({r,tag:'🕘 Recente'})),...records.filter(r=>!ids.has(r.id)).sort((a,b)=>views(b)-views(a)).slice(0,30).map(r=>({r,tag:'🔥 Mais visto · '+views(r).toLocaleString('pt-BR')}))]}
+function ranked(){const words=norm(query).split(/[^a-z0-9]+/).filter(Boolean);const phrase=norm(query).trim();if(category==='__home'&&!words.length&&!groupFilter&&sortMode==='relevance')return homeList();const hits=records.map(r=>{if(category==='__fav'){if(!favorites.includes(r.id))return null}else if(category==='__rec'){if(!recents.includes(r.id))return null}else if(category&&category!=='__home'&&r.category!==category)return null;if(groupFilter&&String(r.group||'')!==groupFilter)return null;const id=norm(r.id),title=norm(previewTitle(r)+' '+r.title),body=norm(r.text),cat=norm(r.category),group=norm(r.group),all=[id,title,cat,group,body].join(' ');if(words.some(w=>!all.includes(w)))return null;let score=words.reduce((n,w)=>n+(id===w?100:id.startsWith(w)?45:id.includes(w)?24:0)+(title.startsWith(w)?35:title.includes(w)?16:0)+(cat.includes(w)?8:0)+(group.includes(w)?7:0)+(body.includes(w)?1:0),0);if(phrase&&title.includes(phrase))score+=60;if(phrase&&id===phrase)score+=120;return {r,rank:score}}).filter(Boolean);if(category==='__rec'&&!words.length&&sortMode==='relevance')return hits.sort((a,b)=>recents.indexOf(a.r.id)-recents.indexOf(b.r.id));if(sortMode==='title')return hits.sort((a,b)=>previewTitle(a.r).localeCompare(previewTitle(b.r),'pt-BR'));if(sortMode==='code')return hits.sort((a,b)=>a.r.id.localeCompare(b.r.id,'pt-BR'));return hits.sort((a,b)=>b.rank-a.rank||previewTitle(a.r).localeCompare(previewTitle(b.r),'pt-BR'))}
 function stored(key,fallback){try{return JSON.parse(localStorage.getItem(key))??fallback}catch{return fallback}}
 function store(key,value){try{localStorage.setItem(key,JSON.stringify(value))}catch{}}
 let oldTheme='escuro';try{oldTheme=localStorage.getItem('tjesTema')||'escuro'}catch{}
@@ -511,9 +538,9 @@ const wideLayout=matchMedia('(min-width:900px)');
 function renderSubjects(){
  const host=$('subjects'),counts=new Map();for(const r of records){const c=String(r.category||'').trim();if(c)counts.set(c,(counts.get(c)||0)+1)}
  const top=host.scrollTop,left=host.scrollLeft;host.replaceChildren();
- for(const [value,count] of [['',records.length],['__fav',records.filter(r=>favorites.includes(r.id)).length],['__rec',records.filter(r=>recents.includes(r.id)).length],...[...counts].sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0],'pt-BR'))]){
-  const b=document.createElement('button'),n=document.createElement('span');b.type='button';b.textContent=value==='__fav'?'★ Favoritos':value==='__rec'?'🕘 Recentes':value?categoryLabel(value):'Todos';n.textContent=count;b.append(n);b.setAttribute('aria-pressed',String(category===value));
-  b.onclick=()=>{if(dirty&&!confirm('Há alterações não salvas. Deseja descartá-las?'))return;dirty=false;mode='view';category=value;$('category').value=value;selected=ranked()[0]?.r.id||null;renderList();renderArticle();$('results').scrollTop=0};
+ for(const [value,count] of [['__home',homeList().length],['',records.length],['__fav',records.filter(r=>favorites.includes(r.id)).length],['__rec',records.filter(r=>recents.includes(r.id)).length],...[...counts].sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0],'pt-BR'))]){
+  const b=document.createElement('button'),n=document.createElement('span');b.type='button';b.textContent=value==='__home'?'🏠 Início':value==='__fav'?'★ Favoritos':value==='__rec'?'🕘 Recentes':value?categoryLabel(value):'Todos';n.textContent=count;b.append(n);b.setAttribute('aria-pressed',String(category===value));
+  b.onclick=()=>{if(dirty&&!confirm('Há alterações não salvas. Deseja descartá-las?'))return;dirty=false;mode='view';if(value==='__home')homeSeen=null;category=value;$('category').value=value;selected=ranked()[0]?.r.id||null;renderList();renderArticle();$('results').scrollTop=0};
   host.append(b)}
  host.scrollTop=top;host.scrollLeft=left;
 }
@@ -525,9 +552,10 @@ function renderList(){
  if(!hits.length){const e=document.createElement('div');e.className='empty';e.textContent='Nenhum conhecimento encontrado. Experimente outra palavra-chave.';items.append(e);return}
  const frag=document.createDocumentFragment();
  for(let i=0;i<Math.min(hits.length,1000);i++){
- const {r}=hits[i],card=document.createElement('div'),head=document.createElement('button');card.className='knowledge-card';head.type='button';const opened=r.id===selected&&mode==='view'&&!wideLayout.matches;head.className='result'+(r.id===selected&&mode==='view'?' active':'');head.setAttribute('aria-expanded',String(opened));
+ const {r,tag}=hits[i],card=document.createElement('div'),head=document.createElement('button');card.className='knowledge-card';head.type='button';const opened=r.id===selected&&mode==='view'&&!wideLayout.matches;head.className='result'+(r.id===selected&&mode==='view'?' active':'');head.setAttribute('aria-expanded',String(opened));
  const info=document.createElement('span');info.className='result-body';const title=document.createElement('strong');title.textContent=previewTitle(r);
  if(query.trim()&&i===0){const best=document.createElement('span');best.className='best-match';best.textContent='Melhor resultado';info.append(best)}
+ if(tag){const mark=document.createElement('span');mark.className='best-match';mark.textContent=tag;info.append(mark)}
  const sm=document.createElement('small');sm.textContent=[r.id,categoryLabel(r.category),r.group].filter(Boolean).join(' · ');info.append(title,sm);
  const chevron=document.createElement('span');chevron.className='chevron';chevron.textContent='⌄';chevron.setAttribute('aria-hidden','true');head.append(info,chevron);card.append(head);
  head.onclick=()=>{if(dirty&&!confirm('Há alterações não salvas. Deseja descartá-las?'))return;dirty=false;selected=opened?null:r.id;mode='view';if(selected)remember(selected);renderList();renderArticle()};
@@ -679,5 +707,6 @@ window.addEventListener('beforeunload',event=>{if(dirty){event.preventDefault();
 (async()=>{try{const res=await fetch('./biblioteca-tjes.json',{cache:'no-cache'});if(!res.ok)throw Error('Biblioteca indisponível');const raw=await res.text();original=JSON.parse(raw);valid(original.records);baseBlobSha=await gitBlobSha(raw);records=clone(original.records);categories();groups();renderDashboard();renderList();renderArticle();renderAdminDashboard();void refreshPublication()}catch(err){$('total').textContent='Indisponível';$('results').textContent='Não foi possível carregar os artigos: '+err.message}})();
 })();
 </script>
+<script src="textos.js"></script>
 </body>
 </html>
